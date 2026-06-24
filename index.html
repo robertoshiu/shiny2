@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="p-home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顯藝科技 ShinyLogic — 智能晶圓廠 IT/OT 全棧建置</title>
+  <meta name="description" content="顯藝科技 ShinyLogic — 為晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任。完整六層技術堆疊，從設備數據到 AI 決策閉環，100% 歸檔回您。">
+
+  <!-- theme + canonical -->
+  <meta name="theme-color" content="#f4f6f9">
+  <link rel="canonical" href="https://robertoshiu.github.io/shiny2/index.html">
+
+  <!-- favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="顯藝科技 ShinyLogic">
+  <meta property="og:title" content="顯藝科技 ShinyLogic — 智能晶圓廠 IT/OT+AI 全棧直接交付">
+  <meta property="og:description" content="顯藝科技 ShinyLogic — 為晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任。完整六層技術堆疊，100% 歸檔回您。">
+  <meta property="og:url" content="https://robertoshiu.github.io/shiny2/index.html">
+  <meta property="og:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_Hant">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_Hans">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="顯藝科技 ShinyLogic — 智能晶圓廠 IT/OT+AI 全棧直接交付">
+  <meta name="twitter:description" content="顯藝科技 ShinyLogic — 為晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任。">
+  <meta name="twitter:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+
+  <!-- fonts — preconnect + swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- no-JS: neutralize reveal hidden state so content is always readable -->
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
+  <script defer src="i18n-dict.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- mesh background (§2.5) — two fixed pseudo-elements, z-index:0 -->
+  <div class="mesh" aria-hidden="true"></div>
+
+  <!-- ===================== NAV (§6.1) ===================== -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="主導覽" data-i18n-attr="aria-label:nav.ariaPrimary">
+
+      <!-- brand: logo mark (logo.png, §7.1) + wordmark -->
+      <a class="brand" href="index.html" aria-label="顯藝科技 ShinyLogic 首頁" data-i18n-attr="aria-label:nav.ariaHome">
+        <img class="brand__logo" src="logo.png" alt="顯藝科技 ShinyLogic" width="28" height="28" decoding="async">
+        <span class="brand__col">
+          <span class="brand__en">SHINYLOGIC</span>
+          <span class="brand__tc">顯藝科技</span>
+        </span>
+      </a>
+
+      <!-- desktop nav links -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="about.html" data-i18n="nav.about">關於</a></li>
+        <li><a class="nav-link" href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+        <li><a class="nav-link" href="technology.html" data-i18n="nav.technology">技術</a></li>
+        <li><a class="nav-link" href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+        <li><a class="nav-link" href="careers.html" data-i18n="nav.careers">招募</a></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+        </li>
+        <li>
+          <a class="btn--primary btn--sm nav-cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+        </li>
+      </ul>
+
+      <!-- hamburger (mobile) -->
+      <button class="nav__burger" id="navToggle"
+              aria-label="開啟選單"
+              aria-expanded="false"
+              aria-controls="navMobile"
+              data-i18n-attr="aria-label:nav.menuOpen">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- mobile menu panel -->
+  <nav class="nav-mobile" id="navMobile" aria-label="行動導覽">
+    <a href="about.html" data-i18n="nav.about">關於</a>
+    <a href="solutions.html" data-i18n="nav.solutions">解決方案</a>
+    <a href="technology.html" data-i18n="nav.technology">技術</a>
+    <a href="case-studies.html" data-i18n="nav.cases">方法論</a>
+    <a href="careers.html" data-i18n="nav.careers">招募</a>
+    <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+    </div>
+    <a class="btn--primary nav-mobile__cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- ===================== 1. HERO (§6.3) ===================== -->
+    <section class="section hero-section" aria-labelledby="hero-title">
+      <!-- homepage-only hero background video (§6.3 Hero video); mesh is the fallback -->
+      <div class="hero-video-wrap" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+          <source src="init.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-scrim"></div>
+      </div>
+      <div class="wrap">
+        <div class="hero">
+
+          <!-- left: copy -->
+          <div class="hero-copy reveal" style="--i:0">
+            <span class="kicker" data-i18n="home.heroKicker">
+              <span class="dot" aria-hidden="true"></span>
+              智能晶圓廠 · IT/OT 全棧建置
+            </span>
+
+            <h1 id="hero-title" data-i18n-html="home.heroTitle">把設備數據，<br>鍛造成<span class="em">可決策的智能</span>。</h1>
+
+            <p class="hero-lede" data-i18n="home.heroLede">
+              從 8 大工藝機台的訊號，到 AI 決策閉環，再到跨區域異地備援 — 顯藝科技為您的晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任，完整六層技術堆疊 100% 歸檔回您。
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn--primary" href="contact.html" data-i18n="home.heroCtaStart">啟動建置規劃</a>
+              <a class="btn--ghost" href="#capabilities" data-i18n="home.heroCtaArch">
+                查看技術架構
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- right: floating glass stack card (§6.5) -->
+          <div class="stack-card rim reveal" style="--i:1" aria-label="六層技術棧示意">
+            <!-- card top -->
+            <div class="card-top">
+              <span class="lbl mono" data-i18n="home.stackTitle">六層技術棧</span>
+              <span class="live mono" aria-label="FAB300 運行中">
+                <i aria-hidden="true"></i>
+                <span data-i18n="home.stackLive">FAB300 運行中</span>
+              </span>
+            </div>
+
+            <!-- four layer rows: L6 / L5 / L4 / L1-L3 (top→bottom per §6.5) -->
+            <div class="stack" role="list">
+
+              <!-- L6 決策迴路 -->
+              <div class="layer" role="listitem">
+                <div class="ic" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round">
+                    <path d="M2 6c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4"/>
+                    <path d="M6 4v2l1.5 1.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="lt" data-i18n="home.stackL6Name">決策迴路</div>
+                  <div class="ld" data-i18n="home.stackL6Desc">Agentic RAG · Digital Twin</div>
+                </div>
+                <span class="n mono">L6</span>
+              </div>
+
+              <!-- L5 AI 算力底座 -->
+              <div class="layer" role="listitem">
+                <div class="ic" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round">
+                    <rect x="2" y="2" width="8" height="8" rx="1.5"/>
+                    <path d="M4 5h4M4 7h2"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="lt" data-i18n="home.stackL5Name">AI 算力底座</div>
+                  <div class="ld" data-i18n="home.stackL5Desc">GB300 NVL72 · HGX B300</div>
+                </div>
+                <span class="n mono">L5</span>
+              </div>
+
+              <!-- L4 MES 製造執行 -->
+              <div class="layer" role="listitem">
+                <div class="ic" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round">
+                    <rect x="1.5" y="2" width="4" height="3" rx=".5"/>
+                    <rect x="1.5" y="7" width="4" height="3" rx=".5"/>
+                    <path d="M5.5 3.5H8M5.5 8.5H8"/>
+                    <path d="M8 3.5v5"/>
+                    <path d="M8 6l2 0"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="lt" data-i18n="home.stackL4Name">MES 製造執行</div>
+                  <div class="ld" data-i18n="home.stackL4Desc">Applied SmartFactory FAB300</div>
+                </div>
+                <span class="n mono">L4</span>
+              </div>
+
+              <!-- L1–L3 設備數據整合 -->
+              <div class="layer" role="listitem">
+                <div class="ic" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round">
+                    <path d="M2 4h2M2 6h2M2 8h2"/>
+                    <rect x="4" y="2.5" width="6" height="7" rx=".5"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="lt" data-i18n="home.stackL13Name">設備數據整合</div>
+                  <div class="ld" data-i18n="home.stackL13Desc">L1–L3 · SECS-GEM · OPC UA</div>
+                </div>
+                <span class="n mono">L1–3</span>
+              </div>
+
+            </div><!-- /.stack -->
+
+            <!-- card foot -->
+            <div class="card-foot">
+              <div class="big num" aria-label="248 GPU">
+                <span data-i18n="home.stackGpuBig">248</span><small data-i18n="home.stackGpuUnit"> GPU</small>
+              </div>
+              <div class="cap">
+                <div data-i18n="home.stackCapLine1">3×GB300 NVL72 + 4×HGX B300</div>
+                <div data-i18n="home.stackCapLine2">RMB 4.35億 CapEx · 300K WSPM</div>
+              </div>
+            </div>
+          </div><!-- /.stack-card -->
+
+        </div><!-- /.hero -->
+      </div>
+    </section>
+
+    <!-- ===================== 2. TRUST STRIP ===================== -->
+    <div class="trust-strip" role="region" aria-label="技術夥伴與標準">
+      <div class="wrap">
+        <span data-i18n="home.trustStrip">NVIDIA Blackwell Ultra · Applied SmartFactory FAB300 · AVEVA PI · Quantum‑X800 · Spectrum‑X · Claroty/Nozomi · IEC 62443 · SEMI E187 · ISA‑95</span>
+      </div>
+    </div>
+
+    <!-- ===================== 3. STAT STRIP (§6.6) ===================== -->
+    <div class="strip-wrap">
+      <div class="wrap">
+        <div class="strip reveal" role="region" aria-label="核心指標">
+          <div class="stat">
+            <span class="v num">
+              <span data-i18n="home.stat1V">6</span><small data-i18n="home.stat1Unit"> 層</small>
+            </span>
+            <span class="k" data-i18n="home.stat1K">端到端技術棧</span>
+          </div>
+          <div class="stat">
+            <span class="v num" data-i18n="home.stat2V">99.9%+</span>
+            <span class="k" data-i18n="home.stat2K">系統可用度</span>
+          </div>
+          <div class="stat">
+            <span class="v num" data-i18n="home.stat3V">跨區</span>
+            <span class="k" data-i18n="home.stat3K">災難備援架構</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 4. CAPABILITIES ===================== -->
+    <section id="capabilities" class="section reveal" aria-labelledby="cap-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="home.capKicker"><span class="dot" aria-hidden="true"></span>CAPABILITIES</span>
+            <h2 id="cap-title" data-i18n-html="home.capTitle">從矽到決策的<span class="em">全棧能力</span></h2>
+            <p class="section-lede" data-i18n="home.capLede">六層技術堆疊，涵蓋設備自動化、AI 算力、製造執行、企業網絡、資訊安全與業務連續性 — 每項能力均有實證交付與合規基礎。</p>
+          </div>
+        </header>
+
+        <ol class="caps-grid" data-stagger aria-label="六項核心能力">
+
+          <!-- 01 AI 算力與儲存 -->
+          <li class="card card--heavy cap-card reveal" style="--i:0">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
+                <rect x="5" y="5" width="18" height="18" rx="1.5"/>
+                <rect x="9" y="9" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <rect x="12.75" y="9" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <rect x="16.5" y="9" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <rect x="9" y="12.75" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <rect x="12.75" y="12.75" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <rect x="16.5" y="12.75" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <rect x="9" y="16.5" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <rect x="12.75" y="16.5" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <rect x="16.5" y="16.5" width="2.5" height="2.5" rx=".5" stroke-width="1"/>
+                <line x1="2" y1="10" x2="5" y2="10"/><line x1="2" y1="18" x2="5" y2="18"/>
+                <line x1="23" y1="10" x2="26" y2="10"/><line x1="23" y1="18" x2="26" y2="18"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home.cap1Name">AI 算力與儲存</h3>
+            <div class="cap-sub">AI COMPUTE &amp; STORAGE</div>
+            <p data-i18n="home.cap1Blurb">NVIDIA Blackwell Ultra 世代；GB300 NVL72 + HGX B300，承接設備高頻數據與 Digital Twin 資產。</p>
+            <span class="cap-pill">GB300 NVL72 · NVMe Lake</span>
+          </li>
+
+          <!-- 02 製造執行 MES -->
+          <li class="card card--heavy cap-card reveal" style="--i:1">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
+                <rect x="3" y="3.5" width="9" height="5.5" rx="1"/>
+                <rect x="3" y="11.25" width="9" height="5.5" rx="1"/>
+                <rect x="3" y="19" width="9" height="5.5" rx="1"/>
+                <line x1="12" y1="6.25" x2="16" y2="6.25"/>
+                <line x1="12" y1="14" x2="16" y2="14"/>
+                <line x1="12" y1="21.75" x2="16" y2="21.75"/>
+                <line x1="16" y1="6.25" x2="16" y2="21.75"/>
+                <line x1="16" y1="14" x2="25" y2="14"/>
+                <polyline points="22,11.5 25,14 22,16.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home.cap2Name">製造執行 MES</h3>
+            <div class="cap-sub">MANUFACTURING EXECUTION</div>
+            <p data-i18n="home.cap2Blurb">高量產 MES 平台（FAB300）— 實證高量產旗艦，與設備自動化深度整合。</p>
+            <span class="cap-pill">FAB300 · HVM MES</span>
+          </li>
+
+          <!-- 03 高速網絡 Fabric -->
+          <li class="card card--heavy cap-card reveal" style="--i:2">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="14" cy="14" r="3"/>
+                <line x1="14" y1="11" x2="14" y2="4"/>
+                <circle cx="14" cy="3" r="1.5" stroke-width="1.2"/>
+                <line x1="16.7" y1="11.7" x2="22.3" y2="6.1"/>
+                <circle cx="23.3" cy="5.1" r="1.5" stroke-width="1.2"/>
+                <line x1="17" y1="14" x2="24" y2="14"/>
+                <circle cx="25.5" cy="14" r="1.5" stroke-width="1.2"/>
+                <line x1="11" y1="14" x2="4" y2="14"/>
+                <circle cx="2.5" cy="14" r="1.5" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home.cap3Name">高速網絡 Fabric</h3>
+            <div class="cap-sub">NETWORK FABRIC</div>
+            <p data-i18n="home.cap3Blurb">Quantum-X800 InfiniBand 800Gb/s + Spectrum-X，覆蓋東西向 AI 計算網與南北向生產網。</p>
+            <span class="cap-pill">800 Gb/s</span>
+          </li>
+
+          <!-- 04 資訊安全 OT/IT -->
+          <li class="card card--heavy cap-card reveal" style="--i:3">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5L24 6.5L24 14.5C24 19.8 19.6 24.2 14 26C8.4 24.2 4 19.8 4 14.5L4 6.5Z"/>
+                <line x1="14" y1="9" x2="14" y2="19" stroke-width="1.2"/>
+                <line x1="9" y1="14" x2="19" y2="14" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home.cap4Name">資訊安全 OT/IT</h3>
+            <div class="cap-sub">SECURITY</div>
+            <p data-i18n="home.cap4Blurb">OT/IT 雙域：OT 入侵偵測與資產可視化、NGFW、SIEM/SOAR、SOC 24×7，對齊 IEC 62443。</p>
+            <span class="cap-pill">IEC 62443</span>
+          </li>
+
+          <!-- 05 異地備援 DR -->
+          <li class="card card--heavy cap-card reveal" style="--i:4">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1.5" y="6" width="7" height="16" rx="1"/>
+                <line x1="1.5" y1="10" x2="8.5" y2="10" stroke-width="1"/>
+                <line x1="1.5" y1="14" x2="8.5" y2="14" stroke-width="1"/>
+                <line x1="1.5" y1="18" x2="8.5" y2="18" stroke-width="1"/>
+                <rect x="19.5" y="6" width="7" height="16" rx="1"/>
+                <line x1="19.5" y1="10" x2="26.5" y2="10" stroke-width="1"/>
+                <line x1="19.5" y1="14" x2="26.5" y2="14" stroke-width="1"/>
+                <line x1="19.5" y1="18" x2="26.5" y2="18" stroke-width="1"/>
+                <line x1="9.5" y1="12" x2="18.5" y2="12"/>
+                <polyline points="12,9.5 9.5,12 12,14.5"/>
+                <line x1="9.5" y1="16" x2="18.5" y2="16"/>
+                <polyline points="16,13.5 18.5,16 16,18.5"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home.cap5Name">異地備援 DR</h3>
+            <div class="cap-sub">RESILIENCE</div>
+            <p data-i18n="home.cap5Blurb">溫備援跨區域、異步複製、SD-WAN 雙 ISP；關鍵系統 RTO ≤ 4hr、RPO ≤ 15min。</p>
+            <span class="cap-pill">RTO ≤ 4hr</span>
+          </li>
+
+          <!-- 06 企業整合 -->
+          <li class="card card--heavy cap-card reveal" style="--i:5">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
+                <rect x="3" y="3" width="22" height="4.5" rx="1"/>
+                <rect x="3" y="10" width="22" height="4.5" rx="1"/>
+                <rect x="3" y="17" width="22" height="4.5" rx="1"/>
+                <line x1="0" y1="5.25" x2="3" y2="5.25"/>
+                <line x1="0" y1="12.25" x2="3" y2="12.25"/>
+                <line x1="0" y1="19.25" x2="3" y2="19.25"/>
+                <line x1="0" y1="5.25" x2="0" y2="19.25"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home.cap6Name">企業整合</h3>
+            <div class="cap-sub">ENTERPRISE INTEGRATION</div>
+            <p data-i18n="home.cap6Blurb">打通 ISA-95 L3↔L4：ERP/PLM 接口、AMHS/MCS、LIMS、FMCS。</p>
+            <span class="cap-pill">ISA-95 L3↔L4</span>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 5. COMPUTE ===================== -->
+    <section id="compute" class="section reveal" aria-labelledby="compute-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="home.computeKicker"><span class="dot" aria-hidden="true"></span>AI COMPUTE</span>
+            <h2 id="compute-title" data-i18n="home.computeTitle">Blackwell Ultra 算力底座</h2>
+            <p class="section-lede" data-i18n="home.computeLede">3 × GB300 NVL72 構成 AI Fabric，HGX B300 承擔推理，Quantum-X800 全互聯 — 為 Digital Twin 與 Agentic RAG 提供可持續的決策算力。</p>
+          </div>
+        </header>
+
+        <div class="compute-body">
+          <div class="card card--heavy">
+            <div class="compute-big num" aria-label="248 AI GPU">248 <small>GPU</small></div>
+            <div class="compute-sub mono" data-i18n="home.computeHeroSub">FAB300 總配置</div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt class="spec-key">GB300 NVL72 × 3</dt>
+                <dd class="spec-val">AI Fabric 算力 · 液冷</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="spec-key">HGX B300 × 4</dt>
+                <dd class="spec-val">推理節點</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="spec-key">Quantum-X800</dt>
+                <dd class="spec-val">InfiniBand 800Gb/s XDR</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="spec-key">Spectrum-X</dt>
+                <dd class="spec-val">SN5600 800Gb/s</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="spec-key" data-i18n="home.computeSpecHead">儲存</dt>
+                <dd class="spec-val" data-i18n="home.computeSpecStorage">NVMe 數據湖 · 4 PB</dd>
+              </div>
+            </dl>
+            <p class="compute-note" data-i18n="home.computeCoolNote">GB300 NVL72 必須液冷，機房供電依液冷規格規劃。</p>
+          </div>
+
+          <div class="card card--heavy" style="display:flex;flex-direction:column;gap:var(--s-5)">
+            <div>
+              <div class="compute-big num" aria-label="RMB 4.35億 CapEx">RMB<small> 4.35億</small></div>
+              <div class="compute-sub mono">CapEx 一次性</div>
+            </div>
+            <div>
+              <div class="compute-big num">300K</div>
+              <div class="compute-sub mono">WSPM · 晶圓月產能</div>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt class="spec-key">RTO</dt>
+                <dd class="spec-val">≤ 4hr</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="spec-key">RPO</dt>
+                <dd class="spec-val">≤ 15min</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="spec-key">SLO</dt>
+                <dd class="spec-val">≥ 95%</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. MES ===================== -->
+    <section id="mes" class="section reveal" aria-labelledby="mes-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="home.mesKicker"><span class="dot" aria-hidden="true"></span>MANUFACTURING EXECUTION</span>
+            <h2 id="mes-title"><span data-i18n="home.mesTitle">高量產 MES 平台</span> <span class="em" data-i18n="home.mesTitleAccent">FAB300</span></h2>
+            <p class="section-lede" data-i18n="home.mesLede">高量產（HVM）晶圓廠 MES 旗艦，與設備自動化最深整合，適合先進製程量產爬坡。</p>
+          </div>
+        </header>
+
+        <div class="mes-body">
+          <div class="card card--heavy">
+            <p class="mono" style="font-size:var(--t-mono-tag);letter-spacing:.10em;color:var(--cool-ink);text-transform:uppercase;margin-bottom:var(--s-4);" data-i18n="home.mesModuleHead">// MODULE MAP</p>
+            <div class="mes-chips">
+              <span class="mes-chip" data-i18n="home.mesChip1">Dispatching / WIP 調度</span>
+              <span class="mes-chip" data-i18n="home.mesChip2">Genealogy 譜系追溯</span>
+              <span class="mes-chip" data-i18n="home.mesChip3">APC · R2R + FDC</span>
+              <span class="mes-chip" data-i18n="home.mesChip4">Recipe / RMS 配方管理</span>
+              <span class="mes-chip" data-i18n="home.mesChip5">Scheduling / APS 排程</span>
+              <span class="mes-chip" data-i18n="home.mesChip6">SPC / YMS 良率</span>
+              <span class="mes-chip" data-i18n="home.mesChip7">設備整合 EAP / SECS-GEM（GEM300）</span>
+            </div>
+          </div>
+
+          <div class="card card--heavy">
+            <p class="mono" style="font-size:var(--t-mono-tag);letter-spacing:.10em;color:var(--cool-ink);text-transform:uppercase;margin-bottom:var(--s-4);" data-i18n="home.mesFactHead">// KEY FACTS</p>
+            <dl style="display:flex;flex-direction:column;gap:var(--s-4);">
+              <div>
+                <dt style="font:500 var(--t-small)/1 var(--font-mono);color:var(--ink-mute);" data-i18n="home.mesFactPosLabel">定位</dt>
+                <dd style="font:600 var(--t-small)/1.4 var(--font-display);color:var(--ink);margin-top:4px;" data-i18n="home.mesFactPosBadge">實證 HVM 龍頭</dd>
+              </div>
+              <div>
+                <dt style="font:500 var(--t-small)/1 var(--font-mono);color:var(--ink-mute);" data-i18n="home.mesFactEapLabel">EAP / SECS-GEM</dt>
+                <dd style="font:600 var(--t-small)/1.4 var(--font-display);color:var(--ink);margin-top:4px;">8 <span data-i18n="home.mesFactEapUnit">工藝機台聯調</span></dd>
+              </div>
+              <div>
+                <dt style="font:500 var(--t-small)/1 var(--font-mono);color:var(--ink-mute);" data-i18n="home.mesFactMaintLabel">年維護</dt>
+                <dd style="font:600 var(--t-small)/1.4 var(--font-display);color:var(--ink);margin-top:4px;" data-i18n="home.mesFactMaintUnit">依合約 SLA</dd>
+              </div>
+            </dl>
+            <div style="margin-top:var(--s-5);display:flex;gap:var(--s-2);flex-wrap:wrap;">
+              <span class="cap-pill">FAB300</span>
+              <span class="cap-pill">GEM300</span>
+              <span class="cap-pill">ISA-95</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. DELIVERY ===================== -->
+    <section id="delivery" class="section reveal" aria-labelledby="delivery-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="home.deliveryKicker"><span class="dot" aria-hidden="true"></span>DELIVERY SCHEDULE</span>
+            <h2 id="delivery-title" data-i18n="home.deliveryTitle">四階段交付，八道 Gate</h2>
+            <p class="section-lede" data-i18n="home.deliveryLede">交付依建廠、裝機、試產、量產四階段推進，逐道 Gate 把關；裝機期承接 GB300 主交付與 AI Fabric，試產期完成首輪 DR 演練後進入量產。</p>
+          </div>
+        </header>
+
+        <div class="delivery-phases" role="list">
+
+          <article class="phase-card" role="listitem">
+            <div><span class="phase-idx">P1</span><span class="phase-gate">GATE 1–2</span></div>
+            <h3 data-i18n="home.deliveryP1Name">建廠期</h3>
+            <p class="phase-period">M1 – M6</p>
+            <ul>
+              <li>機房土建 &amp; 供電</li>
+              <li>液冷管路施工</li>
+              <li>消防安防佈設</li>
+              <li>Gate 1 · Gate 2</li>
+            </ul>
+          </article>
+
+          <article class="phase-card is-primary" role="listitem">
+            <div><span class="phase-idx">P2</span><span class="phase-gate">GATE 3–5</span></div>
+            <h3 data-i18n="home.deliveryP2Name">裝機期</h3>
+            <p class="phase-period">M7 – M15</p>
+            <ul>
+              <li>GB300 NVL72 × 3 主交付</li>
+              <li>AI Fabric 聯調</li>
+              <li>MES FAB300 安裝</li>
+              <li>OT 安全部署</li>
+              <li>Gate 3 · 4 · 5</li>
+            </ul>
+          </article>
+
+          <article class="phase-card" role="listitem">
+            <div><span class="phase-idx">P3</span><span class="phase-gate">GATE 6–7</span></div>
+            <h3 data-i18n="home.deliveryP3Name">試產期</h3>
+            <p class="phase-period">M16 – M21</p>
+            <ul>
+              <li>全系統整合測試</li>
+              <li>DR 首輪演練</li>
+              <li>良率爬坡驗收</li>
+              <li>Gate 6 · Gate 7</li>
+            </ul>
+          </article>
+
+          <article class="phase-card" role="listitem">
+            <div><span class="phase-idx">P4</span><span class="phase-gate">GATE 8</span></div>
+            <h3 data-i18n="home.deliveryP4Name">量產期</h3>
+            <p class="phase-period">M22+</p>
+            <ul>
+              <li>HVM 量產爬坡</li>
+              <li>SLO ≥ 95% 交付</li>
+              <li>Gate 8 最終驗收</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <p style="margin-top:var(--s-5);font:400 var(--t-small)/1.55 var(--font-mono);color:var(--ink-mute-aa);">
+          <span data-i18n="home.deliveryFnOpex">維運服務自裝機期起算</span> · <span data-i18n="home.deliveryFnDr">DR 於試產期完成首輪演練</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 8. ASSURANCE ===================== -->
+    <section id="assurance" class="section reveal" aria-labelledby="assurance-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="home.assuranceKicker"><span class="dot" aria-hidden="true"></span>ASSURANCE &amp; GOVERNANCE</span>
+            <h2 id="assurance-title" data-i18n="home.assuranceTitle">承諾守住業務連續性。</h2>
+            <p class="section-lede" data-i18n="home.assuranceLede">每一道承諾均與合約 Gate 掛鉤、由 RACI 指定唯一責任人，並以季度 DR 演練驗證。數字是工程指標，不是行銷詞彙。</p>
+          </div>
+        </header>
+
+        <div class="assurance-metrics" role="list">
+          <div class="metric-cell" role="listitem">
+            <span class="mval num">≥ 90%</span>
+            <span class="mlabel" data-i18n="home.assuranceYieldLabel">良率 晶圓製程良品率</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="mval num">≥ 95%</span>
+            <span class="mlabel" data-i18n="home.assuranceSloLabel">SLO 系統可用性目標</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="mval num">≤ 4hr</span>
+            <span class="mlabel" data-i18n="home.assuranceRtoLabel">RTO 災難恢復目標時間</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="mval num">≤ 15min</span>
+            <span class="mlabel" data-i18n="home.assuranceRpoLabel">RPO 資料復原點目標</span>
+          </div>
+        </div>
+
+        <div class="assurance-tags" role="list" aria-label="合規認證">
+          <span class="assurance-tag" role="listitem" data-i18n="home.assuranceBadge1">等保 2.0 三級</span>
+          <span class="assurance-tag" role="listitem" data-i18n="home.assuranceBadge3">IEC 62443</span>
+          <span class="assurance-tag" role="listitem" data-i18n="home.assuranceBadge4">SEMI E187</span>
+          <span class="assurance-tag" role="listitem" data-i18n="home.assuranceBadge5">ISA-95</span>
+          <span class="assurance-tag" role="listitem" data-i18n="home.assuranceBadge2">密評</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9. CONTACT CTA ===================== -->
+    <section id="contact-cta" class="section" aria-labelledby="contact-cta-title">
+      <div class="wrap">
+        <div class="card card--accent contact-cta rim reveal">
+          <div class="contact-cta-inner">
+            <span class="kicker" data-i18n="home.contactKicker"><span class="dot" aria-hidden="true"></span>ENGAGE</span>
+            <h2 id="contact-cta-title" data-i18n-html="home.contactTitle">規劃您的<span class="em">智能晶圓廠</span></h2>
+            <p data-i18n="home.contactStatement">顯藝科技不是只交付硬體——而是為您的晶圓廠直接交付，承擔 IT/OT+AI 全棧的建置、整合與維運責任。</p>
+            <div class="contact-cta-btns">
+              <a class="btn--primary btn--lg" href="contact.html" data-i18n="home.contactCta">規劃您的智能晶圓廠</a>
+              <a class="btn--ghost" href="mailto:hello@shinylogic.tech">
+                hello@shinylogic.tech
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER (§6.11) ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
+
+        <!-- col 1: logo mark + wordmark + descriptor -->
+        <div class="footer__brand">
+          <div class="footer__brand-row">
+            <img class="footer__logo" src="logo.png" alt="" width="40" height="40" decoding="async">
+            <div>
+              <div class="brand__en">SHINYLOGIC</div>
+              <div class="brand__tc">顯藝科技</div>
+            </div>
+          </div>
+          <p class="footer__desc" data-i18n="common.descriptor">智能晶圓廠 IT/OT 全棧系統整合商</p>
+        </div>
+
+        <!-- col 2: sitemap -->
+        <nav aria-label="網站地圖" data-i18n-attr="aria-label:foot.ariaSitemap">
+          <p class="footer__nav-head" data-i18n="foot.grpCompany">公司</p>
+          <ul class="footer__nav-list">
+            <li><a href="about.html" data-i18n="nav.about">關於</a></li>
+            <li><a href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+            <li><a href="technology.html" data-i18n="nav.technology">技術</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+            <li><a href="careers.html" data-i18n="nav.careers">招募</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">聯絡</a></li>
+          </ul>
+        </nav>
+
+        <!-- col 3: language switcher + email -->
+        <div class="footer__contact">
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+          <a href="mailto:hello@shinylogic.tech" class="footer__email" data-i18n="about.ctaEmail">hello@shinylogic.tech</a>
+        </div>
+
+      </div>
+
+      <hr class="footer__divider" aria-hidden="true">
+
+      <div class="footer__meta">
+        <p class="footer__meta-line">USD 1 = RMB 7.2（規劃匯率）· 金額單位 RMB 萬 · 報價基準 2026 Q2</p>
+        <p class="footer__meta-line">FAB300 REFERENCE BUILD · CapEx 一次性 RMB 4.35 億 · 3 年 TCO RMB 6.07 億</p>
+      </div>
+
+      <p class="footer__copy" data-i18n="foot.copy">© 2026 顯藝科技 ShinyLogic. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

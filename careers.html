@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="p-careers">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>招募 · 顯藝科技 ShinyLogic</title>
+  <meta name="description" content="加入顯藝科技，建構智能晶圓廠的 IT/OT 全棧技術堆疊。拿授權拿責任的工程文化、晶圓廠級實戰場景、四階段 92 人組建節奏，代表性職缺現正開放。">
+
+  <!-- theme + canonical -->
+  <meta name="theme-color" content="#f4f6f9">
+  <link rel="canonical" href="https://robertoshiu.github.io/shiny2/careers.html">
+
+  <!-- favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="顯藝科技 ShinyLogic">
+  <meta property="og:title" content="招募 — 顯藝科技 ShinyLogic">
+  <meta property="og:description" content="加入顯藝科技，建構智能晶圓廠 IT/OT 全棧系統。前沿場景：GB300 / MES FAB300 / Digital Twin / OT Security。四階段 92 人組建節奏，與晶圓廠直接共建智能未來。">
+  <meta property="og:url" content="https://robertoshiu.github.io/shiny2/careers.html">
+  <meta property="og:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_Hant">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_Hans">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="招募 — 顯藝科技 ShinyLogic">
+  <meta name="twitter:description" content="加入顯藝科技，建構智能晶圓廠 IT/OT 全棧系統。四階段 92 人組建節奏，與晶圓廠直接共建智能未來。">
+  <meta name="twitter:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+
+  <!-- fonts — preconnect + swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- no-JS: neutralize reveal hidden state so content is always readable -->
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
+  <script defer src="i18n-dict.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- mesh background (§2.5) — two fixed pseudo-elements, z-index:0 -->
+  <div class="mesh" aria-hidden="true"></div>
+
+  <!-- ===================== NAV (§6.1) ===================== -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="主導覽" data-i18n-attr="aria-label:nav.ariaPrimary">
+
+      <!-- brand: logo mark (logo.png, §7.1) + wordmark -->
+      <a class="brand" href="index.html" aria-label="顯藝科技 ShinyLogic 首頁" data-i18n-attr="aria-label:nav.ariaHome">
+        <img class="brand__logo" src="logo.png" alt="顯藝科技 ShinyLogic" width="28" height="28" decoding="async">
+        <span class="brand__col">
+          <span class="brand__en">SHINYLOGIC</span>
+          <span class="brand__tc">顯藝科技</span>
+        </span>
+      </a>
+
+      <!-- desktop nav links -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="about.html" data-i18n="nav.about">關於</a></li>
+        <li><a class="nav-link" href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+        <li><a class="nav-link" href="technology.html" data-i18n="nav.technology">技術</a></li>
+        <li><a class="nav-link" href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+        <li><a class="nav-link is-active" href="careers.html" aria-current="page" data-i18n="nav.careers">招募</a></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+        </li>
+        <li>
+          <a class="btn--primary btn--sm nav-cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+        </li>
+      </ul>
+
+      <!-- hamburger (mobile) -->
+      <button class="nav__burger" id="navToggle"
+              aria-label="開啟選單"
+              aria-expanded="false"
+              aria-controls="navMobile"
+              data-i18n-attr="aria-label:nav.menuOpen">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- mobile menu panel -->
+  <nav class="nav-mobile" id="navMobile" aria-label="行動導覽">
+    <a href="about.html" data-i18n="nav.about">關於</a>
+    <a href="solutions.html" data-i18n="nav.solutions">解決方案</a>
+    <a href="technology.html" data-i18n="nav.technology">技術</a>
+    <a href="case-studies.html" data-i18n="nav.cases">方法論</a>
+    <a href="careers.html" class="is-active" aria-current="page" data-i18n="nav.careers">招募</a>
+    <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+    </div>
+    <a class="btn--primary nav-mobile__cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- ===================== PAGE HERO ===================== -->
+    <section class="section" aria-labelledby="careers-hero-title">
+      <div class="wrap">
+        <div class="hero-copy reveal" style="--i:0">
+          <span class="kicker" data-i18n="careers.heroKicker">
+            <span class="dot" aria-hidden="true"></span>
+            招募 · IT 智能部
+          </span>
+
+          <h1 id="careers-hero-title" data-i18n-html="careers.heroTitle">加入我們，<br>鍛造晶圓廠的<span class="em">智能</span>。</h1>
+
+          <p class="hero-lede" data-i18n="careers.heroLede">
+            顯藝科技正以四階段節奏組建 IT 智能部，從建廠到量產，每一位工程師都在真實的前沿場景中擔任授權角色 — 不是執行清單，而是拿責任、驅動決策。
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn--primary" href="mailto:hello@shinylogic.tech" data-i18n="careers.heroCtaApply">立即投遞履歷</a>
+            <a class="btn--ghost" href="#careers-roles" data-i18n="careers.heroCtaRoles">
+              查看代表性職缺
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M8 3v10M4 9l4 4 4-4"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 為何加入 WHY JOIN — 3 cards ===================== -->
+    <section id="careers-why" class="section reveal" aria-labelledby="why-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="careers.whyKicker"><span class="dot" aria-hidden="true"></span>WHY SHINYLOGIC</span>
+            <h2 id="why-title" data-i18n="careers.whyTitle">為何加入</h2>
+            <p class="section-lede" data-i18n="careers.whyLede">在這裡，您不是在維護老舊系統，而是在建構全球少數幾個、整合了 GB300 算力與高量產 MES 平台（FAB300）的智能晶圓廠 IT 基礎設施。</p>
+          </div>
+        </header>
+
+        <ol class="why-grid" aria-label="為何加入顯藝科技">
+
+          <!-- 拿授權拿責任 -->
+          <li class="card card--heavy why-card reveal" style="--i:0">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5l8 3.5v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/>
+                <path d="M8.5 12l2.5 2.5 4.5-5"/>
+              </svg>
+            </div>
+            <h3 data-i18n="careers.why1Name">拿授權，拿責任</h3>
+            <span class="c-en" data-i18n="careers.why1En">OWNERSHIP &amp; ACCOUNTABILITY</span>
+            <p data-i18n="careers.why1Desc">每個技術決策都有且只有一個 A（Accountable Owner）。沒有「上面還要核准」的迴圈 — 如果你是 A，你就有最終拍板權，也承擔結果。我們以合約 Gate 確認，不以層級審批代替。</p>
+            <span class="c-tag" data-i18n="careers.why1Spec">RACI · 8 Gate</span>
+          </li>
+
+          <!-- 晶圓廠級實戰 -->
+          <li class="card card--heavy why-card reveal" style="--i:1">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="5" rx="1"/>
+                <rect x="3" y="11" width="18" height="5" rx="1"/>
+                <line x1="17" y1="6.5" x2="18.5" y2="6.5"/>
+                <line x1="17" y1="13.5" x2="18.5" y2="13.5"/>
+                <path d="M7 18.5h10"/>
+                <path d="M9 16v2.5M15 16v2.5"/>
+              </svg>
+            </div>
+            <h3 data-i18n="careers.why2Name">晶圓廠級實戰</h3>
+            <span class="c-en" data-i18n="careers.why2En">FAB-FLOOR ENGINEERING</span>
+            <p data-i18n="careers.why2Desc">GB300 NVL72 + HGX B300 算力底座、高量產 MES 平台（FAB300）機台聯調、Omniverse Digital Twin 與 OT SOC 24×7 — 在真實的前沿場景中開發、部署與運維。</p>
+            <span class="c-tag" data-i18n="careers.why2Spec">248 GPU · FAB300</span>
+          </li>
+
+          <!-- 跨廠範本歸檔 -->
+          <li class="card card--heavy why-card reveal" style="--i:2">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="4" rx="1"/>
+                <path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/>
+                <line x1="10" y1="12" x2="14" y2="12"/>
+              </svg>
+            </div>
+            <h3 data-i18n="careers.why3Name">跨廠範本歸檔</h3>
+            <span class="c-en" data-i18n="careers.why3En">CROSS-FAB ARCHIVE</span>
+            <p data-i18n="careers.why3Desc">三級風險升級（紅/黃/綠）、DR 季度演練納入 Review 閉環、跨廠模板 100% 歸檔。沒有隱藏問題的文化，只有面對問題的工具與流程，知識資產可在每座新廠重複套用。</p>
+            <span class="c-tag" data-i18n="careers.why3Spec">100% 歸檔</span>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 招募節奏 — 92-person 4-phase strip ===================== -->
+    <section id="careers-phases" class="section reveal" aria-labelledby="phases-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="careers.phasesKicker"><span class="dot" aria-hidden="true"></span>HIRING RHYTHM</span>
+            <h2 id="phases-title" data-i18n="careers.phasesTitle">四階段組建，逐步到位</h2>
+            <p class="section-lede" data-i18n="careers.phasesLede">92 人編制與建廠進度嚴格對齊 — 每個階段的新增崗位，都在技術轉折點前完成到位，確保每一位工程師都能在最需要的時刻發揮授權角色。</p>
+          </div>
+        </header>
+
+        <div class="phase-grid" role="list" aria-label="四階段 92 人招募節奏">
+
+          <!-- P1 建廠 9 -->
+          <article class="card card--heavy phase-card reveal" style="--i:0" role="listitem">
+            <div class="phase-card__head">
+              <span class="phase-card__tag" data-i18n="careers.phase1Tag">P1 · 建廠期</span>
+              <span class="phase-card__months" data-i18n="careers.phase1Months">M1 – M6</span>
+            </div>
+            <div class="phase-card__count">
+              <span class="phase-card__num num" data-i18n="careers.phase1Count">9</span>
+              <span class="phase-card__unit" data-i18n="careers.phaseUnit">人</span>
+            </div>
+            <div class="phase-card__bar" style="--pct:9" aria-hidden="true"></div>
+            <p class="phase-card__note" data-i18n="careers.phase1Note">核心架構師與 MES／網絡先鋒，制定技術藍圖，完成機房選址與基礎設施規劃。</p>
+          </article>
+
+          <!-- P2 裝機 45 -->
+          <article class="card card--heavy phase-card is-primary reveal" style="--i:1" role="listitem">
+            <div class="phase-card__head">
+              <span class="phase-card__tag" data-i18n="careers.phase2Tag">P2 · 裝機期</span>
+              <span class="phase-card__months" data-i18n="careers.phase2Months">M7 – M15</span>
+            </div>
+            <div class="phase-card__count">
+              <span class="phase-card__num num" data-i18n="careers.phase2Count">45</span>
+              <span class="phase-card__unit" data-i18n="careers.phaseUnit">人</span>
+            </div>
+            <div class="phase-card__bar" style="--pct:49" aria-hidden="true"></div>
+            <p class="phase-card__note" data-i18n="careers.phase2Note">GB300 NVL72 主交付、AI Fabric 建置、MES 上線；網絡、資安、MLOps 團隊主力加入。</p>
+          </article>
+
+          <!-- P3 試產 85 -->
+          <article class="card card--heavy phase-card reveal" style="--i:2" role="listitem">
+            <div class="phase-card__head">
+              <span class="phase-card__tag" data-i18n="careers.phase3Tag">P3 · 試產期</span>
+              <span class="phase-card__months" data-i18n="careers.phase3Months">M16 – M21</span>
+            </div>
+            <div class="phase-card__count">
+              <span class="phase-card__num num" data-i18n="careers.phase3Count">85</span>
+              <span class="phase-card__unit" data-i18n="careers.phaseUnit">人</span>
+            </div>
+            <div class="phase-card__bar" style="--pct:92" aria-hidden="true"></div>
+            <p class="phase-card__note" data-i18n="careers.phase3Note">DR 首輪演練、Digital Twin 上線、良率優化閉環啟動；AI／MLOps 與 CCC 中控全員到位。</p>
+          </article>
+
+          <!-- P4 量產 92 -->
+          <article class="card card--heavy phase-card reveal" style="--i:3" role="listitem">
+            <div class="phase-card__head">
+              <span class="phase-card__tag" data-i18n="careers.phase4Tag">P4 · 量產期</span>
+              <span class="phase-card__months" data-i18n="careers.phase4Months">M22+</span>
+            </div>
+            <div class="phase-card__count">
+              <span class="phase-card__num num" data-i18n="careers.phase4Count">92</span>
+              <span class="phase-card__unit" data-i18n="careers.phaseUnit">人</span>
+            </div>
+            <div class="phase-card__bar" style="--pct:100" aria-hidden="true"></div>
+            <p class="phase-card__note" data-i18n="careers.phase4Note">全員就位，持續維運與優化；SLO ≥ 95%、良率 ≥ 90% 承諾生效，跨廠模板 100% 歸檔。</p>
+          </article>
+
+        </div>
+
+        <p class="phases-foot" data-i18n="careers.phaseFootNote">建廠 9 → 裝機 45 → 試產 85 → 量產 92 · 人員依四階段建廠節奏到位</p>
+      </div>
+    </section>
+
+    <!-- ===================== 團隊 TEAMS — 6-card grid ===================== -->
+    <section id="careers-teams" class="section reveal" aria-labelledby="teams-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="careers.teamsKicker"><span class="dot" aria-hidden="true"></span>TEAM FUNCTIONS</span>
+            <h2 id="teams-title" data-i18n="careers.teamsTitle">IT 智能部，六大職能</h2>
+            <p class="section-lede" data-i18n="careers.teamsLede">每個職能團隊都是獨立授權的作戰單元，對其領域的架構決策、交付品質與業務連續性負完整責任。</p>
+          </div>
+        </header>
+
+        <div class="teams-grid" role="list" aria-label="IT 智能部六大職能">
+
+          <!-- T1 Engineering -->
+          <article class="card card--heavy team-card reveal" style="--i:0" role="listitem">
+            <div class="team-card__head">
+              <span class="team-card__idx" aria-hidden="true">T1</span>
+              <div>
+                <h3 data-i18n="careers.team1Name">工程整合</h3>
+                <span class="c-en" data-i18n="careers.team1En">ENGINEERING &amp; INTEGRATION</span>
+              </div>
+            </div>
+            <p data-i18n="careers.team1Desc">制定 IT/OT 六層技術堆疊藍圖、Gate 審查流程；打通 ISA-95 L3↔L4 數據流：ERP/PLM、AMHS/MCS、LIMS、FMCS。</p>
+            <div class="c-cluster">
+              <span class="c-tag" data-i18n="careers.team1Tag1">六層架構</span>
+              <span class="c-tag" data-i18n="careers.team1Tag2">ISA-95</span>
+            </div>
+          </article>
+
+          <!-- T2 MES -->
+          <article class="card card--heavy team-card reveal" style="--i:1" role="listitem">
+            <div class="team-card__head">
+              <span class="team-card__idx" aria-hidden="true">T2</span>
+              <div>
+                <h3 data-i18n="careers.team2Name">MES / EAP</h3>
+                <span class="c-en" data-i18n="careers.team2En">MANUFACTURING EXECUTION</span>
+              </div>
+            </div>
+            <p data-i18n="careers.team2Desc">高量產 MES 平台（FAB300）實施、SECS-GEM／GEM300 機台聯調、WIP 調度優化與 APC R2R+FDC 閉環。</p>
+            <div class="c-cluster">
+              <span class="c-tag" data-i18n="careers.team2Tag1">FAB300</span>
+              <span class="c-tag" data-i18n="careers.team2Tag2">SECS-GEM</span>
+            </div>
+          </article>
+
+          <!-- T3 Network -->
+          <article class="card card--heavy team-card reveal" style="--i:2" role="listitem">
+            <div class="team-card__head">
+              <span class="team-card__idx" aria-hidden="true">T3</span>
+              <div>
+                <h3 data-i18n="careers.team3Name">網絡</h3>
+                <span class="c-en" data-i18n="careers.team3En">NETWORK FABRIC</span>
+              </div>
+            </div>
+            <p data-i18n="careers.team3Desc">Quantum-X800 InfiniBand 800Gb/s AI Fabric、Spectrum-X 東西向交換及南北向生產網設計與維運。</p>
+            <div class="c-cluster">
+              <span class="c-tag" data-i18n="careers.team3Tag1">Quantum-X800</span>
+              <span class="c-tag" data-i18n="careers.team3Tag2">Spectrum-X</span>
+            </div>
+          </article>
+
+          <!-- T4 AI/ML -->
+          <article class="card card--heavy team-card reveal" style="--i:3" role="listitem">
+            <div class="team-card__head">
+              <span class="team-card__idx" aria-hidden="true">T4</span>
+              <div>
+                <h3 data-i18n="careers.team4Name">AI / MLOps</h3>
+                <span class="c-en" data-i18n="careers.team4En">AI &amp; MLOPS</span>
+              </div>
+            </div>
+            <p data-i18n="careers.team4Desc">模型訓練與部署平台（基於 GB300 AI Fabric）、Agentic RAG 開發、Digital Twin 算力供給與 MLOps 流水線。</p>
+            <div class="c-cluster">
+              <span class="c-tag" data-i18n="careers.team4Tag1">GB300 NVL72</span>
+              <span class="c-tag" data-i18n="careers.team4Tag2">Agentic RAG</span>
+            </div>
+          </article>
+
+          <!-- T5 Security -->
+          <article class="card card--heavy team-card reveal" style="--i:4" role="listitem">
+            <div class="team-card__head">
+              <span class="team-card__idx" aria-hidden="true">T5</span>
+              <div>
+                <h3 data-i18n="careers.team5Name">資安 / SOC</h3>
+                <span class="c-en" data-i18n="careers.team5En">SECURITY &amp; SOC</span>
+              </div>
+            </div>
+            <p data-i18n="careers.team5Desc">OT 入侵偵測與資產可視化、SOC 24×7 SIEM/SOAR 運營、NGFW/EDR/IAM/PAM，對齊 IEC 62443 與等保 2.0 三級。</p>
+            <div class="c-cluster">
+              <span class="c-tag" data-i18n="careers.team5Tag1">IEC 62443</span>
+              <span class="c-tag" data-i18n="careers.team5Tag2">SIEM/SOAR</span>
+            </div>
+          </article>
+
+          <!-- T6 PMO -->
+          <article class="card card--heavy team-card reveal" style="--i:5" role="listitem">
+            <div class="team-card__head">
+              <span class="team-card__idx" aria-hidden="true">T6</span>
+              <div>
+                <h3 data-i18n="careers.team6Name">PMO 治理</h3>
+                <span class="c-en" data-i18n="careers.team6En">PMO &amp; GOVERNANCE</span>
+              </div>
+            </div>
+            <p data-i18n="careers.team6Desc">RACI 管理、8 道 Gate 審查、三級風險升級與 DR 季度演練；跨廠知識模板歸檔，CCC 中控全廠可觀測性。</p>
+            <div class="c-cluster">
+              <span class="c-tag" data-i18n="careers.team6Tag1">RACI</span>
+              <span class="c-tag" data-i18n="careers.team6Tag2">8 Gate</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 代表性職缺 OPEN ROLES — .card-styled table ===================== -->
+    <section id="careers-roles" class="section reveal" aria-labelledby="roles-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="careers.rolesKicker"><span class="dot" aria-hidden="true"></span>OPEN ROLES</span>
+            <h2 id="roles-title" data-i18n="careers.rolesTitle">代表性職缺</h2>
+            <p class="section-lede" data-i18n="careers.rolesLede">以下為現階段代表性開放崗位。全職、外派到廠，依建廠進度逐步錄用。未見到您的專業？歡迎主動聯絡。</p>
+          </div>
+        </header>
+
+        <div class="card card--heavy roles-card reveal">
+          <table class="roles-table">
+            <caption data-i18n="careers.rolesTitle">代表性職缺</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="careers.rolesColCode">編號</th>
+                <th scope="col" data-i18n="careers.rolesColRole">職位</th>
+                <th scope="col" data-i18n="careers.rolesColTeam">團隊</th>
+                <th scope="col" data-i18n="careers.rolesColPhase">階段</th>
+                <th scope="col" data-i18n="careers.rolesColLevel">級別</th>
+                <th scope="col" data-i18n="careers.rolesColApply">投遞</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <!-- JD-001 -->
+              <tr>
+                <td data-th="編號" data-i18n-attr="data-th:careers.rolesColCode"><span class="role-code">JD-001</span></td>
+                <td data-th="職位" data-i18n-attr="data-th:careers.rolesColRole">
+                  <span class="role-title" data-i18n="careers.role1Title">IT/OT 解決方案架構師</span>
+                  <span class="role-en" data-i18n="careers.role1En">IT/OT SOLUTION ARCHITECT</span>
+                </td>
+                <td data-th="團隊" data-i18n-attr="data-th:careers.rolesColTeam"><span class="role-cell-mute" data-i18n="careers.roleTeamArch">工程整合</span></td>
+                <td data-th="階段" data-i18n-attr="data-th:careers.rolesColPhase"><span class="role-cell-mute" data-i18n="careers.role1Phase">裝機期優先</span></td>
+                <td data-th="級別" data-i18n-attr="data-th:careers.rolesColLevel"><span class="role-cell-mute" data-i18n="careers.role1Level">高級 / Staff</span></td>
+                <td class="role-apply-cell" data-th="投遞" data-i18n-attr="data-th:careers.rolesColApply">
+                  <a class="btn--primary btn--sm role-apply" href="mailto:hello@shinylogic.tech?subject=應徵：IT/OT 解決方案架構師 JD-001" aria-label="應徵 IT/OT 解決方案架構師">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="careers.applyBtn">投遞</span>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- JD-002 -->
+              <tr>
+                <td data-th="編號" data-i18n-attr="data-th:careers.rolesColCode"><span class="role-code">JD-002</span></td>
+                <td data-th="職位" data-i18n-attr="data-th:careers.rolesColRole">
+                  <span class="role-title" data-i18n="careers.role2Title">MES 資深工程師（FAB300）</span>
+                  <span class="role-en" data-i18n="careers.role2En">SR. MES ENGINEER — FAB300</span>
+                </td>
+                <td data-th="團隊" data-i18n-attr="data-th:careers.rolesColTeam"><span class="role-cell-mute" data-i18n="careers.roleTeamMes">MES / EAP</span></td>
+                <td data-th="階段" data-i18n-attr="data-th:careers.rolesColPhase"><span class="role-cell-mute" data-i18n="careers.role2Phase">裝機期優先</span></td>
+                <td data-th="級別" data-i18n-attr="data-th:careers.rolesColLevel"><span class="role-cell-mute" data-i18n="careers.role2Level">中高級</span></td>
+                <td class="role-apply-cell" data-th="投遞" data-i18n-attr="data-th:careers.rolesColApply">
+                  <a class="btn--primary btn--sm role-apply" href="mailto:hello@shinylogic.tech?subject=應徵：MES 資深工程師（FAB300）JD-002" aria-label="應徵 MES 資深工程師">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="careers.applyBtn">投遞</span>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- JD-003 -->
+              <tr>
+                <td data-th="編號" data-i18n-attr="data-th:careers.rolesColCode"><span class="role-code">JD-003</span></td>
+                <td data-th="職位" data-i18n-attr="data-th:careers.rolesColRole">
+                  <span class="role-title" data-i18n="careers.role3Title">AI/MLOps 工程師（GPU 叢集）</span>
+                  <span class="role-en" data-i18n="careers.role3En">AI/MLOPS ENGINEER — GPU CLUSTER</span>
+                </td>
+                <td data-th="團隊" data-i18n-attr="data-th:careers.rolesColTeam"><span class="role-cell-mute" data-i18n="careers.roleTeamAi">AI / MLOps</span></td>
+                <td data-th="階段" data-i18n-attr="data-th:careers.rolesColPhase"><span class="role-cell-mute" data-i18n="careers.role3Phase">裝機期 — 試產期</span></td>
+                <td data-th="級別" data-i18n-attr="data-th:careers.rolesColLevel"><span class="role-cell-mute" data-i18n="careers.role3Level">中高級 / Senior</span></td>
+                <td class="role-apply-cell" data-th="投遞" data-i18n-attr="data-th:careers.rolesColApply">
+                  <a class="btn--primary btn--sm role-apply" href="mailto:hello@shinylogic.tech?subject=應徵：AI/MLOps 工程師（GPU 叢集）JD-003" aria-label="應徵 AI/MLOps 工程師">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="careers.applyBtn">投遞</span>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- JD-004 -->
+              <tr>
+                <td data-th="編號" data-i18n-attr="data-th:careers.rolesColCode"><span class="role-code">JD-004</span></td>
+                <td data-th="職位" data-i18n-attr="data-th:careers.rolesColRole">
+                  <span class="role-title" data-i18n="careers.role4Title">OT 資安工程師 / SOC 分析師</span>
+                  <span class="role-en" data-i18n="careers.role4En">OT SECURITY ENGINEER / SOC ANALYST</span>
+                </td>
+                <td data-th="團隊" data-i18n-attr="data-th:careers.rolesColTeam"><span class="role-cell-mute" data-i18n="careers.roleTeamSec">資安 / SOC</span></td>
+                <td data-th="階段" data-i18n-attr="data-th:careers.rolesColPhase"><span class="role-cell-mute" data-i18n="careers.role4Phase">裝機期優先</span></td>
+                <td data-th="級別" data-i18n-attr="data-th:careers.rolesColLevel"><span class="role-cell-mute" data-i18n="careers.role4Level">中級 / Mid</span></td>
+                <td class="role-apply-cell" data-th="投遞" data-i18n-attr="data-th:careers.rolesColApply">
+                  <a class="btn--primary btn--sm role-apply" href="mailto:hello@shinylogic.tech?subject=應徵：OT 資安工程師 / SOC 分析師 JD-004" aria-label="應徵 OT 資安工程師 / SOC 分析師">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="careers.applyBtn">投遞</span>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- JD-005 -->
+              <tr>
+                <td data-th="編號" data-i18n-attr="data-th:careers.rolesColCode"><span class="role-code">JD-005</span></td>
+                <td data-th="職位" data-i18n-attr="data-th:careers.rolesColRole">
+                  <span class="role-title" data-i18n="careers.role5Title">網絡工程師（InfiniBand / OT）</span>
+                  <span class="role-en" data-i18n="careers.role5En">NETWORK ENGINEER — INFINIBAND &amp; OT</span>
+                </td>
+                <td data-th="團隊" data-i18n-attr="data-th:careers.rolesColTeam"><span class="role-cell-mute" data-i18n="careers.roleTeamNet">網絡</span></td>
+                <td data-th="階段" data-i18n-attr="data-th:careers.rolesColPhase"><span class="role-cell-mute" data-i18n="careers.role5Phase">建廠 — 裝機期</span></td>
+                <td data-th="級別" data-i18n-attr="data-th:careers.rolesColLevel"><span class="role-cell-mute" data-i18n="careers.role5Level">中高級</span></td>
+                <td class="role-apply-cell" data-th="投遞" data-i18n-attr="data-th:careers.rolesColApply">
+                  <a class="btn--primary btn--sm role-apply" href="mailto:hello@shinylogic.tech?subject=應徵：網絡工程師（InfiniBand / OT）JD-005" aria-label="應徵網絡工程師">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="careers.applyBtn">投遞</span>
+                  </a>
+                </td>
+              </tr>
+
+              <!-- JD-006 -->
+              <tr>
+                <td data-th="編號" data-i18n-attr="data-th:careers.rolesColCode"><span class="role-code">JD-006</span></td>
+                <td data-th="職位" data-i18n-attr="data-th:careers.rolesColRole">
+                  <span class="role-title" data-i18n="careers.role6Title">DR / 業務連續性工程師</span>
+                  <span class="role-en" data-i18n="careers.role6En">DR &amp; BUSINESS CONTINUITY ENGINEER</span>
+                </td>
+                <td data-th="團隊" data-i18n-attr="data-th:careers.rolesColTeam"><span class="role-cell-mute" data-i18n="careers.roleTeamDr">PMO 治理</span></td>
+                <td data-th="階段" data-i18n-attr="data-th:careers.rolesColPhase"><span class="role-cell-mute" data-i18n="careers.role6Phase">試產期優先</span></td>
+                <td data-th="級別" data-i18n-attr="data-th:careers.rolesColLevel"><span class="role-cell-mute" data-i18n="careers.role6Level">中高級</span></td>
+                <td class="role-apply-cell" data-th="投遞" data-i18n-attr="data-th:careers.rolesColApply">
+                  <a class="btn--primary btn--sm role-apply" href="mailto:hello@shinylogic.tech?subject=應徵：DR / 業務連續性工程師 JD-006" aria-label="應徵 DR / 業務連續性工程師">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span data-i18n="careers.applyBtn">投遞</span>
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <p class="roles-open-call reveal">
+          <span data-i18n="careers.rolesOpenCall">未見到您的專業？我們對所有具備晶圓廠 IT/OT 背景的工程師開放 —</span>
+          <a href="mailto:hello@shinylogic.tech" data-i18n="careers.rolesOpenCallLink">歡迎主動聯絡</a>。
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 文化 CULTURE — 3-block ===================== -->
+    <section id="careers-culture" class="section reveal" aria-labelledby="culture-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="careers.cultureKicker"><span class="dot" aria-hidden="true"></span>CULTURE &amp; VALUES</span>
+            <h2 id="culture-title" data-i18n="careers.cultureTitle">拿授權，拿責任</h2>
+            <p class="section-lede" data-i18n="careers.cultureLede">我們不是一家用流程規避責任的公司。每一個角色都有清晰的 RACI A（Accountable）— 你對自己領域的決策結果負責，也擁有推動它所需的全部授權。</p>
+          </div>
+        </header>
+
+        <div class="culture-grid">
+
+          <article class="card card--heavy culture-block reveal" style="--i:0">
+            <span class="culture-block__eyebrow" data-i18n="careers.culture1Kicker">PRINCIPLE 01</span>
+            <h3 data-i18n="careers.culture1Title">授權不是口號</h3>
+            <p data-i18n="careers.culture1Body">每個技術決策都有且只有一個 A（Accountable Owner）。沒有「上面還要核准」的迴圈 — 如果你是 A，你就有最終拍板權，也承擔結果。我們以合約 Gate 確認，不以層級審批代替。</p>
+          </article>
+
+          <article class="card card--heavy culture-block reveal" style="--i:1">
+            <span class="culture-block__eyebrow" data-i18n="careers.culture2Kicker">PRINCIPLE 02</span>
+            <h3 data-i18n="careers.culture2Title">責任由架構承諾</h3>
+            <p data-i18n="careers.culture2Body">SLO ≥ 95%、RTO ≤ 4hr、良率 ≥ 90% 不是 KPI 口號，而是寫入合約的承諾。這代表每一個系統設計都有後果，我們的工程師不只交付，更守住業務連續性。</p>
+          </article>
+
+          <article class="card card--heavy culture-block reveal" style="--i:2">
+            <span class="culture-block__eyebrow" data-i18n="careers.culture3Kicker">PRINCIPLE 03</span>
+            <h3 data-i18n="careers.culture3Title">數字說話，風險透明</h3>
+            <p data-i18n="careers.culture3Body">三級風險升級（紅/黃/綠），DR 季度演練納入 Review 閉環，跨廠模板 100% 歸檔。沒有隱藏問題的文化，只有面對問題的工具與流程。</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== APPLY CTA (.card--accent) ===================== -->
+    <section id="careers-apply" class="section" aria-labelledby="apply-title">
+      <div class="wrap">
+        <div class="card card--accent apply-card rim reveal">
+          <span class="kicker" data-i18n="careers.applyKicker"><span class="dot" aria-hidden="true"></span>APPLY</span>
+          <h2 id="apply-title" data-i18n-html="careers.applyTitle">拿授權、拿責任 — 在真實場景中<span class="em">驅動決策</span>。</h2>
+          <p data-i18n="careers.applyLede">將您的履歷與期望職位發送至我們的招募信箱。無填表、無 ATS 迷宮 — 直接聯繫負責人。</p>
+
+          <a class="apply-card__email" href="mailto:hello@shinylogic.tech" aria-label="寄送履歷至 hello@shinylogic.tech">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hello@shinylogic.tech
+          </a>
+
+          <div class="apply-card__btns">
+            <a class="btn--primary btn--lg" href="mailto:hello@shinylogic.tech" data-i18n="careers.applyCtaPrimary">立即投遞履歷</a>
+            <a class="btn--ghost" href="contact.html" data-i18n="careers.applyCtaGhost">
+              聯絡我們
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER (§6.11) ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
+
+        <!-- col 1: logo mark + wordmark + descriptor -->
+        <div class="footer__brand">
+          <div class="footer__brand-row">
+            <img class="footer__logo" src="logo.png" alt="" width="40" height="40" decoding="async">
+            <div>
+              <div class="brand__en">SHINYLOGIC</div>
+              <div class="brand__tc">顯藝科技</div>
+            </div>
+          </div>
+          <p class="footer__desc" data-i18n="common.descriptor">智能晶圓廠 IT/OT 全棧系統整合商</p>
+        </div>
+
+        <!-- col 2: sitemap -->
+        <nav aria-label="網站地圖" data-i18n-attr="aria-label:foot.ariaSitemap">
+          <p class="footer__nav-head" data-i18n="foot.grpCompany">公司</p>
+          <ul class="footer__nav-list">
+            <li><a href="about.html" data-i18n="nav.about">關於</a></li>
+            <li><a href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+            <li><a href="technology.html" data-i18n="nav.technology">技術</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+            <li><a href="careers.html" data-i18n="nav.careers">招募</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">聯絡</a></li>
+          </ul>
+        </nav>
+
+        <!-- col 3: language switcher + email -->
+        <div class="footer__contact">
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+          <a href="mailto:hello@shinylogic.tech" class="footer__email" data-i18n="about.ctaEmail">hello@shinylogic.tech</a>
+        </div>
+
+      </div>
+
+      <hr class="footer__divider" aria-hidden="true">
+
+      <div class="footer__meta">
+        <p class="footer__meta-line">USD 1 = RMB 7.2（規劃匯率）· 金額單位 RMB 萬 · 報價基準 2026 Q2</p>
+        <p class="footer__meta-line">FAB300 REFERENCE BUILD · CapEx 一次性 RMB 4.35 億 · 3 年 TCO RMB 6.07 億</p>
+      </div>
+
+      <p class="footer__copy" data-i18n="foot.copy">© 2026 顯藝科技 ShinyLogic. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

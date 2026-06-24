@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="p-technology">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技術 · 顯藝科技 ShinyLogic</title>
+  <meta name="description" content="顯藝科技技術深探：Blackwell Ultra 248 GPU 算力底座、Quantum-X800 / Spectrum-X / ConnectX-8 高速網絡、高量產 MES 平台（FAB300）七模組、數據與 AI 平台、OT/IT 安全架構與 RTO ≤ 4hr 異地備援。">
+
+  <!-- theme + canonical -->
+  <meta name="theme-color" content="#f4f6f9">
+  <link rel="canonical" href="https://robertoshiu.github.io/shiny2/technology.html">
+
+  <!-- favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="顯藝科技 ShinyLogic">
+  <meta property="og:title" content="技術深探 · 顯藝科技 ShinyLogic">
+  <meta property="og:description" content="從 NVIDIA Blackwell Ultra 248 GPU 算力底座、Quantum-X800 高速網絡、FAB300 MES 七模組，到 OT/IT 雙域安全與 RTO ≤ 4hr 備援架構，顯藝科技智能晶圓廠技術全覽。">
+  <meta property="og:url" content="https://robertoshiu.github.io/shiny2/technology.html">
+  <meta property="og:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_Hant">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_Hans">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="技術深探 · 顯藝科技 ShinyLogic">
+  <meta name="twitter:description" content="從 NVIDIA Blackwell Ultra 248 GPU 算力底座、Quantum-X800 高速網絡、FAB300 MES 七模組，到 OT/IT 雙域安全與 RTO ≤ 4hr 備援架構，顯藝科技智能晶圓廠技術全覽。">
+  <meta name="twitter:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+
+  <!-- fonts — preconnect + swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- no-JS: neutralize reveal hidden state so content is always readable -->
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
+  <script defer src="i18n-dict.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- mesh background (§2.5) — two fixed pseudo-elements, z-index:0 -->
+  <div class="mesh" aria-hidden="true"></div>
+
+  <!-- ===================== NAV (§6.1) ===================== -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="主導覽" data-i18n-attr="aria-label:nav.ariaPrimary">
+
+      <!-- brand: logo mark (logo.png, §7.1) + wordmark -->
+      <a class="brand" href="index.html" aria-label="顯藝科技 ShinyLogic 首頁" data-i18n-attr="aria-label:nav.ariaHome">
+        <img class="brand__logo" src="logo.png" alt="顯藝科技 ShinyLogic" width="28" height="28" decoding="async">
+        <span class="brand__col">
+          <span class="brand__en">SHINYLOGIC</span>
+          <span class="brand__tc">顯藝科技</span>
+        </span>
+      </a>
+
+      <!-- desktop nav links -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="about.html" data-i18n="nav.about">關於</a></li>
+        <li><a class="nav-link" href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+        <li><a class="nav-link is-active" href="technology.html" aria-current="page" data-i18n="nav.technology">技術</a></li>
+        <li><a class="nav-link" href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+        <li><a class="nav-link" href="careers.html" data-i18n="nav.careers">招募</a></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+        </li>
+        <li>
+          <a class="btn--primary btn--sm nav-cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+        </li>
+      </ul>
+
+      <!-- hamburger (mobile) -->
+      <button class="nav__burger" id="navToggle"
+              aria-label="開啟選單"
+              aria-expanded="false"
+              aria-controls="navMobile"
+              data-i18n-attr="aria-label:nav.menuOpen">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- mobile menu panel -->
+  <nav class="nav-mobile" id="navMobile" aria-label="行動導覽">
+    <a href="about.html" data-i18n="nav.about">關於</a>
+    <a href="solutions.html" data-i18n="nav.solutions">解決方案</a>
+    <a href="technology.html" class="is-active" aria-current="page" data-i18n="nav.technology">技術</a>
+    <a href="case-studies.html" data-i18n="nav.cases">方法論</a>
+    <a href="careers.html" data-i18n="nav.careers">招募</a>
+    <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+    </div>
+    <a class="btn--primary nav-mobile__cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- ===================== PAGE HERO ===================== -->
+    <section class="section tech-hero reveal" style="--i:0" aria-labelledby="tech-hero-title">
+      <div class="wrap">
+        <div class="tech-hero__inner">
+          <span class="kicker" data-i18n="tech.heroKicker">
+            <span class="dot" aria-hidden="true"></span>
+            工程技術深探 · ENGINEERING DEEP-DIVE
+          </span>
+          <h1 id="tech-hero-title" data-i18n-html="tech.heroTitle">智能晶圓廠的<span class="em">技術底座</span></h1>
+          <p class="tech-hero__lede" data-i18n="tech.heroLede">
+            從 NVIDIA Blackwell Ultra 248 GPU 算力底座、高量產 MES 平台（FAB300）七模組，到 OT/IT 雙域安全架構與 RTO ≤ 4hr 異地備援 — 每一層技術均有規格、合規與合約為後盾。
+          </p>
+
+          <div class="tech-hero__metrics" role="list" aria-label="技術概要指標">
+            <div class="tech-hero__metric" role="listitem">
+              <span class="n num">248<small> GPU</small></span>
+              <span class="l mono" data-i18n="tech.heroM1Sub">AI COMPUTE</span>
+            </div>
+            <div class="tech-hero__metric" role="listitem">
+              <span class="n num">4<small> PB</small></span>
+              <span class="l mono" data-i18n="tech.heroM2Sub">STORAGE</span>
+            </div>
+            <div class="tech-hero__metric" role="listitem">
+              <span class="n num">≤ 4<small> hr</small></span>
+              <span class="l mono" data-i18n="tech.heroM3Sub">RESILIENCE</span>
+            </div>
+            <div class="tech-hero__metric" role="listitem">
+              <span class="n num">7</span>
+              <span class="l mono" data-i18n="tech.heroM4Sub">FAB300 MODULES</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 01 · AI COMPUTE ===================== -->
+    <section id="tech-compute" class="section reveal" style="--i:0" aria-labelledby="tech-compute-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="tech.computeKicker"><span class="dot" aria-hidden="true"></span>01 · AI COMPUTE</span>
+            <h2 id="tech-compute-title" data-i18n="tech.computeTitle">Blackwell Ultra 算力底座</h2>
+            <p class="section-lede" data-i18n="tech.computeLede">3 × GB300 NVL72 構成 AI Fabric，HGX B300 承擔邊緣推理，Quantum-X800 全互聯 — 為 Digital Twin 與 Agentic RAG 提供持續決策算力。</p>
+          </div>
+        </header>
+
+        <div class="tech-compute__body">
+
+          <!-- LEFT: big stat + spec rows + cooling note -->
+          <div class="card card--heavy tech-compute__left">
+            <div class="tech-compute__big num" aria-label="248 AI GPU">248<small> GPU</small></div>
+            <div class="tech-compute__sub mono" data-i18n="tech.computeHeroSub">FAB300 總配置</div>
+
+            <p class="tech-spec-head mono" data-i18n="tech.computeConfigHead">// HARDWARE CONFIGURATION</p>
+            <dl class="tech-spec-list">
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key">GB300 NVL72 × 3</dt>
+                <dd class="tech-spec-val" data-i18n="tech.computeVal1">GB300 NVL72 算力 · 液冷</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key">HGX B300 × 4</dt>
+                <dd class="tech-spec-val" data-i18n="tech.computeVal2">HGX B300 推理節點</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key">Quantum-X800</dt>
+                <dd class="tech-spec-val">InfiniBand 800Gb/s XDR</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key">Spectrum-X</dt>
+                <dd class="tech-spec-val">SN5600 800Gb/s</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key">ConnectX-8</dt>
+                <dd class="tech-spec-val">SuperNIC + LinkX</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key" data-i18n="tech.computeKey6">儲存</dt>
+                <dd class="tech-spec-val" data-i18n="tech.computeVal6">NVMe 數據湖 · 4 PB</dd>
+              </div>
+            </dl>
+
+            <p class="tech-compute__note" data-i18n="tech.computeCoolNote">GB300 NVL72 必須液冷，機房供電依液冷規格規劃。</p>
+          </div><!-- /.tech-compute__left -->
+
+          <!-- RIGHT: 248-GPU dot grid (256 dots, 248 filled, concentric-hairline backdrop) -->
+          <div class="tech-compute__right">
+            <div class="tech-dotgrid card card--heavy"
+                 role="img"
+                 data-i18n-attr="aria-label:tech.computeAriaGrid"
+                 aria-label="GPU 配置示意圖：256 格中 248 格為已配置 AI GPU，含 GB300 NVL72 算力 GPU 與 HGX B300 推理 GPU。">
+              <p class="tech-spec-head mono tech-dotgrid__telem" aria-hidden="true">// FIG.01 · 248 / 256 GPU</p>
+              <div class="tech-dotgrid__field" aria-hidden="true">
+                <span class="tech-dotgrid__rings" aria-hidden="true"></span>
+                <div class="tech-dotgrid__dots">
+                  <!-- 256 dots: 248 filled (.is-on), last 8 empty -->
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
+                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-dotgrid__legend" role="list" aria-label="GPU 配置圖例">
+              <div class="tech-dotgrid__legend-item" role="listitem">
+                <span class="tech-dotgrid__legend-dot tech-dotgrid__legend-dot--on" aria-hidden="true"></span>
+                <span class="mono" data-i18n="tech.computeLegendA">已配置 AI GPU · GB300 NVL72 + HGX B300</span>
+              </div>
+              <div class="tech-dotgrid__legend-item" role="listitem">
+                <span class="tech-dotgrid__legend-dot" aria-hidden="true"></span>
+                <span class="mono" data-i18n="tech.computeLegendB">擴充保留位</span>
+              </div>
+            </div>
+          </div><!-- /.tech-compute__right -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 · NETWORK FABRIC ===================== -->
+    <section id="tech-network" class="section reveal" style="--i:0" aria-labelledby="tech-network-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="tech.networkKicker"><span class="dot" aria-hidden="true"></span>02 · NETWORK FABRIC</span>
+            <h2 id="tech-network-title" data-i18n="tech.networkTitle">高速網絡 Fabric</h2>
+            <p class="section-lede" data-i18n="tech.networkLede">Quantum-X800 InfiniBand 覆蓋東西向 AI 計算網，Spectrum-X 承擔南北向生產網，ConnectX-8 SuperNIC 深入每台 GPU 節點 — 800Gb/s XDR 全互聯。</p>
+          </div>
+        </header>
+
+        <div class="tech-net__cards">
+
+          <!-- Quantum-X800 -->
+          <div class="card card--heavy tech-net__card reveal" style="--i:0">
+            <div class="tech-net__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="14" cy="14" r="3"/>
+                <line x1="14" y1="11" x2="14" y2="2"/>
+                <line x1="17.1" y1="11" x2="22" y2="6.1"/>
+                <line x1="17" y1="14" x2="26" y2="14"/>
+                <line x1="14" y1="17" x2="14" y2="26"/>
+                <line x1="10.9" y1="11" x2="6" y2="6.1" stroke-dasharray="2 1.5"/>
+                <line x1="11" y1="14" x2="2" y2="14" stroke-dasharray="2 1.5"/>
+              </svg>
+            </div>
+            <h3 class="tech-net__name" data-i18n="tech.net1Name">Quantum-X800 InfiniBand</h3>
+            <span class="tech-net__spec mono" data-i18n="tech.net1Spec">144-port · 800Gb/s XDR</span>
+            <p class="tech-net__desc" data-i18n="tech.net1Desc">東西向 AI 計算互聯。GB300 NVL72 節點全互聯，支撐高頻張量並行訓練與 Digital Twin 即時數據流。</p>
+            <div class="tech-net__chips">
+              <span class="tech-tag" data-i18n="tech.net1Tag1">144-port Switch</span>
+              <span class="tech-tag" data-i18n="tech.net1Tag2">800Gb/s XDR</span>
+              <span class="tech-tag" data-i18n="tech.net1Tag3">東西向 AI 網</span>
+            </div>
+          </div>
+
+          <!-- Spectrum-X SN5600 -->
+          <div class="card card--heavy tech-net__card reveal" style="--i:1">
+            <div class="tech-net__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <rect x="2" y="9" width="24" height="10" rx="1.5"/>
+                <line x1="6" y1="9" x2="6" y2="19" stroke-width="1"/>
+                <line x1="10" y1="9" x2="10" y2="19" stroke-width="1"/>
+                <line x1="14" y1="9" x2="14" y2="19" stroke-width="1"/>
+                <line x1="18" y1="9" x2="18" y2="19" stroke-width="1"/>
+                <line x1="22" y1="9" x2="22" y2="19" stroke-width="1"/>
+                <line x1="8" y1="5" x2="8" y2="9"/>
+                <line x1="14" y1="4" x2="14" y2="9"/>
+                <line x1="20" y1="5" x2="20" y2="9"/>
+                <line x1="8" y1="19" x2="8" y2="24"/>
+                <line x1="14" y1="19" x2="14" y2="24"/>
+                <line x1="20" y1="19" x2="20" y2="24"/>
+              </svg>
+            </div>
+            <h3 class="tech-net__name" data-i18n="tech.net2Name">Spectrum-X SN5600</h3>
+            <span class="tech-net__spec mono" data-i18n="tech.net2Spec">800Gb/s · 乙太網路</span>
+            <p class="tech-net__desc" data-i18n="tech.net2Desc">南北向生產網與 AI 服務網。橋接 OT 生產段與 AI 應用層，對齊 ISA-95 L3/L4 分段。</p>
+            <div class="tech-net__chips">
+              <span class="tech-tag" data-i18n="tech.net2Tag1">SN5600</span>
+              <span class="tech-tag" data-i18n="tech.net2Tag2">800Gb/s</span>
+              <span class="tech-tag" data-i18n="tech.net2Tag3">南北向生產網</span>
+            </div>
+          </div>
+
+          <!-- ConnectX-8 -->
+          <div class="card card--heavy tech-net__card reveal" style="--i:2">
+            <div class="tech-net__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <rect x="2" y="5" width="18" height="18" rx="1.5"/>
+                <rect x="4" y="21" width="14" height="4" rx=".5" stroke-width="1"/>
+                <rect x="6" y="9" width="10" height="8" rx="1" stroke-width="1.2"/>
+                <line x1="20" y1="9" x2="26" y2="9"/>
+                <line x1="20" y1="13" x2="26" y2="13"/>
+                <line x1="20" y1="17" x2="26" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="tech-net__name" data-i18n="tech.net3Name">ConnectX-8 SuperNIC</h3>
+            <span class="tech-net__spec mono" data-i18n="tech.net3Spec">SuperNIC + LinkX</span>
+            <p class="tech-net__desc" data-i18n="tech.net3Desc">每台 GPU 節點的網路介面卡，RDMA 卸載降低 CPU 負擔，LinkX 光纖模組提供低損耗傳輸。</p>
+            <div class="tech-net__chips">
+              <span class="tech-tag" data-i18n="tech.net3Tag1">ConnectX-8</span>
+              <span class="tech-tag" data-i18n="tech.net3Tag2">RDMA 卸載</span>
+              <span class="tech-tag" data-i18n="tech.net3Tag3">LinkX 光纖</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- bandwidth metrics bar -->
+        <div class="tech-net__metrics reveal" style="--i:3" role="list" aria-label="網絡關鍵指標">
+          <div class="tech-net__metric-cell" role="listitem">
+            <div class="tech-net__metric-num num">800<small> Gb/s</small></div>
+            <div class="tech-net__metric-label mono" data-i18n="tech.networkBandwidth">東西向頻寬</div>
+          </div>
+          <div class="tech-net__metric-cell" role="listitem">
+            <div class="tech-net__metric-num num">144<small> -port</small></div>
+            <div class="tech-net__metric-label mono" data-i18n="tech.networkPorts">交換埠位</div>
+          </div>
+          <div class="tech-net__metric-cell" role="listitem">
+            <div class="tech-net__metric-num tech-net__metric-num--text">ConnectX-8</div>
+            <div class="tech-net__metric-label mono" data-i18n="tech.networkNicDesc">每 GPU 節點</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 · MES · FAB300 ===================== -->
+    <section id="tech-mes" class="section reveal" style="--i:0" aria-labelledby="tech-mes-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="tech.mesKicker"><span class="dot" aria-hidden="true"></span>03 · MES · FAB300</span>
+            <h2 id="tech-mes-title"><span data-i18n="tech.mesTitle">高量產 MES 平台</span> <span class="em" data-i18n="tech.mesTitleAccent">FAB300</span></h2>
+            <p class="section-lede" data-i18n="tech.mesLede">高量產（HVM）晶圓廠 MES 旗艦，與設備自動化最深整合，適合先進製程量產爬坡。實證 HVM 量產，授權＋實施依合約議定。</p>
+          </div>
+        </header>
+
+        <div class="tech-mes__body">
+
+          <!-- LEFT: 7-module chip card -->
+          <div class="card card--heavy tech-mes__modules">
+            <div class="tech-mes__panel-head">
+              <span class="tech-spec-head mono" data-i18n="tech.mesModuleHead">// MODULE MAP</span>
+              <span class="tech-mes__sub-label mono" data-i18n="tech.mesModuleSub">FAB300 · 7 MODULES</span>
+            </div>
+            <div class="tech-mes__chips" role="list" aria-label="FAB300 模組清單">
+              <span class="tech-chip" role="listitem"><span class="tech-chip__dot" aria-hidden="true"></span><span data-i18n="tech.mesChip1">Dispatching / WIP 調度</span></span>
+              <span class="tech-chip" role="listitem"><span class="tech-chip__dot" aria-hidden="true"></span><span data-i18n="tech.mesChip2">Genealogy 譜系追溯</span></span>
+              <span class="tech-chip" role="listitem"><span class="tech-chip__dot" aria-hidden="true"></span><span data-i18n="tech.mesChip3">APC · R2R + FDC</span></span>
+              <span class="tech-chip" role="listitem"><span class="tech-chip__dot" aria-hidden="true"></span><span data-i18n="tech.mesChip4">Recipe / RMS 配方管理</span></span>
+              <span class="tech-chip" role="listitem"><span class="tech-chip__dot" aria-hidden="true"></span><span data-i18n="tech.mesChip5">Scheduling / APS 排程</span></span>
+              <span class="tech-chip" role="listitem"><span class="tech-chip__dot" aria-hidden="true"></span><span data-i18n="tech.mesChip6">SPC / YMS 良率</span></span>
+              <span class="tech-chip tech-chip--accent" role="listitem"><span class="tech-chip__dot" aria-hidden="true"></span><span data-i18n="tech.mesChip7">設備整合 EAP / SECS-GEM（GEM300）</span></span>
+            </div>
+          </div>
+
+          <!-- RIGHT: key facts -->
+          <aside class="card card--heavy tech-mes__facts" aria-label="FAB300 關鍵參數">
+            <p class="tech-spec-head mono" data-i18n="tech.mesFactHead">// KEY FACTS</p>
+            <dl class="tech-fact-list">
+              <div class="tech-fact-row">
+                <dt class="tech-fact-label mono" data-i18n="tech.mesFact1Label">定位</dt>
+                <dd class="tech-fact-val" data-i18n="tech.mesFact1Val">HVM 旗艦 MES 龍頭</dd>
+              </div>
+              <div class="tech-fact-row">
+                <dt class="tech-fact-label mono" data-i18n="tech.mesFact2Label">授權＋實施</dt>
+                <dd class="tech-fact-val" data-i18n="tech.mesFact2Val">依合約議定授權規模</dd>
+              </div>
+              <div class="tech-fact-row">
+                <dt class="tech-fact-label mono" data-i18n="tech.mesFact3Label">年維護</dt>
+                <dd class="tech-fact-val" data-i18n="tech.mesFact3Val">依合約 SLA</dd>
+              </div>
+              <div class="tech-fact-row">
+                <dt class="tech-fact-label mono" data-i18n="tech.mesFact4Label">EAP 聯調</dt>
+                <dd class="tech-fact-val" data-i18n="tech.mesFact4Val">8 工藝機台 SECS-GEM / GEM300</dd>
+              </div>
+            </dl>
+            <div class="tech-mes__tags">
+              <span class="tech-tag">FAB300</span>
+              <span class="tech-tag">GEM300</span>
+              <span class="tech-tag">ISA-95</span>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 · DATA & AI ===================== -->
+    <section id="tech-data" class="section reveal" style="--i:0" aria-labelledby="tech-data-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="tech.dataKicker"><span class="dot" aria-hidden="true"></span>04 · DATA &amp; AI</span>
+            <h2 id="tech-data-title" data-i18n="tech.dataTitle">數據與 AI 平台</h2>
+            <p class="section-lede" data-i18n="tech.dataLede">AVEVA PI 承擔時序數據歸檔，Lakehouse 架構支援 EDA 高頻採集；NVMe 數據湖低延遲存取；Omniverse Digital Twin 提供即時 3D 產線映像；Agentic RAG 閉環決策。</p>
+          </div>
+        </header>
+
+        <div class="tech-data__grid">
+
+          <!-- AVEVA PI -->
+          <div class="card card--heavy tech-data__card reveal" style="--i:0">
+            <div class="tech-data__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="24" x2="3" y2="4"/>
+                <line x1="3" y1="24" x2="26" y2="24"/>
+                <polyline points="5,20 8,12 11,16 14,8 17,14 20,10 23,16" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="tech-data__name" data-i18n="tech.dataCard1Name">AVEVA PI 時序歸檔</h3>
+            <span class="tech-data__sub mono" data-i18n="tech.dataCard1Sub">TIME-SERIES HISTORIAN</span>
+            <p class="tech-data__desc" data-i18n="tech.dataCard1Desc">工廠時序數據歸檔標準，覆蓋製程參數、設備狀態與廠務數據，支援合規數據留存。</p>
+            <span class="tech-tag" data-i18n="tech.dataCard1Spec">時序歸檔</span>
+          </div>
+
+          <!-- Lakehouse EDA -->
+          <div class="card card--heavy tech-data__card reveal" style="--i:1">
+            <div class="tech-data__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="14" cy="7" rx="10" ry="3"/>
+                <line x1="4" y1="7" x2="4" y2="21"/>
+                <line x1="24" y1="7" x2="24" y2="21"/>
+                <ellipse cx="14" cy="21" rx="10" ry="3"/>
+                <ellipse cx="14" cy="12" rx="10" ry="3" stroke-width=".8" opacity=".5"/>
+                <ellipse cx="14" cy="16.5" rx="10" ry="3" stroke-width=".8" opacity=".35"/>
+              </svg>
+            </div>
+            <h3 class="tech-data__name" data-i18n="tech.dataCard2Name">Lakehouse EDA</h3>
+            <span class="tech-data__sub mono" data-i18n="tech.dataCard2Sub">HIGH-FREQ DATA LAKE</span>
+            <p class="tech-data__desc" data-i18n="tech.dataCard2Desc">EDA 高頻波形採集，Delta Lake 架構統一批次與串流，為 AI 特徵工程提供結構化數據。</p>
+            <span class="tech-tag" data-i18n="tech.dataCard2Spec">NVMe 數據湖</span>
+          </div>
+
+          <!-- Digital Twin -->
+          <div class="card card--heavy tech-data__card reveal" style="--i:2">
+            <div class="tech-data__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <rect x="2" y="5" width="12" height="12" rx="1"/>
+                <rect x="14" y="11" width="12" height="12" rx="1"/>
+                <path d="M14 11 C14 8, 17 8, 17 11" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+                <polyline points="15.5,9.5 17,11 18.5,9.5" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h3 class="tech-data__name" data-i18n="tech.dataCard3Name">Digital Twin</h3>
+            <span class="tech-data__sub mono" data-i18n="tech.dataCard3Sub">NVIDIA OMNIVERSE</span>
+            <p class="tech-data__desc" data-i18n="tech.dataCard3Desc">即時 3D 產線數位映像，機台狀態、WIP 流與製程配方即時同步，支援虛擬除錯與排程模擬。</p>
+            <span class="tech-tag" data-i18n="tech.dataCard3Spec">Omniverse</span>
+          </div>
+
+          <!-- Agentic RAG -->
+          <div class="card card--heavy tech-data__card reveal" style="--i:3">
+            <div class="tech-data__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 4 A10 10 0 0 1 24 14 A10 10 0 0 1 14 24 A10 10 0 0 1 5 17" fill="none"/>
+                <polyline points="4,13 5,17 9,16"/>
+                <circle cx="14" cy="14" r="3"/>
+                <circle cx="14" cy="14" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3 class="tech-data__name" data-i18n="tech.dataCard4Name">Agentic RAG</h3>
+            <span class="tech-data__sub mono" data-i18n="tech.dataCard4Sub">LLM · DECISION LOOP</span>
+            <p class="tech-data__desc" data-i18n="tech.dataCard4Desc">以 LLM 為推理核心，接收製程異常訊號後自主查閱知識庫、推理根因並閉環回饋配方。</p>
+            <span class="tech-tag" data-i18n="tech.dataCard4Spec">決策閉環</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 · SECURITY ===================== -->
+    <section id="tech-security" class="section reveal" style="--i:0" aria-labelledby="tech-sec-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="tech.secKicker"><span class="dot" aria-hidden="true"></span>05 · SECURITY</span>
+            <h2 id="tech-sec-title" data-i18n="tech.secTitle">資訊安全 OT/IT</h2>
+            <p class="section-lede" data-i18n="tech.secLede">OT 域與 IT 域雙層縱深防禦：OT 入侵偵測與資產可視化提供 OT 可視化與入侵偵測，NGFW 分隔生產段，SIEM/SOAR 驅動 SOC 24×7 — 對齊 IEC 62443、SEMI E187 與 ISA-95。</p>
+          </div>
+        </header>
+
+        <div class="tech-sec__grid">
+
+          <!-- OT Domain -->
+          <div class="card card--heavy tech-sec__card reveal" style="--i:0">
+            <div class="tech-sec__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="13" cy="13" r="5"/>
+                <circle cx="13" cy="13" r="2" stroke-width="1.2"/>
+                <line x1="13" y1="3" x2="13" y2="7" stroke-width="2"/>
+                <line x1="13" y1="19" x2="13" y2="23" stroke-width="2"/>
+                <line x1="3" y1="13" x2="7" y2="13" stroke-width="2"/>
+                <line x1="19" y1="13" x2="23" y2="13" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="tech-sec__name" data-i18n="tech.secDomain1">OT 域</h3>
+            <span class="tech-sec__sub mono" data-i18n="tech.secDomain1Sub">OPERATIONAL TECHNOLOGY</span>
+            <div class="tech-sec__chips">
+              <span class="tech-tag" data-i18n="tech.secOtChip1">OT 入侵偵測與資產可視化</span>
+              <span class="tech-tag" data-i18n="tech.secOtChip2">OT 入侵偵測 (IDS)</span>
+              <span class="tech-tag" data-i18n="tech.secOtChip3">SECS-GEM / OPC UA 監控</span>
+              <span class="tech-tag" data-i18n="tech.secOtChip4">設備固件完整性驗證</span>
+            </div>
+          </div>
+
+          <!-- IT/OT Boundary -->
+          <div class="card card--heavy tech-sec__card tech-sec__card--boundary reveal" style="--i:1">
+            <div class="tech-sec__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <rect x="11" y="2" width="4" height="22" rx="1"/>
+                <polyline points="7,10 11,13 7,16"/>
+                <polyline points="19,10 15,13 19,16"/>
+              </svg>
+            </div>
+            <h3 class="tech-sec__name" data-i18n="tech.secDomain2">IT/OT 邊界</h3>
+            <span class="tech-sec__sub mono" data-i18n="tech.secDomain2Sub">ZONE BOUNDARY</span>
+            <div class="tech-sec__chips">
+              <span class="tech-tag" data-i18n="tech.secBoundChip1">NGFW 下一代防火牆</span>
+              <span class="tech-tag" data-i18n="tech.secBoundChip2">ISA-95 L3/L4 分段</span>
+              <span class="tech-tag" data-i18n="tech.secBoundChip3">VLAN 隔離</span>
+              <span class="tech-tag" data-i18n="tech.secBoundChip4">加密傳輸 TLS 1.3</span>
+            </div>
+          </div>
+
+          <!-- IT Domain -->
+          <div class="card card--heavy tech-sec__card reveal" style="--i:2">
+            <div class="tech-sec__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="4" width="20" height="5" rx="1"/>
+                <rect x="3" y="11" width="20" height="5" rx="1"/>
+                <rect x="3" y="18" width="20" height="5" rx="1"/>
+                <circle cx="20" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="20" cy="13.5" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="20" cy="20.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3 class="tech-sec__name" data-i18n="tech.secDomain3">IT 域</h3>
+            <span class="tech-sec__sub mono" data-i18n="tech.secDomain3Sub">INFORMATION TECHNOLOGY</span>
+            <div class="tech-sec__chips">
+              <span class="tech-tag" data-i18n="tech.secItChip1">SIEM / SOAR</span>
+              <span class="tech-tag" data-i18n="tech.secItChip2">SOC 24×7</span>
+              <span class="tech-tag" data-i18n="tech.secItChip3">EDR / IAM / PAM</span>
+              <span class="tech-tag" data-i18n="tech.secItChip4">威脅情報訂閱</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- compliance alignment strip -->
+        <div class="card card--heavy tech-sec__compliance reveal" style="--i:3">
+          <span class="tech-spec-head mono" data-i18n="tech.secComplianceHead">// COMPLIANCE ALIGNMENT</span>
+          <div class="tech-sec__badges">
+            <span class="tech-badge">IEC 62443</span>
+            <span class="tech-badge">SEMI E187</span>
+            <span class="tech-badge">ISA-95</span>
+            <span class="tech-badge" data-i18n="tech.secBadge4">等保 2.0 三級</span>
+            <span class="tech-badge" data-i18n="tech.secBadge5">密評</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 · RESILIENCE · DR ===================== -->
+    <section id="tech-dr" class="section reveal" style="--i:0" aria-labelledby="tech-dr-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="tech.drKicker"><span class="dot" aria-hidden="true"></span>06 · RESILIENCE · DR</span>
+            <h2 id="tech-dr-title" data-i18n="tech.drTitle">韌性與異地備援</h2>
+            <p class="section-lede" data-i18n="tech.drLede">溫備援跨區域架構、異步複製、SD-WAN 雙 ISP 保障廣域鏈路冗餘；關鍵系統 RTO ≤ 4hr、RPO ≤ 15min，DR 演練納入季度 Review 閉環。</p>
+          </div>
+        </header>
+
+        <div class="tech-dr__body">
+
+          <!-- LEFT: RTO/RPO metrics with concentric-hairline motif -->
+          <div class="tech-dr__metrics">
+            <div class="card card--heavy tech-dr__metric-card tech-dr__metric-card--primary reveal" style="--i:0">
+              <div class="tech-dr__metric-num num">≤ 4<small> hr</small></div>
+              <div class="tech-dr__metric-label mono" data-i18n="tech.drRtoLabel">DR RTO</div>
+              <p class="tech-dr__metric-sub" data-i18n="tech.drRtoSub">關鍵系統復原時間目標</p>
+            </div>
+            <div class="card card--heavy tech-dr__metric-card reveal" style="--i:1">
+              <div class="tech-dr__metric-num num">≤ 15<small> min</small></div>
+              <div class="tech-dr__metric-label mono" data-i18n="tech.drRpoLabel">DR RPO</div>
+              <p class="tech-dr__metric-sub" data-i18n="tech.drRpoSub">數據復原點目標</p>
+            </div>
+          </div>
+
+          <!-- RIGHT: DR architecture spec panel -->
+          <div class="card card--heavy tech-dr__spec-panel reveal" style="--i:2">
+            <p class="tech-spec-head mono" data-i18n="tech.drSpecHead">// DR ARCHITECTURE</p>
+            <dl class="tech-spec-list">
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key" data-i18n="tech.drSpec1Key">拓撲</dt>
+                <dd class="tech-spec-val" data-i18n="tech.drSpec1Val">溫備援（Warm Standby）跨區域</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key" data-i18n="tech.drSpec2Key">複製</dt>
+                <dd class="tech-spec-val" data-i18n="tech.drSpec2Val">異步複製 · 關鍵 DB 延遲 ≤ 15min</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key" data-i18n="tech.drSpec3Key">廣域鏈路</dt>
+                <dd class="tech-spec-val" data-i18n="tech.drSpec3Val">SD-WAN 雙 ISP · 自動切換</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key" data-i18n="tech.drSpec4Key">DR 算力</dt>
+                <dd class="tech-spec-val" data-i18n="tech.drSpec4Val">2 × HGX B300 關鍵推理保留</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key" data-i18n="tech.drSpec5Key">DR 維運</dt>
+                <dd class="tech-spec-val" data-i18n="tech.drSpec5Val">依合約 DR SLA</dd>
+              </div>
+              <div class="tech-spec-row">
+                <dt class="tech-spec-key" data-i18n="tech.drSpec6Key">演練</dt>
+                <dd class="tech-spec-val" data-i18n="tech.drSpec6Val">DR 演練納入季度 Review</dd>
+              </div>
+            </dl>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 07 · COMPLIANCE ===================== -->
+    <section id="tech-compliance" class="section reveal" style="--i:0" aria-labelledby="tech-comp-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="tech.complianceKicker"><span class="dot" aria-hidden="true"></span>07 · COMPLIANCE</span>
+            <h2 id="tech-comp-title" data-i18n="tech.complianceTitle">合規基準</h2>
+            <p class="section-lede" data-i18n="tech.complianceLede">FAB300 建置以 IEC 62443、SEMI E187、ISA-95 與等保 2.0 三級為合規底座，所有架構決策均對齊相關標準。</p>
+          </div>
+        </header>
+
+        <!-- compliance tag row -->
+        <div class="tech-comp__tags reveal" style="--i:0" role="list" aria-label="合規標準">
+          <span class="tech-badge tech-badge--lg" role="listitem" data-i18n="tech.comp4Name">等保 2.0 三級</span>
+          <span class="tech-badge tech-badge--lg" role="listitem" data-i18n="tech.comp5Name">密評</span>
+          <span class="tech-badge tech-badge--lg" role="listitem">IEC 62443</span>
+          <span class="tech-badge tech-badge--lg" role="listitem">SEMI E187</span>
+          <span class="tech-badge tech-badge--lg" role="listitem">ISA-95</span>
+        </div>
+
+        <div class="tech-comp__grid">
+
+          <!-- IEC 62443 -->
+          <div class="card card--heavy tech-comp__card reveal" style="--i:0">
+            <h3 class="tech-comp__name" data-i18n="tech.comp1Name">IEC 62443</h3>
+            <p class="tech-comp__sub mono" data-i18n="tech.comp1Sub">工業自動化與控制系統安全</p>
+            <p class="tech-comp__desc" data-i18n="tech.comp1Desc">OT 域安全架構主要參考標準，定義分區（Zone）、管道（Conduit）與安全等級（SL）。</p>
+          </div>
+
+          <!-- SEMI E187 -->
+          <div class="card card--heavy tech-comp__card reveal" style="--i:1">
+            <h3 class="tech-comp__name" data-i18n="tech.comp2Name">SEMI E187</h3>
+            <p class="tech-comp__sub mono" data-i18n="tech.comp2Sub">半導體工廠網路安全規範</p>
+            <p class="tech-comp__desc" data-i18n="tech.comp2Desc">SEMI 針對晶圓廠設備與網路的專項安全規範，覆蓋 SECS-GEM 通訊安全要求。</p>
+          </div>
+
+          <!-- ISA-95 -->
+          <div class="card card--heavy tech-comp__card reveal" style="--i:2">
+            <h3 class="tech-comp__name" data-i18n="tech.comp3Name">ISA-95</h3>
+            <p class="tech-comp__sub mono" data-i18n="tech.comp3Sub">企業控制系統整合標準</p>
+            <p class="tech-comp__desc" data-i18n="tech.comp3Desc">L3↔L4 整合架構依據，確保 MES 與 ERP/PLM 的資訊交換模型一致。</p>
+          </div>
+
+          <!-- 等保 2.0 三級 -->
+          <div class="card card--heavy tech-comp__card reveal" style="--i:3">
+            <h3 class="tech-comp__name" data-i18n="tech.comp4Name">等保 2.0 三級</h3>
+            <p class="tech-comp__sub mono" data-i18n="tech.comp4Sub">網路安全等級保護</p>
+            <p class="tech-comp__desc" data-i18n="tech.comp4Desc">中國網路安全等級保護 2.0 三級認證，適用於關鍵資訊基礎設施的安全要求。</p>
+          </div>
+
+          <!-- 密評 -->
+          <div class="card card--heavy tech-comp__card reveal" style="--i:4">
+            <h3 class="tech-comp__name" data-i18n="tech.comp5Name">密評</h3>
+            <p class="tech-comp__sub mono" data-i18n="tech.comp5Sub">商用密碼應用評估</p>
+            <p class="tech-comp__desc" data-i18n="tech.comp5Desc">商用密碼算法（SM2/SM3/SM4）應用安全評估，適用於具有密碼合規要求的場景。</p>
+          </div>
+
+          <!-- Summary -->
+          <div class="card card--heavy tech-comp__card tech-comp__card--summary reveal" style="--i:5">
+            <p class="tech-spec-head mono" data-i18n="tech.compSummaryHead">// COMPLIANCE SUMMARY</p>
+            <div class="tech-comp__summary-tags">
+              <span class="tech-badge">IEC 62443</span>
+              <span class="tech-badge">SEMI E187</span>
+              <span class="tech-badge">ISA-95</span>
+              <span class="tech-badge" data-i18n="tech.comp4Name">等保 2.0 三級</span>
+              <span class="tech-badge" data-i18n="tech.comp5Name">密評</span>
+            </div>
+            <p class="tech-comp__summary-note" data-i18n="tech.compSummaryNote">所有架構層均對齊以上五項標準；合規文件於 8 道 Gate 逐階驗證。</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT CTA ===================== -->
+    <section id="contact-cta" class="section" aria-labelledby="tech-cta-title">
+      <div class="wrap">
+        <div class="card card--accent tech-cta rim reveal" style="--i:0">
+          <div class="tech-cta__inner">
+            <span class="kicker" data-i18n="tech.ctaKicker"><span class="dot" aria-hidden="true"></span>ENGAGE</span>
+            <h2 id="tech-cta-title" data-i18n-html="tech.ctaTitle">技術底座<span class="em">已就位</span></h2>
+            <p data-i18n="tech.ctaBody">顯藝科技直接為晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任 — 完整六層技術架構，每個決策均有規格文件與合規紀錄為後盾。</p>
+            <div class="tech-cta__btns">
+              <a class="btn--primary btn--lg" href="contact.html" data-i18n="cta.plan">預約諮詢</a>
+              <a class="btn--ghost" href="case-studies.html" data-i18n="tech.ctaGhost">
+                查看方法論深探
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER (§6.11) ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
+
+        <!-- col 1: logo mark + wordmark + descriptor -->
+        <div class="footer__brand">
+          <div class="footer__brand-row">
+            <img class="footer__logo" src="logo.png" alt="" width="40" height="40" decoding="async">
+            <div>
+              <div class="brand__en">SHINYLOGIC</div>
+              <div class="brand__tc">顯藝科技</div>
+            </div>
+          </div>
+          <p class="footer__desc" data-i18n="common.descriptor">智能晶圓廠 IT/OT 全棧系統整合商</p>
+        </div>
+
+        <!-- col 2: sitemap -->
+        <nav aria-label="網站地圖" data-i18n-attr="aria-label:foot.ariaSitemap">
+          <p class="footer__nav-head" data-i18n="foot.grpCompany">公司</p>
+          <ul class="footer__nav-list">
+            <li><a href="about.html" data-i18n="nav.about">關於</a></li>
+            <li><a href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+            <li><a href="technology.html" data-i18n="nav.technology">技術</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+            <li><a href="careers.html" data-i18n="nav.careers">招募</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">聯絡</a></li>
+          </ul>
+        </nav>
+
+        <!-- col 3: language switcher + email -->
+        <div class="footer__contact">
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+          <a href="mailto:hello@shinylogic.tech" class="footer__email" data-i18n="about.ctaEmail">hello@shinylogic.tech</a>
+        </div>
+
+      </div>
+
+      <hr class="footer__divider" aria-hidden="true">
+
+      <div class="footer__meta">
+        <p class="footer__meta-line">USD 1 = RMB 7.2（規劃匯率）· 金額單位 RMB 萬 · 報價基準 2026 Q2</p>
+        <p class="footer__meta-line">FAB300 REFERENCE BUILD · CapEx 一次性 RMB 4.35 億 · 3 年 TCO RMB 6.07 億</p>
+      </div>
+
+      <p class="footer__copy" data-i18n="foot.copy">© 2026 顯藝科技 ShinyLogic. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

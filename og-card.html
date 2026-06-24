@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>顯藝科技 ShinyLogic — OG Card v4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* v4 顯藝光室 · Liquid Glass — OG Social Card 1200×630 */
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:         #0a1420;
+      --ink-soft:    #3d4f63;
+      --ink-mute:    #6b7d92;
+      --ink-mute-aa: #55677c;
+      --cool:        #3b82c4;
+      --cool-ink:    #2b6aa2;
+      --cool-deep:   #1d4f7c;
+      --cool-soft:   #79a8d8;
+      --cool-mist:   rgba(123,168,216,.18);
+      --bg-page:         #f4f6f9;
+      --glass:           rgba(255,255,255,.62);
+      --glass-strong:    rgba(255,255,255,.78);
+      --glass-inner:     rgba(255,255,255,.46);
+      --glass-stroke:    rgba(255,255,255,.70);
+      --glass-inner-stroke: rgba(255,255,255,.60);
+      --hair:        rgba(10,20,32,.08);
+      --hair-strong: rgba(10,20,32,.14);
+      --hair-cool:   rgba(123,168,216,.22);
+      --shadow-e1: 0 1px 0 rgba(255,255,255,.7) inset,
+                   0 8px 26px -16px rgba(10,20,32,.35);
+      --shadow-e2: 0 1px 0 rgba(255,255,255,.8) inset,
+                   0 0 0 1px rgba(123,168,216,.12),
+                   0 20px 40px -22px rgba(13,33,58,.45);
+      --shadow-e3: 0 1px 0 rgba(255,255,255,.8) inset,
+                   0 0 0 1px rgba(123,168,216,.18),
+                   0 30px 60px -28px rgba(13,33,58,.5),
+                   0 12px 26px -18px rgba(13,33,58,.4);
+      --font-display: "Plus Jakarta Sans","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+      --font-mono:    "IBM Plex Mono","SF Mono",ui-monospace,"Noto Sans TC",monospace;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: var(--bg-page);
+    }
+
+    /* ── Root capture surface ── */
+    .og-card {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: var(--bg-page);
+      font-family: var(--font-display);
+    }
+
+    /* ── Mesh background: two fixed blobs + central glow ── */
+    .mesh {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .mesh::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(60% 55% at 88% 12%, rgba(123,168,216,.34) 0%, rgba(123,168,216,0) 70%),
+        radial-gradient(62% 60% at 12% 82%, rgba(206,214,224,.60) 0%, rgba(206,214,224,0) 70%);
+      filter: blur(70px);
+    }
+    .mesh::after {
+      content: "";
+      position: absolute;
+      left: 50%; top: 34%;
+      width: 46%; height: 42%;
+      transform: translate(-50%,-50%);
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 68%);
+      filter: blur(50px);
+    }
+
+    /* ── Concentric hairline motif (§7.4) — subtle corner ── */
+    .og-motif {
+      position: absolute;
+      right: 56px;
+      bottom: 54px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ── Main layout: content over mesh ── */
+    .og-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 54px 64px 48px 64px;
+      align-items: stretch;
+    }
+
+    /* ── LEFT: brand + headline + descriptor ── */
+    .og-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 40px;
+    }
+
+    /* Brand row */
+    .og-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .og-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .og-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .og-wordmark .en {
+      font: 800 13px/1 var(--font-display);
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .og-wordmark .tc {
+      font: 500 10px/1 var(--font-display);
+      letter-spacing: 0.16em;
+      color: var(--ink-mute);
+    }
+
+    /* Headline block */
+    .og-headline-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 0 20px 0;
+    }
+
+    /* Kicker pill */
+    .og-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px 5px 8px;
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: rgba(255,255,255,.55);
+      border: 1px solid var(--hair);
+      border-radius: 999px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .og-kicker .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cool);
+      box-shadow: 0 0 0 3px rgba(59,130,196,.16);
+      flex: 0 0 auto;
+    }
+
+    /* Hero h1 */
+    .og-h1 {
+      font: 800 42px/1.12 var(--font-display);
+      letter-spacing: -0.018em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    /* Gradient emphasis — large display text ≥24px, full vibrancy per §2.2 */
+    .og-h1 .em {
+      background: linear-gradient(120deg, #1d4f7c 0%, #3b82c4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      /* Solid fallback */
+      color: #2b6aa2;
+    }
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+      .og-h1 .em {
+        color: transparent;
+      }
+    }
+
+    /* Descriptor line */
+    .og-desc {
+      font: 400 15px/1.6 var(--font-display);
+      color: var(--ink-soft);
+      max-width: 42ch;
+    }
+
+    /* ── RIGHT: glass stat panel ── */
+    .og-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 8px;
+    }
+
+    /* Glass stat panel */
+    .og-stat-panel {
+      position: relative;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-stroke);
+      border-radius: 24px;
+      padding: 32px 32px 28px 32px;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: var(--shadow-e3);
+    }
+
+    /* Panel header */
+    .og-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .og-panel-label {
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .og-live {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: 0.06em;
+      color: var(--cool-ink);
+    }
+    .og-live i {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--cool);
+      box-shadow: 0 0 0 3px rgba(59,130,196,.18);
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+
+    /* Stat rows */
+    .og-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .og-stat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-inner-stroke);
+      border-radius: 12px;
+    }
+    .og-stat-row .stat-val {
+      font: 800 26px/1 var(--font-display);
+      letter-spacing: -0.020em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+      min-width: 72px;
+    }
+    .og-stat-row .stat-val small {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cool-ink);
+      margin-left: 2px;
+    }
+    .og-stat-row .stat-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .og-stat-row .stat-label .lbl-en {
+      font: 600 11px/1.1 var(--font-mono);
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+    .og-stat-row .stat-label .lbl-tc {
+      font: 500 10px/1.1 var(--font-display);
+      color: var(--ink-mute);
+    }
+
+    /* Hairline divider in stat strip */
+    .og-stat-divider {
+      height: 1px;
+      background: var(--hair);
+      margin: 6px 0;
+    }
+
+    /* Bottom domain line */
+    .og-domain {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hair);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .og-domain .url {
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      color: var(--ink-mute);
+    }
+    .og-domain .tag {
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      color: var(--cool-ink);
+    }
+
+    /* Bottom strip: site descriptor line */
+    .og-footer-strip {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 64px;
+      background: rgba(255,255,255,.40);
+      border-top: 1px solid var(--hair);
+      z-index: 3;
+      gap: 0;
+      justify-content: space-between;
+    }
+    .og-footer-strip .strip-left {
+      font: 500 10.5px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      color: var(--ink-mute-aa);
+    }
+    .og-footer-strip .strip-right {
+      font: 600 10.5px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      color: var(--cool-ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="og-card">
+
+    <!-- Mesh background -->
+    <div class="mesh" aria-hidden="true"></div>
+
+    <!-- Concentric hairline motif (§7.4) — bottom-right corner, restrained -->
+    <svg class="og-motif" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" fill="none">
+      <circle cx="120" cy="120" r="90"  stroke="rgba(123,168,216,.18)" stroke-width="1"/>
+      <circle cx="120" cy="120" r="60"  stroke="rgba(123,168,216,.14)" stroke-width="1"/>
+      <circle cx="120" cy="120" r="30"  stroke="rgba(123,168,216,.12)" stroke-width="1"/>
+    </svg>
+
+    <!-- Main layout -->
+    <div class="og-inner">
+
+      <!-- LEFT column: brand + headline + desc -->
+      <div class="og-left">
+
+        <!-- Brand -->
+        <div class="og-brand">
+          <img class="og-logo" src="logo.png" alt="ShinyLogic emblem" width="52" height="52">
+          <div class="og-wordmark">
+            <span class="en">SHINYLOGIC</span>
+            <span class="tc">顯藝科技</span>
+          </div>
+        </div>
+
+        <!-- Headline block -->
+        <div class="og-headline-block">
+          <!-- Kicker pill -->
+          <div class="og-kicker">
+            <span class="dot" aria-hidden="true"></span>
+            Intelligent Fab IT/OT + AI
+          </div>
+
+          <!-- Hero h1 -->
+          <h1 class="og-h1">
+            把設備數據，<br>鍛造成<span class="em">可決策的智能</span>。
+          </h1>
+
+          <!-- Descriptor -->
+          <p class="og-desc">
+            Intelligent wafer-fab IT/OT + AI full-stack —<br>delivered and owned.
+          </p>
+        </div>
+
+        <!-- Spacer placeholder for alignment -->
+        <div style="height:48px;"></div>
+      </div>
+
+      <!-- RIGHT column: glass stat panel -->
+      <div class="og-right">
+        <div class="og-stat-panel">
+
+          <div class="og-panel-header">
+            <span class="og-panel-label">FAB300 REFERENCE BUILD</span>
+            <span class="og-live">
+              <i aria-hidden="true"></i>
+              FAB300 運行中
+            </span>
+          </div>
+
+          <div class="og-stats">
+            <!-- Stat 1: AI GPU -->
+            <div class="og-stat-row">
+              <span class="stat-val">248<small> GPU</small></span>
+              <div class="stat-label">
+                <span class="lbl-en">AI Compute · GB300 NVL72 × 3</span>
+                <span class="lbl-tc">AI 算力底座</span>
+              </div>
+            </div>
+
+            <!-- Stat 2: 六層技術棧 -->
+            <div class="og-stat-row">
+              <span class="stat-val">六層<small> 棧</small></span>
+              <div class="stat-label">
+                <span class="lbl-en">Full-Stack Architecture</span>
+                <span class="lbl-tc">端到端技術棧</span>
+              </div>
+            </div>
+
+            <!-- Stat 3: 99.9%+ -->
+            <div class="og-stat-row">
+              <span class="stat-val">99.9<small>%+</small></span>
+              <div class="stat-label">
+                <span class="lbl-en">Cross-Site DR Availability</span>
+                <span class="lbl-tc">跨區災難備援</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="og-domain">
+            <span class="url">hello@shinylogic.tech</span>
+            <span class="tag">RTO ≤ 4 hr · RPO ≤ 15 min</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom footer strip -->
+    <div class="og-footer-strip" aria-hidden="true">
+      <span class="strip-left">
+        NVIDIA Blackwell Ultra · Applied SmartFactory FAB300 · AVEVA PI · IEC 62443 · SEMI E187
+      </span>
+      <span class="strip-right">shinylogic.tech</span>
+    </div>
+
+  </div>
+</body>
+</html>

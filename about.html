@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="p-about">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>關於 · 顯藝科技 ShinyLogic — 為晶圓廠直接交付 IT/OT+AI 全棧</title>
+  <meta name="description" content="顯藝科技為晶圓廠直接交付 IT/OT+AI 全棧技術棧——以 RACI 治理、四階段節奏與 SLA 承擔建置、整合與維運責任，把設備數據鍛造成可決策的智能。">
+
+  <!-- theme + canonical -->
+  <meta name="theme-color" content="#f4f6f9">
+  <link rel="canonical" href="https://robertoshiu.github.io/shiny2/about.html">
+
+  <!-- favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="顯藝科技 ShinyLogic">
+  <meta property="og:title" content="關於顯藝科技 ShinyLogic — 為晶圓廠直接交付 IT/OT+AI 全棧">
+  <meta property="og:description" content="使命、治理、交付節奏 — 顯藝科技如何為晶圓廠直接承擔 IT/OT+AI 全棧的建置、整合與維運責任，以 RACI、8 道 Gate 與 DR 季度演練確保交付品質。">
+  <meta property="og:url" content="https://robertoshiu.github.io/shiny2/about.html">
+  <meta property="og:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_Hant">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_Hans">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="關於顯藝科技 ShinyLogic — 為晶圓廠直接交付 IT/OT+AI 全棧">
+  <meta name="twitter:description" content="使命、治理、交付節奏 — 顯藝科技如何為晶圓廠直接承擔 IT/OT+AI 全棧的建置、整合與維運責任。">
+  <meta name="twitter:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+
+  <!-- fonts — preconnect + swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- no-JS: neutralize reveal hidden state so content is always readable -->
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
+  <script defer src="i18n-dict.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- mesh background (§2.5) — two fixed pseudo-elements, z-index:0 -->
+  <div class="mesh" aria-hidden="true"></div>
+
+  <!-- ===================== NAV (§6.1) ===================== -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="主導覽" data-i18n-attr="aria-label:nav.ariaPrimary">
+
+      <!-- brand: logo mark (logo.png, §7.1) + wordmark -->
+      <a class="brand" href="index.html" aria-label="顯藝科技 ShinyLogic 首頁" data-i18n-attr="aria-label:nav.ariaHome">
+        <img class="brand__logo" src="logo.png" alt="顯藝科技 ShinyLogic" width="28" height="28" decoding="async">
+        <span class="brand__col">
+          <span class="brand__en">SHINYLOGIC</span>
+          <span class="brand__tc">顯藝科技</span>
+        </span>
+      </a>
+
+      <!-- desktop nav links -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link is-active" href="about.html" aria-current="page" data-i18n="nav.about">關於</a></li>
+        <li><a class="nav-link" href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+        <li><a class="nav-link" href="technology.html" data-i18n="nav.technology">技術</a></li>
+        <li><a class="nav-link" href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+        <li><a class="nav-link" href="careers.html" data-i18n="nav.careers">招募</a></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+        </li>
+        <li>
+          <a class="btn--primary btn--sm nav-cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+        </li>
+      </ul>
+
+      <!-- hamburger (mobile) -->
+      <button class="nav__burger" id="navToggle"
+              aria-label="開啟選單"
+              aria-expanded="false"
+              aria-controls="navMobile"
+              data-i18n-attr="aria-label:nav.menuOpen">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- mobile menu panel -->
+  <nav class="nav-mobile" id="navMobile" aria-label="行動導覽">
+    <a href="about.html" class="is-active" aria-current="page" data-i18n="nav.about">關於</a>
+    <a href="solutions.html" data-i18n="nav.solutions">解決方案</a>
+    <a href="technology.html" data-i18n="nav.technology">技術</a>
+    <a href="case-studies.html" data-i18n="nav.cases">方法論</a>
+    <a href="careers.html" data-i18n="nav.careers">招募</a>
+    <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+    </div>
+    <a class="btn--primary nav-mobile__cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- ===================== PAGE HERO (inner page — kicker + h1 + lede, no stack card) ===================== -->
+    <section class="section about-hero" aria-labelledby="about-hero-title">
+      <div class="wrap">
+        <div class="about-hero__copy reveal" style="--i:0">
+          <span class="kicker" data-i18n="about.heroKicker">
+            <span class="dot" aria-hidden="true"></span>
+            關於顯藝科技 · WHO WE ARE  //  SYSTEMS INTEGRATOR
+          </span>
+
+          <h1 id="about-hero-title" data-i18n-html="about.heroTitleHtml">把設備數據，鍛造成<span class="em">可決策的智能</span>。</h1>
+
+          <p class="about-hero__lede" data-i18n="about.heroLede">
+            顯藝科技為晶圓廠直接交付 IT/OT+AI 全棧技術棧 — 從 L1 設備訊號到 L6 備援層，以明確 SLA 承擔建置、整合與維運全程責任，並交還 100% 歸檔的跨廠範本。
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn--primary" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+            <a class="btn--ghost" href="solutions.html" data-i18n="about.heroCtaSolutionsPlain">
+              了解解決方案
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 1. MISSION (prose + value badges + pull-quote) ===================== -->
+    <section id="about-mission" class="section reveal s-mission" aria-labelledby="mission-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="about.missionKickerPill"><span class="dot" aria-hidden="true"></span>MISSION &amp; POSITIONING</span>
+            <h2 id="mission-title" data-i18n="about.missionTitle">使命與定位</h2>
+            <p class="section-lede" data-i18n="about.missionLede">我們為高量產（HVM）晶圓廠設計並交付完整的 IT/OT+AI 技術棧，從 8 大工藝機台的原始訊號，到 AI 決策閉環，再到跨區域異地備援。</p>
+          </div>
+        </header>
+
+        <div class="s-mission__body">
+          <!-- mission prose -->
+          <div class="card card--heavy s-mission__prose reveal" style="--i:1">
+            <p class="s-mission__p" data-i18n="about.missionP1">
+              顯藝科技的定位不是設備供應商，而是晶圓廠的 IT/OT+AI 全棧系統整合商——直接為晶圓廠承擔從架構設計、軟硬體選型、現場實施到持續運維的全程責任，以明確 SLA 保障交付品質。FAB300 參考建置以高量產 MES 平台為核心、NVIDIA GB300 NVL72 AI Fabric 為算力底座，是我們能力的具象化證明。
+            </p>
+            <p class="s-mission__p" data-i18n="about.missionP2">
+              我們的客戶是晶圓廠——正在評估自建 IT/OT 團隊、或尋找能直接承擔整合責任夥伴的 fab 擁有者與營運者。我們補上這一層，並交還一份 100% 歸檔的跨廠範本，讓知識資產留在你手上、不依賴我們。競爭基準不是其他整合商，而是 fab 的自建團隊選項。
+            </p>
+
+            <!-- value badge tags -->
+            <div class="s-mission__badges" role="list" aria-label="核心定位標記">
+              <span class="s-mission__badge" role="listitem" data-i18n="about.missionBadge1">IT/OT+AI 全棧整合</span>
+              <span class="s-mission__badge" role="listitem" data-i18n="about.missionBadge2">範圍界定的 SLA 交付</span>
+              <span class="s-mission__badge" role="listitem" data-i18n="about.missionBadge3">100% 歸檔跨廠範本</span>
+              <span class="s-mission__badge" role="listitem" data-i18n="about.missionBadge4">HVM 高量產</span>
+            </div>
+          </div>
+
+          <!-- pull-quote card -->
+          <figure class="card card--accent rim s-mission__quote reveal" style="--i:2">
+            <span class="s-mission__quote-mark mono" aria-hidden="true">// POSITIONING</span>
+            <blockquote class="s-mission__quote-text" data-i18n="about.missionPullQuote">
+              競爭基準不是其他整合商，而是 fab 的自建團隊選項。我們補上這一層，並把知識資產留在你手上。
+            </blockquote>
+            <figcaption class="s-mission__quote-cap" data-i18n="common.descriptor">智能晶圓廠 IT/OT 全棧系統整合商</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ARCHITECTURE DIAGRAM (full static six-row L1-L6) ===================== -->
+    <section id="about-deliver" class="section reveal s-deliver" aria-labelledby="deliver-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="about.deliverKickerPill"><span class="dot" aria-hidden="true"></span>WHAT WE DELIVER</span>
+            <h2 id="deliver-title" data-i18n="about.deliverTitle">我們交付什麼</h2>
+            <p class="section-lede" data-i18n="about.deliverLede">六層技術堆疊從設備訊號到 AI 決策閉環一氣呵成，每一層均有明確的軟硬體範疇、範圍界定的 SLA 與合規基礎。</p>
+          </div>
+        </header>
+
+        <!-- static six-row architecture diagram (L1 → L6, each: CN name + EN sublabel + 1-line desc) -->
+        <div class="s-deliver__stack" role="list" aria-label="六層技術堆疊架構">
+
+          <!-- L1 INPUT -->
+          <div class="s-deliver__row card card--heavy reveal" style="--i:1" role="listitem">
+            <span class="s-deliver__index mono" aria-hidden="true">L1</span>
+            <div class="s-deliver__names">
+              <span class="s-deliver__name-tc" data-i18n="about.deliverL1Name">輸入層</span>
+              <span class="s-deliver__name-en mono" data-i18n="about.deliverL1En">INPUT LAYER</span>
+            </div>
+            <span class="s-deliver__desc" data-i18n="about.deliverL1Desc">8 大工藝機台 · SECS-GEM / GEM300 · OPC UA 廠務 · 傳感網絡</span>
+          </div>
+
+          <!-- L2 DATA -->
+          <div class="s-deliver__row card card--heavy reveal" style="--i:2" role="listitem">
+            <span class="s-deliver__index mono" aria-hidden="true">L2</span>
+            <div class="s-deliver__names">
+              <span class="s-deliver__name-tc" data-i18n="about.deliverL2Name">數據層</span>
+              <span class="s-deliver__name-en mono" data-i18n="about.deliverL2En">DATA LAYER</span>
+            </div>
+            <span class="s-deliver__desc" data-i18n="about.deliverL2Desc">Historian 時序歸檔 · NVMe Lakehouse · EDA 高頻採集</span>
+          </div>
+
+          <!-- L3 COMPUTE -->
+          <div class="s-deliver__row card card--heavy reveal" style="--i:3" role="listitem">
+            <span class="s-deliver__index mono" aria-hidden="true">L3</span>
+            <div class="s-deliver__names">
+              <span class="s-deliver__name-tc" data-i18n="about.deliverL3Name">算力層</span>
+              <span class="s-deliver__name-en mono" data-i18n="about.deliverL3En">COMPUTE LAYER</span>
+            </div>
+            <span class="s-deliver__desc" data-i18n="about.deliverL3Desc">GB300 NVL72 AI Fabric · HGX B300 推理 · 800Gb/s Fabric</span>
+          </div>
+
+          <!-- L4 APPLICATION -->
+          <div class="s-deliver__row card card--heavy reveal" style="--i:4" role="listitem">
+            <span class="s-deliver__index mono" aria-hidden="true">L4</span>
+            <div class="s-deliver__names">
+              <span class="s-deliver__name-tc" data-i18n="about.deliverL4Name">應用層</span>
+              <span class="s-deliver__name-en mono" data-i18n="about.deliverL4En">APPLICATION LAYER</span>
+            </div>
+            <span class="s-deliver__desc" data-i18n="about.deliverL4Desc">Agentic RAG / LLM · Digital Twin（Omniverse）· 高量產 MES 平台（FAB300）</span>
+          </div>
+
+          <!-- L5 GOVERNANCE -->
+          <div class="s-deliver__row card card--heavy reveal" style="--i:5" role="listitem">
+            <span class="s-deliver__index mono" aria-hidden="true">L5</span>
+            <div class="s-deliver__names">
+              <span class="s-deliver__name-tc" data-i18n="about.deliverL5Name">治理層</span>
+              <span class="s-deliver__name-en mono" data-i18n="about.deliverL5En">GOVERNANCE LAYER</span>
+            </div>
+            <span class="s-deliver__desc" data-i18n="about.deliverL5Desc">CCC 中控台 · SOC 24×7 · OT 入侵偵測與資產可視化 · 合規底座</span>
+          </div>
+
+          <!-- L6 RESILIENCE -->
+          <div class="s-deliver__row card card--heavy reveal" style="--i:6" role="listitem">
+            <span class="s-deliver__index mono" aria-hidden="true">L6</span>
+            <div class="s-deliver__names">
+              <span class="s-deliver__name-tc" data-i18n="about.deliverL6Name">備援層</span>
+              <span class="s-deliver__name-en mono" data-i18n="about.deliverL6En">RESILIENCE LAYER</span>
+            </div>
+            <span class="s-deliver__desc" data-i18n="about.deliverL6Desc">溫備援跨區域 · 異步複製 · SD-WAN 雙 ISP · RTO ≤ 4hr / RPO ≤ 15min</span>
+          </div>
+
+        </div><!-- /.s-deliver__stack -->
+
+        <!-- full-stack scope note + compliance tags -->
+        <p class="s-deliver__note" data-i18n="about.deliverSideText">
+          六層架構一條決策閉環 — 顯藝科技直接為晶圓廠以明確 SLA 承擔每層的實施責任，並完整歸檔交還。
+        </p>
+        <div class="s-deliver__tags" role="list" aria-label="合規底座">
+          <span class="s-deliver__tag" role="listitem" data-i18n="about.complianceMlps">等保 2.0 三級</span>
+          <span class="s-deliver__tag" role="listitem">IEC 62443</span>
+          <span class="s-deliver__tag" role="listitem">SEMI E187</span>
+          <span class="s-deliver__tag" role="listitem">ISA-95</span>
+          <span class="s-deliver__tag" role="listitem" data-i18n="about.complianceCrypto">密評</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. GOVERNANCE 2×2 .card grid ===================== -->
+    <section id="about-governance" class="section reveal s-gov" aria-labelledby="gov-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="about.govKickerPill"><span class="dot" aria-hidden="true"></span>GOVERNANCE &amp; ACCOUNTABILITY</span>
+            <h2 id="gov-title" data-i18n="about.govTitle">治理與責任</h2>
+            <p class="section-lede" data-i18n="about.govLede">RACI 每議題唯一 A、8 道 Gate 逐道把關、風險三級升級、DR 季度演練 — 這不是流程文件，是我們的差異化競爭力。</p>
+          </div>
+        </header>
+
+        <div class="s-gov__grid">
+
+          <!-- RACI -->
+          <article class="card card--heavy s-gov__card reveal" style="--i:1">
+            <div class="s-gov__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="1" width="8" height="8" rx="1"/>
+                <rect x="11" y="1" width="8" height="8" rx="1" fill="rgba(43,106,162,.12)"/>
+                <rect x="1" y="11" width="8" height="8" rx="1"/>
+                <rect x="11" y="11" width="8" height="8" rx="1"/>
+              </svg>
+            </div>
+            <h3 class="s-gov__card-title" data-i18n="about.govRaciLabel">RACI 責任矩陣</h3>
+            <p class="s-gov__card-desc" data-i18n="about.govRaciDesc">每個決策議題設定唯一的「Accountable」，避免責任模糊。跨越 IT、OT、工程與廠方四方的所有重大決策，均有書面 RACI 記錄，作為合約附件執行。</p>
+            <span class="s-gov__card-tag" data-i18n="about.govRaciTag">每議題唯一 A</span>
+          </article>
+
+          <!-- 8 GATES -->
+          <article class="card card--heavy s-gov__card reveal" style="--i:2">
+            <div class="s-gov__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1" y1="10" x2="19" y2="10"/>
+                <circle cx="4" cy="10" r="2" fill="currentColor"/>
+                <circle cx="8" cy="10" r="2" fill="currentColor"/>
+                <circle cx="12" cy="10" r="2"/>
+                <circle cx="16" cy="10" r="2"/>
+              </svg>
+            </div>
+            <h3 class="s-gov__card-title" data-i18n="about.govGateLabel">8 道 Gate 把關</h3>
+            <p class="s-gov__card-desc" data-i18n="about.govGateDesc">交付依八道 Gate 分階段推進；每道 Gate 提交驗收文件，確認後才進入下一階段。進度透明、全程可稽核。</p>
+            <span class="s-gov__card-tag" data-i18n="about.govGateTag">逐道驗收把關</span>
+          </article>
+
+          <!-- RISK ESCALATION -->
+          <article class="card card--heavy s-gov__card reveal" style="--i:3">
+            <div class="s-gov__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2 L19 18 H1 Z"/>
+                <line x1="4.5" y1="14" x2="15.5" y2="14"/>
+                <line x1="7" y1="10" x2="13" y2="10"/>
+                <circle cx="10" cy="6.5" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="s-gov__card-title" data-i18n="about.govRiskLabel">風險三級升級</h3>
+            <p class="s-gov__card-desc" data-i18n="about.govRiskDesc">紅 / 黃 / 綠三級風險，週報更新狀態；黃級 48 小時內升級至項目委員會，紅級即時上報廠方決策者。升級路徑明訂於合約。</p>
+            <span class="s-gov__card-tag" data-i18n="about.govRiskTag">紅 / 黃 / 綠</span>
+          </article>
+
+          <!-- DR DRILLS -->
+          <article class="card card--heavy s-gov__card reveal" style="--i:4">
+            <div class="s-gov__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="5" width="5" height="10" rx=".8"/>
+                <rect x="14" y="5" width="5" height="10" rx=".8"/>
+                <polyline points="8.5,6.5 6,8.5 8.5,10.5"/>
+                <line x1="6" y1="8.5" x2="14" y2="8.5"/>
+                <polyline points="11.5,9.5 14,11.5 11.5,13.5"/>
+                <line x1="6" y1="11.5" x2="14" y2="11.5"/>
+              </svg>
+            </div>
+            <h3 class="s-gov__card-title" data-i18n="about.govDrLabel">DR 季度演練</h3>
+            <p class="s-gov__card-desc" data-i18n="about.govDrDesc">異地備援不是設計圖上的承諾——每季執行 RTO / RPO 實測演練，結果存檔並列入下季 Review，確保 RTO ≤ 4hr 承諾有實測為憑。</p>
+            <span class="s-gov__card-tag" data-i18n="about.govDrTag">RTO ≤ 4hr 實測</span>
+          </article>
+
+        </div><!-- /.s-gov__grid -->
+      </div>
+    </section>
+
+    <!-- ===================== 4. PHASE STRIP (4-column) ===================== -->
+    <section id="about-phases" class="section reveal s-phase" aria-labelledby="phase-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="about.phaseKickerPill"><span class="dot" aria-hidden="true"></span>DELIVERY RHYTHM</span>
+            <h2 id="phase-title" data-i18n="about.phaseTitle">交付節奏</h2>
+            <p class="section-lede" data-i18n="about.phaseLede">四階段建廠→裝機→試產→量產，逐道 Gate 把關，裝機期承接 GB300 主交付與 AI Fabric。</p>
+          </div>
+        </header>
+
+        <div class="delivery-phases" role="list" aria-label="四階段交付時程">
+
+          <!-- Phase 1: Build -->
+          <article class="phase-card reveal" style="--i:1" role="listitem">
+            <div><span class="phase-idx mono">P1</span><span class="phase-gate mono" data-i18n="about.phase1Pct">Gate 1–2</span></div>
+            <h3 data-i18n="about.phase1Label">建廠期</h3>
+            <p class="phase-period mono" data-i18n="about.phase1Range">M1 – M6</p>
+            <p class="phase-staff num" aria-label="建廠期 9 人"><span data-i18n="about.phase1Staff">9</span> <small data-i18n="about.staffUnit">人</small></p>
+            <p class="phase-desc" data-i18n="about.phase1Desc">機房土建、供電、液冷基礎設施；消防安防；環境驗收。</p>
+          </article>
+
+          <!-- Phase 2: Install -->
+          <article class="phase-card is-primary reveal" style="--i:2" role="listitem">
+            <div><span class="phase-idx mono">P2</span><span class="phase-gate mono" data-i18n="about.phase2Pct">Gate 3–5</span></div>
+            <h3 data-i18n="about.phase2Label">裝機期</h3>
+            <p class="phase-period mono" data-i18n="about.phase2Range">M7 – M15</p>
+            <p class="phase-staff num" aria-label="裝機期 45 人"><span data-i18n="about.phase2Staff">45</span> <small data-i18n="about.staffUnit">人</small></p>
+            <p class="phase-desc" data-i18n="about.phase2Desc">GB300 NVL72 主交付、AI Fabric 部署；高量產 MES 平台上線；OT 安全就位。</p>
+          </article>
+
+          <!-- Phase 3: Ramp -->
+          <article class="phase-card reveal" style="--i:3" role="listitem">
+            <div><span class="phase-idx mono">P3</span><span class="phase-gate mono" data-i18n="about.phase3Pct">Gate 6–7</span></div>
+            <h3 data-i18n="about.phase3Label">試產期</h3>
+            <p class="phase-period mono" data-i18n="about.phase3Range">M16 – M21</p>
+            <p class="phase-staff num" aria-label="試產期 85 人"><span data-i18n="about.phase3Staff">85</span> <small data-i18n="about.staffUnit">人</small></p>
+            <p class="phase-desc" data-i18n="about.phase3Desc">高量產 MES / AI 聯調、良率爬坡；DR 首輪演練。</p>
+          </article>
+
+          <!-- Phase 4: HVM -->
+          <article class="phase-card reveal" style="--i:4" role="listitem">
+            <div><span class="phase-idx mono">P4</span><span class="phase-gate mono" data-i18n="about.phase4Pct">Gate 8</span></div>
+            <h3 data-i18n="about.phase4Label">量產期</h3>
+            <p class="phase-period mono" data-i18n="about.phase4Range">M22+</p>
+            <p class="phase-staff num" aria-label="量產期 92 人"><span data-i18n="about.phase4Staff">92</span> <small data-i18n="about.staffUnit">人</small></p>
+            <p class="phase-desc" data-i18n="about.phase4Desc">全速量產；SLO ≥ 95% 持續監控；DR 季度演練固化。</p>
+          </article>
+
+        </div>
+
+        <p class="s-phase__footnote mono" data-i18n="about.phaseFootnote">
+          維運服務自裝機期起算 · DR 於試產期完成首輪演練
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 5. LEADERSHIP — KEPT HIDDEN (needs real founder data) ===================== -->
+    <!-- HIDDEN: leadership block pending real founder credentials — remove hidden attribute + fill 〔placeholders〕 to publish -->
+    <section id="about-leadership" class="section reveal s-lead" aria-labelledby="lead-title" hidden data-todo="founder-credentials">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="about.leadKickerPill"><span class="dot" aria-hidden="true"></span>LEADERSHIP &amp; CREDENTIALS</span>
+            <h2 id="lead-title" data-i18n="about.leadTitle">為何信任我們</h2>
+            <p class="section-lede" data-i18n="about.leadLede">我們的交付主張建立在 fab 現場經驗、治理方法論與跨廠作業驗證之上——不是顧問簡報，是走過機台聯調、DR 演練與量產爬坡的實戰積累。</p>
+          </div>
+        </header>
+
+        <!-- TODO: founder to fill real, NDA-safe credentials before publishing -->
+        <div class="card card--heavy s-lead__founder">
+          <strong class="s-lead__founder-name" data-i18n="about.leadFounderName">〔創辦人姓名〕</strong>
+          <span class="s-lead__founder-role mono" data-i18n="about.leadFounderRole">Founder &amp; Principal Integrator</span>
+          <p class="s-lead__founder-bio" data-i18n="about.leadFounderBio">〔半導體 fab 年資〕年晶圓廠現場經驗，涵蓋〔製程節點經驗〕nm 先進製程節點的設備整合與 MES 導入。曾主導〔參考 fab 數〕座以上 HVM 晶圓廠的 IT/OT 技術棧交付，負責從 SECS-GEM 機台聯調、高量產 MES 上線到 DR 演練的全程實施。</p>
+          <div class="s-lead__creds" role="list" aria-label="資歷標記（待填）">
+            <span class="s-deliver__tag" role="listitem" data-i18n="about.leadCred1">〔半導體 fab 年資〕yr fab-floor experience</span>
+            <span class="s-deliver__tag" role="listitem" data-i18n="about.leadCred2">〔製程節點〕nm process nodes</span>
+            <span class="s-deliver__tag" role="listitem" data-i18n="about.leadCred3">〔HVM fab 數〕HVM fabs delivered</span>
+            <span class="s-deliver__tag" role="listitem">IEC 62443 · SEMI E187</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. CONTACT CTA (.card--accent rim) ===================== -->
+    <section id="contact-cta" class="section" aria-labelledby="contact-cta-title">
+      <div class="wrap">
+        <div class="card card--accent contact-cta rim reveal">
+          <div class="contact-cta-inner">
+            <span class="kicker" data-i18n="about.ctaKickerPill"><span class="dot" aria-hidden="true"></span>ENGAGE</span>
+            <h2 id="contact-cta-title" data-i18n-html="about.ctaTitleHtml">為您的晶圓廠，交付 <span class="em">IT/OT+AI 全棧</span></h2>
+            <p data-i18n="about.ctaBody">您的晶圓廠專注製程卓越；我們直接承擔 IT/OT+AI 全棧的建置、整合與維運責任，以明確 SLA 保障交付，並交還 100% 歸檔的跨廠範本，讓知識資產永遠在您手中。</p>
+            <div class="contact-cta-btns">
+              <a class="btn--primary btn--lg" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+              <a class="btn--ghost" href="mailto:hello@shinylogic.tech">
+                hello@shinylogic.tech
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER (§6.11) ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
+
+        <!-- col 1: logo mark + wordmark + descriptor -->
+        <div class="footer__brand">
+          <div class="footer__brand-row">
+            <img class="footer__logo" src="logo.png" alt="" width="40" height="40" decoding="async">
+            <div>
+              <div class="brand__en">SHINYLOGIC</div>
+              <div class="brand__tc">顯藝科技</div>
+            </div>
+          </div>
+          <p class="footer__desc" data-i18n="common.descriptor">智能晶圓廠 IT/OT 全棧系統整合商</p>
+        </div>
+
+        <!-- col 2: sitemap -->
+        <nav aria-label="網站地圖" data-i18n-attr="aria-label:foot.ariaSitemap">
+          <p class="footer__nav-head" data-i18n="foot.grpCompany">公司</p>
+          <ul class="footer__nav-list">
+            <li><a href="about.html" data-i18n="nav.about">關於</a></li>
+            <li><a href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+            <li><a href="technology.html" data-i18n="nav.technology">技術</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+            <li><a href="careers.html" data-i18n="nav.careers">招募</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">聯絡</a></li>
+          </ul>
+        </nav>
+
+        <!-- col 3: language switcher + email -->
+        <div class="footer__contact">
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+          <a href="mailto:hello@shinylogic.tech" class="footer__email" data-i18n="about.ctaEmail">hello@shinylogic.tech</a>
+        </div>
+
+      </div>
+
+      <hr class="footer__divider" aria-hidden="true">
+
+      <div class="footer__meta">
+        <p class="footer__meta-line">USD 1 = RMB 7.2（規劃匯率）· 金額單位 RMB 萬 · 報價基準 2026 Q2</p>
+        <p class="footer__meta-line">FAB300 REFERENCE BUILD · CapEx 一次性 RMB 4.35 億 · 3 年 TCO RMB 6.07 億</p>
+      </div>
+
+      <p class="footer__copy" data-i18n="foot.copy">© 2026 顯藝科技 ShinyLogic. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

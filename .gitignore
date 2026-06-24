@@ -1,0 +1,18 @@
+# Tooling / secrets — never publish
+.gstack/
+.superpowers/
+.omo/
+.claude/
+
+# Internal dev docs (not part of the shipped site)
+CLAUDE.md
+docs/superpowers/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Node (none today, but guard against future tooling)
+node_modules/

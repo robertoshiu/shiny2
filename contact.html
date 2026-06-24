@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="p-contact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聯絡 · 顯藝科技 ShinyLogic — 預約智能晶圓廠建置諮詢</title>
+  <meta name="description" content="與顯藝科技聯絡 — 預約晶圓廠 IT/OT+AI 全棧建置規劃、技術諮詢或招募對話。我們直接為晶圓廠交付並承擔建置、整合與維運責任，100% 歸檔交還。電郵 hello@shinylogic.tech；坐標 N 24°08′ E 120°41′。">
+
+  <!-- theme + canonical -->
+  <meta name="theme-color" content="#f4f6f9">
+  <link rel="canonical" href="https://robertoshiu.github.io/shiny2/contact.html">
+
+  <!-- favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="顯藝科技 ShinyLogic">
+  <meta property="og:title" content="聯絡顯藝科技 ShinyLogic — 預約智能晶圓廠建置諮詢">
+  <meta property="og:description" content="預約晶圓廠 IT/OT+AI 全棧建置規劃、技術諮詢或招募對話。顯藝科技直接為您的晶圓廠交付並承擔建置、整合與維運責任，100% 歸檔交還。">
+  <meta property="og:url" content="https://robertoshiu.github.io/shiny2/contact.html">
+  <meta property="og:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_Hant">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_Hans">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="聯絡顯藝科技 ShinyLogic — 預約智能晶圓廠建置諮詢">
+  <meta name="twitter:description" content="預約晶圓廠 IT/OT+AI 全棧建置規劃、技術諮詢或招募對話。顯藝科技直接為您的晶圓廠承擔建置、整合與維運責任。">
+  <meta name="twitter:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+
+  <!-- fonts — preconnect + swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- no-JS: neutralize reveal hidden state so content is always readable -->
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
+  <script defer src="i18n-dict.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- mesh background (§2.5) — two fixed pseudo-elements, z-index:0 -->
+  <div class="mesh" aria-hidden="true"></div>
+
+  <!-- ===================== NAV (§6.1) ===================== -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="主導覽" data-i18n-attr="aria-label:nav.ariaPrimary">
+
+      <!-- brand: logo mark (logo.png, §7.1) + wordmark -->
+      <a class="brand" href="index.html" aria-label="顯藝科技 ShinyLogic 首頁" data-i18n-attr="aria-label:nav.ariaHome">
+        <img class="brand__logo" src="logo.png" alt="顯藝科技 ShinyLogic" width="28" height="28" decoding="async">
+        <span class="brand__col">
+          <span class="brand__en">SHINYLOGIC</span>
+          <span class="brand__tc">顯藝科技</span>
+        </span>
+      </a>
+
+      <!-- desktop nav links -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="about.html" data-i18n="nav.about">關於</a></li>
+        <li><a class="nav-link" href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+        <li><a class="nav-link" href="technology.html" data-i18n="nav.technology">技術</a></li>
+        <li><a class="nav-link" href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+        <li><a class="nav-link" href="careers.html" data-i18n="nav.careers">招募</a></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+        </li>
+        <li>
+          <a class="btn--primary btn--sm nav-cta active" href="contact.html" aria-current="page" data-i18n="nav.cta">啟動建置規劃</a>
+        </li>
+      </ul>
+
+      <!-- hamburger (mobile) -->
+      <button class="nav__burger" id="navToggle"
+              aria-label="開啟選單"
+              aria-expanded="false"
+              aria-controls="navMobile"
+              data-i18n-attr="aria-label:nav.menuOpen">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- mobile menu panel -->
+  <nav class="nav-mobile" id="navMobile" aria-label="行動導覽">
+    <a href="about.html" data-i18n="nav.about">關於</a>
+    <a href="solutions.html" data-i18n="nav.solutions">解決方案</a>
+    <a href="technology.html" data-i18n="nav.technology">技術</a>
+    <a href="case-studies.html" data-i18n="nav.cases">方法論</a>
+    <a href="careers.html" data-i18n="nav.careers">招募</a>
+    <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+    </div>
+    <a class="btn--primary nav-mobile__cta active" href="contact.html" aria-current="page" data-i18n="nav.cta">啟動建置規劃</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- ===================== 1. PAGE HERO (centered, §8.7) ===================== -->
+    <section class="section hero-inner p-contact__hero" aria-labelledby="contact-hero-title">
+      <div class="wrap">
+        <div class="p-contact__hero-copy reveal" style="--i:0">
+          <span class="kicker" data-i18n="contact.heroKickerV4">
+            <span class="dot" aria-hidden="true"></span>
+            ENGAGE · 預約諮詢
+          </span>
+
+          <h1 id="contact-hero-title" data-i18n-html="contact.heroTitleHtml">規劃您的<span class="em">智能晶圓廠</span></h1>
+
+          <p class="p-contact__hero-lede" data-i18n="contact.heroLede">
+            顯藝科技直接為您的晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任，並交還 100% 歸檔的跨廠範本。無論是建置規劃諮詢、技術評估、供應商協調或招募對話，我們期待具體的範疇討論。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. CONTACT FORM (.card--accent, §8.7) ===================== -->
+    <section id="contact-form" class="section reveal" style="--i:1" aria-labelledby="form-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="contact.formKickerShort"><span class="dot" aria-hidden="true"></span>諮詢表單</span>
+            <h2 id="form-title" data-i18n="contact.formTitle">提交諮詢</h2>
+            <p class="section-lede" data-i18n="contact.formLede">填寫以下表單，我們將於兩個工作天內回覆。所有欄位標 * 者為必填。</p>
+          </div>
+        </header>
+
+        <div class="card card--accent rim p-contact__form-card">
+          <form id="contactForm" class="p-contact__form" novalidate>
+
+            <!-- Name + Company row -->
+            <div class="p-contact__row">
+              <div class="p-contact__field">
+                <label class="p-contact__label" for="contact-name">
+                  <span data-i18n="contact.labelName">姓名</span>
+                  <span class="p-contact__req" aria-hidden="true">*</span>
+                </label>
+                <input class="p-contact__input" type="text" id="contact-name" name="name"
+                       required autocomplete="name"
+                       placeholder="您的姓名" data-i18n-attr="placeholder:contact.labelNamePlaceholder">
+              </div>
+
+              <div class="p-contact__field">
+                <label class="p-contact__label" for="contact-company">
+                  <span data-i18n="contact.labelCompany">公司</span>
+                </label>
+                <input class="p-contact__input" type="text" id="contact-company" name="company"
+                       autocomplete="organization"
+                       placeholder="公司或機構名稱" data-i18n-attr="placeholder:contact.labelCompanyPlaceholder">
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="p-contact__field">
+              <label class="p-contact__label" for="contact-email">
+                <span data-i18n="contact.labelEmail">電子郵件</span>
+                <span class="p-contact__req" aria-hidden="true">*</span>
+              </label>
+              <input class="p-contact__input" type="email" id="contact-email" name="email"
+                     required autocomplete="email"
+                     placeholder="email@example.com" data-i18n-attr="placeholder:contact.labelEmailPlaceholder">
+            </div>
+
+            <!-- Inquiry type select -->
+            <div class="p-contact__field">
+              <label class="p-contact__label" for="contact-type">
+                <span data-i18n="contact.labelType">諮詢類型</span>
+                <span class="p-contact__req" aria-hidden="true">*</span>
+              </label>
+              <select class="p-contact__select" id="contact-type" name="inquiry_type" required>
+                <option value="" disabled selected data-i18n="contact.typeDefault">請選擇諮詢類型</option>
+                <option value="build-planning" data-i18n="contact.typeBuild">建置規劃</option>
+                <option value="technical-advisory" data-i18n="contact.typeTech">技術諮詢</option>
+                <option value="careers" data-i18n="contact.typeCareer">招募</option>
+                <option value="other" data-i18n="contact.typeOther">其他</option>
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div class="p-contact__field">
+              <label class="p-contact__label" for="contact-message">
+                <span data-i18n="contact.labelMessage">訊息</span>
+                <span class="p-contact__req" aria-hidden="true">*</span>
+              </label>
+              <textarea class="p-contact__textarea" id="contact-message" name="message"
+                        required rows="5"
+                        placeholder="請描述您的晶圓廠建置背景、整合層範圍或具體問題……"
+                        data-i18n-attr="placeholder:contact.labelMessagePlaceholder"></textarea>
+            </div>
+
+            <!-- Submit row -->
+            <div class="p-contact__submit-row">
+              <p class="p-contact__submit-note" data-i18n="contact.submitNote">* 標示欄位為必填 · 回覆時效 2 個工作天</p>
+              <button type="submit" class="btn--primary">
+                <span data-i18n="contact.submitBtn">送出諮詢</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Inline success (static demo, shown on submit) -->
+          <div class="form__success p-contact__success" id="contactConfirm" role="alert" aria-live="polite" hidden>
+            <div class="p-contact__success-head">
+              <svg class="p-contact__success-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                <polyline points="7,12.5 10.5,16 17,9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="p-contact__success-title" data-i18n="contact.successTitle">諮詢已送出</span>
+            </div>
+            <p class="p-contact__success-body" data-i18n="contact.successBody">感謝您的訊息。我們將於兩個工作天內與您聯繫。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. HQ COORDINATE CARD (concentric-hairline, §7.4) ===================== -->
+    <section id="hq" class="section reveal" style="--i:2" aria-labelledby="hq-title">
+      <div class="wrap">
+        <div class="card card--heavy p-contact__hq">
+          <div class="p-contact__hq-rings" aria-hidden="true">
+            <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <circle cx="120" cy="120" r="100" stroke="var(--hair-cool)" stroke-width="1"/>
+              <circle cx="120" cy="120" r="68" stroke="var(--hair-cool)" stroke-width="1"/>
+              <circle cx="120" cy="120" r="36" stroke="var(--hair-cool)" stroke-width="1"/>
+              <line x1="120" y1="20" x2="120" y2="220" stroke="var(--hair)" stroke-width="1"/>
+              <line x1="20" y1="120" x2="220" y2="120" stroke="var(--hair)" stroke-width="1"/>
+              <circle cx="120" cy="120" r="3.5" fill="var(--cool)"/>
+            </svg>
+          </div>
+
+          <div class="p-contact__hq-body">
+            <span class="kicker" data-i18n="contact.directKickerShort"><span class="dot" aria-hidden="true"></span>直接聯絡</span>
+            <h2 id="hq-title" data-i18n="contact.directTitle">直接聯絡</h2>
+            <p class="p-contact__hq-lede" data-i18n="contact.directLede">偏好直接溝通？以下是我們的電郵與位置資訊。</p>
+
+            <dl class="p-contact__hq-rows">
+              <div class="p-contact__hq-row">
+                <dt class="p-contact__hq-key mono" data-i18n="contact.emailLabel">電子郵件</dt>
+                <dd class="p-contact__hq-val">
+                  <a href="mailto:hello@shinylogic.tech" data-i18n="contact.emailAddr">hello@shinylogic.tech</a>
+                </dd>
+              </div>
+              <div class="p-contact__hq-row">
+                <dt class="p-contact__hq-key mono" data-i18n="contact.responseLabel">回覆時效</dt>
+                <dd class="p-contact__hq-val" data-i18n="contact.responseVal">2 個工作天以內</dd>
+              </div>
+              <div class="p-contact__hq-row">
+                <dt class="p-contact__hq-key mono" data-i18n="contact.langLabel">服務語言</dt>
+                <dd class="p-contact__hq-val" data-i18n="contact.langVal">繁體中文 · 英文 · 简体中文</dd>
+              </div>
+              <div class="p-contact__hq-row">
+                <dt class="p-contact__hq-key mono" data-i18n="contact.coordLabel">座標</dt>
+                <dd class="p-contact__hq-val num">
+                  <span class="mono" data-i18n="contact.coordVal">N 24°08′  E 120°41′</span>
+                  <span class="p-contact__hq-coordnote" data-i18n="contact.coordNote">臺灣 · 新竹科學工業園區附近</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. ENGAGEMENT MODELS (3 cards, §8.7) ===================== -->
+    <section id="engagement" class="section reveal" style="--i:3" aria-labelledby="engage-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="contact.engageKickerShort"><span class="dot" aria-hidden="true"></span>合作模式</span>
+            <h2 id="engage-title" data-i18n="contact.engageModelsTitle">三種合作起點</h2>
+            <p class="section-lede" data-i18n="contact.engageModelsLede">從第一通對談到簽約建置，選擇最符合您現況的起點。責任界線在簽約前就確定，100% 歸檔交還，流程透明。</p>
+          </div>
+        </header>
+
+        <ol class="p-contact__engage-grid" aria-label="三種合作模式">
+
+          <!-- 01 預約諮詢 -->
+          <li class="card card--heavy p-contact__engage-card reveal" style="--i:0">
+            <div class="p-contact__engage-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <line x1="8" y1="10" x2="18" y2="10"/>
+                <line x1="8" y1="13.5" x2="14" y2="13.5"/>
+              </svg>
+            </div>
+            <h3 class="p-contact__engage-name" data-i18n="contact.engage1Title">預約諮詢</h3>
+            <span class="p-contact__engage-en mono" data-i18n="contact.engage1En">CONSULTATION</span>
+            <p class="p-contact__engage-desc" data-i18n="contact.engage1Desc">一通對談，釐清您的晶圓廠建置需求、IT/OT 現況與希望我們承擔的全棧範圍。</p>
+            <span class="p-contact__engage-spec mono" data-i18n="contact.engage1Spec">適合：初步了解、能力對齊</span>
+          </li>
+
+          <!-- 02 範疇討論 -->
+          <li class="card card--heavy p-contact__engage-card reveal" style="--i:1">
+            <div class="p-contact__engage-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5h12l4 4v12H4z"/>
+                <line x1="7" y1="10" x2="13" y2="10"/>
+                <line x1="7" y1="13.5" x2="17" y2="13.5"/>
+                <line x1="7" y1="17" x2="17" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="p-contact__engage-name" data-i18n="contact.engage2Title">範疇討論</h3>
+            <span class="p-contact__engage-en mono" data-i18n="contact.engage2En">SCOPE ASSESSMENT</span>
+            <p class="p-contact__engage-desc" data-i18n="contact.engage2Desc">白紙黑字界定 L1–L6 交付範圍、SLA 指標與驗收標準，簽約前雙方對齊，無灰色地帶。</p>
+            <span class="p-contact__engage-spec mono" data-i18n="contact.engage2Spec">適合：架構評估、SLA 對齊</span>
+          </li>
+
+          <!-- 03 建置規劃 -->
+          <li class="card card--heavy p-contact__engage-card reveal" style="--i:2">
+            <div class="p-contact__engage-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="20" height="14" rx="1.5"/>
+                <line x1="3" y1="11" x2="23" y2="11"/>
+                <line x1="3" y1="15.5" x2="23" y2="15.5"/>
+                <line x1="9" y1="6" x2="9" y2="3"/>
+                <line x1="17" y1="6" x2="17" y2="3"/>
+              </svg>
+            </div>
+            <h3 class="p-contact__engage-name" data-i18n="contact.engage3Title">建置規劃</h3>
+            <span class="p-contact__engage-en mono" data-i18n="contact.engage3En">BUILD PLANNING</span>
+            <p class="p-contact__engage-desc" data-i18n="contact.engage3Desc">與您的晶圓廠直接簽訂建置合約，依 8 道 Gate 交付全棧整合層，並交還 100% 歸檔的跨廠範本供未來擴廠重複套用。</p>
+            <span class="p-contact__engage-spec mono" data-i18n="contact.engage3Spec">適合：新建廠、擴建廠、現代化升級</span>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 5. INQUIRY TYPES CARD (§8.7) ===================== -->
+    <section id="inquiry-types" class="section reveal" style="--i:4" aria-labelledby="types-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="contact.typesKickerShort"><span class="dot" aria-hidden="true"></span>諮詢類型</span>
+            <h2 id="types-title" data-i18n="contact.typesTitle">諮詢類型說明</h2>
+            <p class="section-lede" data-i18n="contact.typesLede">不同的諮詢類型對應不同的專業團隊，請選擇最符合您需求的類型，以便我們快速對接。</p>
+          </div>
+        </header>
+
+        <div class="card card--heavy p-contact__types">
+          <ol class="p-contact__types-list" aria-label="四種諮詢類型">
+
+            <!-- 建置 -->
+            <li class="p-contact__types-item">
+              <div class="p-contact__types-head">
+                <h3 class="p-contact__types-name" data-i18n="contact.type0Title">建置規劃</h3>
+                <span class="p-contact__types-en mono" data-i18n="contact.type0En">BUILD PLANNING</span>
+              </div>
+              <p class="p-contact__types-desc" data-i18n="contact.type0Desc">針對新建或擴建晶圓廠的 IT/OT+AI 全棧建置規劃諮詢。我們直接與貴廠對接，承擔 L1–L6 整合層的建置、整合與維運責任，並交還 100% 歸檔的跨廠範本。</p>
+              <span class="p-contact__types-spec mono" data-i18n="contact.type0Spec">適合：新建廠、擴建廠、IT/OT 現代化升級</span>
+            </li>
+
+            <!-- 技術 -->
+            <li class="p-contact__types-item">
+              <div class="p-contact__types-head">
+                <h3 class="p-contact__types-name" data-i18n="contact.type2Title">技術諮詢</h3>
+                <span class="p-contact__types-en mono" data-i18n="contact.type2En">TECHNICAL ADVISORY</span>
+              </div>
+              <p class="p-contact__types-desc" data-i18n="contact.type2Desc">針對 AI 算力（GB300/HGX B300）、MES（FAB300）、OT 安全（IEC 62443）或 DR 架構的深度技術評估與選型建議。</p>
+              <span class="p-contact__types-spec mono" data-i18n="contact.type2Spec">適合：架構評估、技術選型、POC 規劃</span>
+            </li>
+
+            <!-- 招募 -->
+            <li class="p-contact__types-item">
+              <div class="p-contact__types-head">
+                <h3 class="p-contact__types-name" data-i18n="contact.type4Title">招募</h3>
+                <span class="p-contact__types-en mono" data-i18n="contact.type4En">CAREERS</span>
+              </div>
+              <p class="p-contact__types-desc" data-i18n="contact.type4Desc">加入四階段建設團隊。我們正在尋找 IT/OT 整合、AI 算力基礎設施、MES 工程與 OT 資安各領域的頂尖人才。</p>
+              <span class="p-contact__types-spec mono" data-i18n="contact.type4Spec">適合：工程師、顧問、專案管理</span>
+            </li>
+
+            <!-- 其他 -->
+            <li class="p-contact__types-item">
+              <div class="p-contact__types-head">
+                <h3 class="p-contact__types-name" data-i18n="contact.typeOtherTitle">其他</h3>
+                <span class="p-contact__types-en mono" data-i18n="contact.typeOtherEn">OTHER</span>
+              </div>
+              <p class="p-contact__types-desc" data-i18n="contact.typeOtherDesc">供應商協調、媒體採訪、行業報告或活動邀請等其他類型的對話。請在訊息中說明具體背景，我們將轉接對應團隊。</p>
+              <span class="p-contact__types-spec mono" data-i18n="contact.typeOtherSpec">適合：供應商、媒體、研究機構</span>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER (§6.11) ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
+
+        <!-- col 1: logo mark + wordmark + descriptor -->
+        <div class="footer__brand">
+          <div class="footer__brand-row">
+            <img class="footer__logo" src="logo.png" alt="" width="40" height="40" decoding="async">
+            <div>
+              <div class="brand__en">SHINYLOGIC</div>
+              <div class="brand__tc">顯藝科技</div>
+            </div>
+          </div>
+          <p class="footer__desc" data-i18n="common.descriptor">智能晶圓廠 IT/OT 全棧系統整合商</p>
+        </div>
+
+        <!-- col 2: sitemap -->
+        <nav aria-label="網站地圖" data-i18n-attr="aria-label:foot.ariaSitemap">
+          <p class="footer__nav-head" data-i18n="foot.grpCompany">公司</p>
+          <ul class="footer__nav-list">
+            <li><a href="about.html" data-i18n="nav.about">關於</a></li>
+            <li><a href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+            <li><a href="technology.html" data-i18n="nav.technology">技術</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+            <li><a href="careers.html" data-i18n="nav.careers">招募</a></li>
+            <li><a href="contact.html" class="active" aria-current="page" data-i18n="nav.contact">聯絡</a></li>
+          </ul>
+        </nav>
+
+        <!-- col 3: language switcher + email -->
+        <div class="footer__contact">
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+          <a href="mailto:hello@shinylogic.tech" class="footer__email" data-i18n="about.ctaEmail">hello@shinylogic.tech</a>
+        </div>
+
+      </div>
+
+      <hr class="footer__divider" aria-hidden="true">
+
+      <div class="footer__meta">
+        <p class="footer__meta-line">USD 1 = RMB 7.2（規劃匯率）· 金額單位 RMB 萬 · 報價基準 2026 Q2</p>
+        <p class="footer__meta-line">FAB300 REFERENCE BUILD · CapEx 一次性 RMB 4.35 億 · 3 年 TCO RMB 6.07 億</p>
+      </div>
+
+      <p class="footer__copy" data-i18n="foot.copy">© 2026 顯藝科技 ShinyLogic. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

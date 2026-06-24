@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="p-case-studies">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方法論 · 顯藝科技 ShinyLogic — FAB300 參考方法論</title>
+  <meta name="description" content="FAB300 參考方法論：8 大類 CapEx 投資結構、四階段交付時程、SLA 成果承諾、RACI 與 8 道 Gate 治理，以及 100% 歸檔的跨廠複製範本。顯藝科技直接為晶圓廠交付並承擔 IT/OT+AI 全棧整合責任。">
+
+  <!-- theme + canonical -->
+  <meta name="theme-color" content="#f4f6f9">
+  <link rel="canonical" href="https://robertoshiu.github.io/shiny2/case-studies.html">
+
+  <!-- favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="顯藝科技 ShinyLogic">
+  <meta property="og:title" content="FAB300 參考方法論 · 顯藝科技 ShinyLogic">
+  <meta property="og:description" content="8 大類 CapEx 投資結構、四階段交付、SLA 成果承諾、RACI 與 8 道 Gate 治理，以及 100% 歸檔的跨廠複製範本。顯藝科技直接為晶圓廠承擔 IT/OT+AI 全棧整合責任。">
+  <meta property="og:url" content="https://robertoshiu.github.io/shiny2/case-studies.html">
+  <meta property="og:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_Hant">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_Hans">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAB300 參考方法論 · 顯藝科技 ShinyLogic">
+  <meta name="twitter:description" content="8 大類 CapEx 投資結構、四階段交付、SLA 成果承諾、RACI 與 8 道 Gate 治理，以及 100% 歸檔的跨廠複製範本。">
+  <meta name="twitter:image" content="https://robertoshiu.github.io/shiny2/og-image.png">
+
+  <!-- fonts — preconnect + swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- no-JS: neutralize reveal hidden state so content is always readable -->
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
+  <script defer src="i18n-dict.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- mesh background (§2.5) — two fixed pseudo-elements, z-index:0 -->
+  <div class="mesh" aria-hidden="true"></div>
+
+  <!-- ===================== NAV (§6.1) ===================== -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="主導覽" data-i18n-attr="aria-label:nav.ariaPrimary">
+
+      <!-- brand: logo mark (logo.png, §7.1) + wordmark -->
+      <a class="brand" href="index.html" aria-label="顯藝科技 ShinyLogic 首頁" data-i18n-attr="aria-label:nav.ariaHome">
+        <img class="brand__logo" src="logo.png" alt="顯藝科技 ShinyLogic" width="28" height="28" decoding="async">
+        <span class="brand__col">
+          <span class="brand__en">SHINYLOGIC</span>
+          <span class="brand__tc">顯藝科技</span>
+        </span>
+      </a>
+
+      <!-- desktop nav links -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="about.html" data-i18n="nav.about">關於</a></li>
+        <li><a class="nav-link" href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+        <li><a class="nav-link" href="technology.html" data-i18n="nav.technology">技術</a></li>
+        <li><a class="nav-link is-active" href="case-studies.html" aria-current="page" data-i18n="nav.cases">方法論</a></li>
+        <li><a class="nav-link" href="careers.html" data-i18n="nav.careers">招募</a></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+        </li>
+        <li>
+          <a class="btn--primary btn--sm nav-cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+        </li>
+      </ul>
+
+      <!-- hamburger (mobile) -->
+      <button class="nav__burger" id="navToggle"
+              aria-label="開啟選單"
+              aria-expanded="false"
+              aria-controls="navMobile"
+              data-i18n-attr="aria-label:nav.menuOpen">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- mobile menu panel -->
+  <nav class="nav-mobile" id="navMobile" aria-label="行動導覽">
+    <a href="about.html" data-i18n="nav.about">關於</a>
+    <a href="solutions.html" data-i18n="nav.solutions">解決方案</a>
+    <a href="technology.html" data-i18n="nav.technology">技術</a>
+    <a href="case-studies.html" class="is-active" aria-current="page" data-i18n="nav.cases">方法論</a>
+    <a href="careers.html" data-i18n="nav.careers">招募</a>
+    <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+    </div>
+    <a class="btn--primary nav-mobile__cta" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- ===================== 1. PAGE HERO ===================== -->
+    <section class="section s-case-hero" aria-labelledby="case-hero-title">
+      <div class="wrap">
+        <div class="case-hero reveal" style="--i:0">
+          <span class="kicker" data-i18n="case.heroKickerV4">
+            <span class="dot" aria-hidden="true"></span>
+            FAB300 參考方法論 · REFERENCE METHODOLOGY
+          </span>
+
+          <h1 id="case-hero-title" data-i18n-html="case.heroTitleV4">FAB300<br>參考<span class="em">方法論</span></h1>
+
+          <p class="case-hero__lede" data-i18n="case.heroLedeV4">
+            以高量產 MES 平台（FAB300）為核心、NVIDIA GB300 NVL72 AI Fabric 為算力底座 — 顯藝科技直接為您的晶圓廠交付並承擔 IT/OT+AI 全棧整合責任，並將完整方法論 100% 歸檔交回您，可直接複製至下一座晶圓廠。
+          </p>
+
+          <div class="case-hero__metrics">
+            <div class="case-hero__metric">
+              <span class="v num">248<small> GPU</small></span>
+              <span class="k" data-i18n="case.heroMetric1">AI 算力底座 · 3×GB300 NVL72 + 4×HGX B300</span>
+            </div>
+            <div class="case-hero__metric">
+              <span class="v num">RMB 4.35<small> 億</small></span>
+              <span class="k" data-i18n="case.heroMetric2">CapEx 一次性 · 3 年 TCO RMB 6.07 億</span>
+            </div>
+            <div class="case-hero__metric">
+              <span class="v num">≤ 4<small> hr</small></span>
+              <span class="k" data-i18n="case.heroMetric3">DR RTO · RPO ≤ 15min</span>
+            </div>
+            <div class="case-hero__metric">
+              <span class="v num">100<small>%</small></span>
+              <span class="k" data-i18n="case.heroMetric4">跨廠範本歸檔</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. CAPEX MIX (8-cell table) ===================== -->
+    <section id="capex" class="section reveal s-mix" style="--i:0" aria-labelledby="mix-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="case.mixKicker"><span class="dot" aria-hidden="true"></span>// FIG.01 · CAPEX MIX</span>
+            <h2 id="mix-title" data-i18n="case.mixTitle">CapEx 投資結構</h2>
+            <p class="section-lede" data-i18n="case.mixLede">FAB300 一次性 CapEx RMB 4.35 億的投資分佈，依八大類呈現。AI 算力與平台軟體合計逾五成，是智能晶圓廠的價值核心；數字為規劃基準，最終依合約確認。</p>
+          </div>
+        </header>
+
+        <div class="card card--heavy mix-card rim">
+          <table class="mix-table" aria-label="FAB300 一次性 CapEx 八大類投資結構">
+            <thead>
+              <tr>
+                <th scope="col" class="mix-th-cat" data-i18n="case.mixColCat">類別</th>
+                <th scope="col" class="mix-th-share" data-i18n="case.mixColShare">佔比</th>
+                <th scope="col" class="mix-th-bar" aria-hidden="true"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat1">AI 算力與儲存</td>
+                <td class="mix-share num">36.1<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:36.1%" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat2">平台軟體（含 MES）</td>
+                <td class="mix-share num">20.4<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:20.4%" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat3">高速網絡 Fabric</td>
+                <td class="mix-share num">7.1<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:7.1%" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat4">不可預見（預備金）</td>
+                <td class="mix-share num">7.4<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:7.4%" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat5">異地備援 DR</td>
+                <td class="mix-share num">6.0<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:6.0%" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat6">資訊安全 OT/IT</td>
+                <td class="mix-share num">5.8<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:5.8%" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat7">機房 · 液冷 · 供電</td>
+                <td class="mix-share num">5.3<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:5.3%" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat8">其他（企業整合 · 中控視覺 · 消防安防 · 員工設備）</td>
+                <td class="mix-share num">11.9<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:11.9%" aria-hidden="true"></span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="mix-cat mix-total-cat" data-i18n="case.mixTotalLabel">CapEx 一次性合計</td>
+                <td class="mix-share mix-total-share num">100<span class="u">%</span></td>
+                <td class="mix-bar-cell mix-total-amount num">RMB 4.35 億</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <p class="mix-note mono" data-i18n="case.mixNote">USD 1 = RMB 7.2（規劃匯率）· 金額單位 RMB 萬 · 報價基準 2026 Q2 · 含 8% 預備金 RMB 3,219 萬</p>
+      </div>
+    </section>
+
+    <!-- ===================== 3. DELIVERY TIMELINE (4 phases) ===================== -->
+    <section id="timeline" class="section reveal s-timeline" style="--i:0" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="case.timelineKickerV4"><span class="dot" aria-hidden="true"></span>// FIG.02 · DELIVERY TIMELINE</span>
+            <h2 id="timeline-title" data-i18n="case.timelineTitleV4">四階段交付，八道 Gate</h2>
+            <p class="section-lede" data-i18n="case.timelineLedeV4">交付依建廠、裝機、試產、量產四階段推進，逐道 Gate 把關；裝機期承接 GB300 主交付與 AI Fabric，為最密集的建置區段，並占整體 CapEx 過半。</p>
+          </div>
+        </header>
+
+        <div class="timeline-grid" role="list">
+
+          <article class="timeline-phase reveal" style="--i:1" role="listitem">
+            <div class="timeline-phase__head">
+              <span class="timeline-phase__idx mono" aria-hidden="true">PHASE 01</span>
+              <span class="timeline-phase__gate mono">Gate 1–2</span>
+            </div>
+            <h3 class="timeline-phase__name" data-i18n="case.tlPhase1Name">建廠期</h3>
+            <p class="timeline-phase__period mono">M1 – M6</p>
+            <div class="timeline-phase__bar-track" aria-hidden="true">
+              <span class="timeline-phase__bar-fill" style="--w:19.1%"></span>
+            </div>
+            <p class="timeline-phase__pct num" aria-label="占整體 CapEx 19.1%">19.1<span class="u">%</span> <span class="timeline-phase__pct-label" data-i18n="case.tlCapexShare">CapEx</span></p>
+            <p class="timeline-phase__desc" data-i18n="case.tlPhase1Desc">廠房改建、液冷機房、供電系統、基礎網絡鋪設。</p>
+          </article>
+
+          <article class="timeline-phase timeline-phase--active reveal" style="--i:2" role="listitem">
+            <div class="timeline-phase__head">
+              <span class="timeline-phase__idx mono" aria-hidden="true">PHASE 02</span>
+              <span class="timeline-phase__gate mono">Gate 3–5</span>
+            </div>
+            <h3 class="timeline-phase__name" data-i18n="case.tlPhase2Name">裝機期</h3>
+            <p class="timeline-phase__period mono">M7 – M15</p>
+            <div class="timeline-phase__bar-track" aria-hidden="true">
+              <span class="timeline-phase__bar-fill" style="--w:54.8%"></span>
+            </div>
+            <p class="timeline-phase__pct num" aria-label="占整體 CapEx 54.8%">54.8<span class="u">%</span> <span class="timeline-phase__pct-label" data-i18n="case.tlCapexShare2">CapEx</span></p>
+            <p class="timeline-phase__desc" data-i18n="case.tlPhase2Desc">GB300 NVL72 × 3 主交付與上架、AI Fabric 聯調、MES FAB300 安裝、OT 安全部署。</p>
+          </article>
+
+          <article class="timeline-phase reveal" style="--i:3" role="listitem">
+            <div class="timeline-phase__head">
+              <span class="timeline-phase__idx mono" aria-hidden="true">PHASE 03</span>
+              <span class="timeline-phase__gate mono">Gate 6–7</span>
+            </div>
+            <h3 class="timeline-phase__name" data-i18n="case.tlPhase3Name">試產期</h3>
+            <p class="timeline-phase__period mono">M16 – M21</p>
+            <div class="timeline-phase__bar-track" aria-hidden="true">
+              <span class="timeline-phase__bar-fill" style="--w:20.4%"></span>
+            </div>
+            <p class="timeline-phase__pct num" aria-label="占整體 CapEx 20.4%">20.4<span class="u">%</span> <span class="timeline-phase__pct-label" data-i18n="case.tlCapexShare3">CapEx</span></p>
+            <p class="timeline-phase__desc" data-i18n="case.tlPhase3Desc">全系統整合測試、AI 模型訓練、DR 首輪演練、良率爬坡驗收。</p>
+          </article>
+
+          <article class="timeline-phase reveal" style="--i:4" role="listitem">
+            <div class="timeline-phase__head">
+              <span class="timeline-phase__idx mono" aria-hidden="true">PHASE 04</span>
+              <span class="timeline-phase__gate mono">Gate 8</span>
+            </div>
+            <h3 class="timeline-phase__name" data-i18n="case.tlPhase4Name">量產期</h3>
+            <p class="timeline-phase__period mono">M22+</p>
+            <div class="timeline-phase__bar-track" aria-hidden="true">
+              <span class="timeline-phase__bar-fill" style="--w:5.6%"></span>
+            </div>
+            <p class="timeline-phase__pct num" aria-label="占整體 CapEx 5.6%">5.6<span class="u">%</span> <span class="timeline-phase__pct-label" data-i18n="case.tlCapexShare4">CapEx</span></p>
+            <p class="timeline-phase__desc" data-i18n="case.tlPhase4Desc">HVM 量產爬坡、SOC 24×7 接管、持續優化與跨廠範本歸檔。</p>
+          </article>
+
+        </div>
+
+        <p class="timeline-foot mono">
+          <span data-i18n="case.tlFootOpex">維運服務自裝機期起算</span> · <span data-i18n="case.tlFootDr">DR 於試產期完成首輪演練</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 4. OUTCOMES (4-cell SLA grid) ===================== -->
+    <section id="outcomes" class="section reveal s-outcomes" style="--i:0" aria-labelledby="outcomes-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="case.outcomesKickerV4"><span class="dot" aria-hidden="true"></span>// FIG.03 · OUTCOMES &amp; SLA</span>
+            <h2 id="outcomes-title" data-i18n="case.outcomesTitleV4">成果與 SLA 承諾</h2>
+            <p class="section-lede" data-i18n="case.outcomesLedeV4">四項交付承諾均有架構設計與合約為後盾，並納入 8 道 Gate 驗收機制；任何一項未達標，視為重大風險事項升級。數字是工程指標，不是行銷詞彙。</p>
+          </div>
+        </header>
+
+        <div class="outcomes-grid" role="list">
+
+          <div class="card card--heavy outcome-cell reveal" style="--i:1" role="listitem">
+            <span class="outcome-cell__annotation mono" aria-hidden="true">// YLD.01</span>
+            <div class="outcome-cell__value num" aria-label="良率目標大於等於 90%">≥ 90<span class="u">%</span></div>
+            <span class="outcome-cell__label" data-i18n="case.out1Label">良率目標</span>
+            <p class="outcome-cell__desc" data-i18n="case.out1Desc">AI 輔助製程調控，SPC/YMS 即時回饋，量產爬坡期即介入。</p>
+          </div>
+
+          <div class="card card--heavy outcome-cell reveal" style="--i:2" role="listitem">
+            <span class="outcome-cell__annotation mono" aria-hidden="true">// SLO.02</span>
+            <div class="outcome-cell__value num" aria-label="系統 SLO 大於等於 95%">≥ 95<span class="u">%</span></div>
+            <span class="outcome-cell__label" data-i18n="case.out2Label">系統 SLO</span>
+            <p class="outcome-cell__desc" data-i18n="case.out2Desc">全棧六層系統可用率承諾，SOC 24×7 監控保障，覆蓋 MES 及 AI Fabric。</p>
+          </div>
+
+          <div class="card card--heavy outcome-cell reveal" style="--i:3" role="listitem">
+            <span class="outcome-cell__annotation mono" aria-hidden="true">// DR.03</span>
+            <div class="outcome-cell__value num" aria-label="DR RTO 小於等於 4 小時">≤ 4<span class="u">hr</span></div>
+            <span class="outcome-cell__label" data-i18n="case.out3Label">DR RTO</span>
+            <p class="outcome-cell__desc" data-i18n="case.out3Desc">關鍵系統恢復時間目標；溫備援架構 + SD-WAN 雙 ISP 冗餘保障。</p>
+          </div>
+
+          <div class="card card--heavy outcome-cell reveal" style="--i:4" role="listitem">
+            <span class="outcome-cell__annotation mono" aria-hidden="true">// DR.04</span>
+            <div class="outcome-cell__value num" aria-label="DR RPO 小於等於 15 分鐘">≤ 15<span class="u">min</span></div>
+            <span class="outcome-cell__label" data-i18n="case.out4Label">DR RPO</span>
+            <p class="outcome-cell__desc" data-i18n="case.out4Desc">資料復原點目標；異步複製確保生產數據損失不超過 15 分鐘。</p>
+          </div>
+
+        </div>
+
+        <div class="compliance-band" role="region" aria-label="合規底座">
+          <span class="compliance-band__label mono" data-i18n="case.complianceLabelV4">合規底座</span>
+          <span class="assurance-tag" data-i18n="case.badgeMlps">等保 2.0 三級</span>
+          <span class="assurance-tag" data-i18n="case.badgeCrypto">密評</span>
+          <span class="assurance-tag">IEC 62443</span>
+          <span class="assurance-tag">SEMI E187</span>
+          <span class="assurance-tag">ISA-95</span>
+          <span class="assurance-tag" data-i18n="case.badgeSoc">SOC 24×7</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. RISK & GOVERNANCE (2-card) ===================== -->
+    <section id="risk" class="section reveal s-gov" style="--i:0" aria-labelledby="gov-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="case.govKicker"><span class="dot" aria-hidden="true"></span>// FIG.04 · RISK &amp; GOVERNANCE</span>
+            <h2 id="gov-title" data-i18n="case.govTitle">風險與治理</h2>
+            <p class="section-lede" data-i18n="case.govLede">治理不是流程文件，是我們的差異化競爭力：每議題唯一責任人、逐道 Gate 把關、風險三級升級、季度 DR 演練。重大事項按合約升級路徑處理。</p>
+          </div>
+        </header>
+
+        <div class="gov-grid">
+
+          <!-- Card 1: RACI -->
+          <div class="card card--heavy gov-card reveal" style="--i:1">
+            <span class="gov-card__ref mono" aria-hidden="true">// GOV.01</span>
+            <h3 class="gov-card__title" data-i18n="case.govRaciTitle">RACI 責任矩陣</h3>
+            <p class="gov-card__desc" data-i18n="case.govRaciDesc">每個決策議題設定唯一的「Accountable」，避免責任模糊。跨越 IT、OT、工程與廠方四方的所有重大決策，均有書面 RACI 記錄，作為合約附件執行。</p>
+            <dl class="gov-card__metrics">
+              <div class="gov-metric">
+                <dt class="gov-metric__k mono" data-i18n="case.govRaciM1k">每議題</dt>
+                <dd class="gov-metric__v num">1 A</dd>
+              </div>
+              <div class="gov-metric">
+                <dt class="gov-metric__k mono" data-i18n="case.govRaciM2k">風險升級</dt>
+                <dd class="gov-metric__v num">3 <span class="u" data-i18n="case.govRaciM2u">級</span></dd>
+              </div>
+              <div class="gov-metric">
+                <dt class="gov-metric__k mono" data-i18n="case.govRaciM3k">DR 演練</dt>
+                <dd class="gov-metric__v" data-i18n="case.govRaciM3v">季度</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Card 2: 8 Gate -->
+          <div class="card card--heavy gov-card reveal" style="--i:2">
+            <span class="gov-card__ref mono" aria-hidden="true">// GOV.02</span>
+            <h3 class="gov-card__title"><span data-i18n="case.govGateTitle">8 道 Gate</span> <span class="em" data-i18n="case.govGateTitleAccent">把關</span></h3>
+            <p class="gov-card__desc" data-i18n="case.govGateDesc">交付依八道 Gate 分階段推進；每道 Gate 提交驗收文件，確認後才進入下一階段。進度透明、全程可稽核，技術與治理雙重把關。</p>
+            <ol class="gate-list" aria-label="八道 Gate 對齊四階段">
+              <li class="gate-item">
+                <span class="gate-item__n mono">G1–2</span>
+                <span class="gate-item__t" data-i18n="case.gate1">建廠期 · 基礎建設驗收</span>
+              </li>
+              <li class="gate-item">
+                <span class="gate-item__n mono">G3–5</span>
+                <span class="gate-item__t" data-i18n="case.gate2">裝機期 · GB300 主交付與 MES 上線</span>
+              </li>
+              <li class="gate-item">
+                <span class="gate-item__n mono">G6–7</span>
+                <span class="gate-item__t" data-i18n="case.gate3">試產期 · 系統聯調與 DR 首輪演練</span>
+              </li>
+              <li class="gate-item">
+                <span class="gate-item__n mono">G8</span>
+                <span class="gate-item__t" data-i18n="case.gate4">量產期 · SLO ≥ 95% 最終驗收</span>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. CROSS-FAB TEMPLATE (3 mini-stats) ===================== -->
+    <section id="crossfab" class="section reveal s-crossfab" style="--i:0" aria-labelledby="crossfab-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <span class="kicker" data-i18n="case.crossfabKickerV4"><span class="dot" aria-hidden="true"></span>// FIG.05 · CROSS-FAB REPLICATION</span>
+            <h2 id="crossfab-title" data-i18n-html="case.crossfabTitleV4">100% 歸檔的<span class="em">跨廠範本</span></h2>
+            <p class="section-lede" data-i18n="case.crossfabLedeV4">FAB300 參考方法論的最終產出之一，是一套完整的可複製範本 — 讓第二座、第三座晶圓廠能以更低試錯成本、更短交期完成相似規模的建置，歸檔後交回您手中直接複用。</p>
+          </div>
+        </header>
+
+        <div class="card card--accent crossfab-card rim reveal" style="--i:1">
+          <div class="crossfab-card__body">
+            <p class="crossfab-card__intro" data-i18n="case.crossfabIntroV4">跨廠複製的前提是誠實評估：每家晶圓廠的機台組合、製程節點、廠房條件不同，範本只能減少重複摸索，無法消除所有定制工作。顯藝科技承諾的是「交付可操作的藍圖」，而非「複製貼上的標準包」。</p>
+
+            <div class="crossfab-stats" role="list">
+              <div class="crossfab-stat" role="listitem">
+                <span class="crossfab-stat__v num">100<span class="u">%</span></span>
+                <span class="crossfab-stat__k" data-i18n="case.cfStat1">建置設定、流程與 AI 模型完整歸檔交回</span>
+              </div>
+              <div class="crossfab-stat" role="listitem">
+                <span class="crossfab-stat__v num">20–30<span class="u">%</span></span>
+                <span class="crossfab-stat__k" data-i18n="case.cfStat2">第二廠裝機期預計縮短（視差異度而定）</span>
+              </div>
+              <div class="crossfab-stat" role="listitem">
+                <span class="crossfab-stat__v num">15–25<span class="u">%</span></span>
+                <span class="crossfab-stat__k" data-i18n="case.cfStat3">試產期聯調週期預計縮短（視差異度而定）</span>
+              </div>
+            </div>
+
+            <ul class="crossfab-items" role="list" aria-label="範本內容清單">
+              <li class="crossfab-item" data-i18n="case.cfItem1">六層架構設計文件與 BOM</li>
+              <li class="crossfab-item" data-i18n="case.cfItem2">MES FAB300 設定基線（7 模組）</li>
+              <li class="crossfab-item" data-i18n="case.cfItem3">AI 模型基線（良率 / DR 預測）</li>
+              <li class="crossfab-item" data-i18n="case.cfItem4">OT 安全 Zone/Conduit 策略</li>
+              <li class="crossfab-item" data-i18n="case.cfItem5">DR 演練腳本與驗收標準</li>
+            </ul>
+
+            <p class="crossfab-caveat">
+              <strong data-i18n="case.cfCaveatHead">誠實說明</strong><span data-i18n="case.cfCaveatBody">：範本降低複製成本，但不等於零定制工作。每廠的機台廠商、製程節點與廠房條件不同，需經差異評估後方能確認定制範圍與工期。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. CONTACT CTA ===================== -->
+    <section id="contact-cta" class="section" aria-labelledby="contact-cta-title">
+      <div class="wrap">
+        <div class="card card--accent contact-cta rim reveal">
+          <div class="contact-cta-inner">
+            <span class="kicker" data-i18n="case.ctaKickerV4"><span class="dot" aria-hidden="true"></span>ENGAGE</span>
+            <h2 id="contact-cta-title" data-i18n-html="case.ctaTitleV4">規劃您的<span class="em">智能晶圓廠</span></h2>
+            <p data-i18n="case.ctaStatementV4">顯藝科技直接為晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任 — 從建廠期到量產爬坡，端到端全覆蓋。FAB300 參考方法論是我們能力的完整呈現，也是您下一座晶圓廠的複製起點。</p>
+            <div class="contact-cta-btns">
+              <a class="btn--primary btn--lg" href="contact.html" data-i18n="case.ctaPrimaryV4">預約諮詢</a>
+              <a class="btn--ghost" href="contact.html" data-i18n="case.ctaGhostV4">
+                預約範疇討論
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER (§6.11) ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
+
+        <!-- col 1: logo mark + wordmark + descriptor -->
+        <div class="footer__brand">
+          <div class="footer__brand-row">
+            <img class="footer__logo" src="logo.png" alt="" width="40" height="40" decoding="async">
+            <div>
+              <div class="brand__en">SHINYLOGIC</div>
+              <div class="brand__tc">顯藝科技</div>
+            </div>
+          </div>
+          <p class="footer__desc" data-i18n="common.descriptor">智能晶圓廠 IT/OT 全棧系統整合商</p>
+        </div>
+
+        <!-- col 2: sitemap -->
+        <nav aria-label="網站地圖" data-i18n-attr="aria-label:foot.ariaSitemap">
+          <p class="footer__nav-head" data-i18n="foot.grpCompany">公司</p>
+          <ul class="footer__nav-list">
+            <li><a href="about.html" data-i18n="nav.about">關於</a></li>
+            <li><a href="solutions.html" data-i18n="nav.solutions">解決方案</a></li>
+            <li><a href="technology.html" data-i18n="nav.technology">技術</a></li>
+            <li><a href="case-studies.html" data-i18n="nav.cases">方法論</a></li>
+            <li><a href="careers.html" data-i18n="nav.careers">招募</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">聯絡</a></li>
+          </ul>
+        </nav>
+
+        <!-- col 3: language switcher + email -->
+        <div class="footer__contact">
+          <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:lang.aria">
+            <button type="button" data-lang="zh-Hant" aria-pressed="true" lang="zh-Hant">繁</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+            <button type="button" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">简</button>
+          </div>
+          <a href="mailto:hello@shinylogic.tech" class="footer__email" data-i18n="about.ctaEmail">hello@shinylogic.tech</a>
+        </div>
+
+      </div>
+
+      <hr class="footer__divider" aria-hidden="true">
+
+      <div class="footer__meta">
+        <p class="footer__meta-line">USD 1 = RMB 7.2（規劃匯率）· 金額單位 RMB 萬 · 報價基準 2026 Q2</p>
+        <p class="footer__meta-line">FAB300 REFERENCE BUILD · CapEx 一次性 RMB 4.35 億 · 3 年 TCO RMB 6.07 億</p>
+      </div>
+
+      <p class="footer__copy" data-i18n="foot.copy">© 2026 顯藝科技 ShinyLogic. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
