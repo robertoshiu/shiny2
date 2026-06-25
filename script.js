@@ -173,11 +173,137 @@
   }
 
   /* -----------------------------------------------------------------------
+     Contact form — static submit handler (no network call)
+     Shows #contactConfirm, hides/resets form. No-JS: form remains usable.
+  ----------------------------------------------------------------------- */
+  function initContactForm() {
+    var form = document.getElementById("contactForm");
+    var confirm = document.getElementById("contactConfirm");
+    if (!form || !confirm) return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      form.hidden = true;
+      confirm.removeAttribute("hidden");
+      confirm.focus();
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     Phase 2: Hero one-shot "settle" (定光)
+     Fires once on load (above fold) or first intersection (below fold).
+     Adds .is-before-settle (from-state), then .is-settled (fires keyframes),
+     then cleans up on animationend — page returns to natural static state.
+  ----------------------------------------------------------------------- */
+  function initSettle() {
+    var card = document.querySelector('.p-home .stack-card');
+    if (!card) return;
+
+    if (reduceMotion) {
+      var sc = card.querySelector('.settle-count');
+      if (sc) animateCounter(sc);
+      return;
+    }
+
+    var fired = false;
+    function fireSettle() {
+      if (fired) return;
+      fired = true;
+
+      card.classList.add('is-before-settle');
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          card.classList.add('is-settled');
+
+          // Trigger foot count-up after row cascade ends (~580ms)
+          var sc = card.querySelector('.settle-count');
+          if (sc) {
+            setTimeout(function () { animateCounter(sc); }, 580);
+          }
+
+          // On band animationend: restore natural state
+          var band = card.querySelector('.settle-band');
+          if (band) {
+            band.addEventListener('animationend', function onEnd() {
+              band.removeEventListener('animationend', onEnd);
+              band.style.display = 'none';
+              card.classList.remove('is-settled', 'is-before-settle');
+            });
+          }
+        });
+      });
+    }
+
+    var rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.85) {
+      setTimeout(fireSettle, 100);
+    } else {
+      var sio = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            obs.unobserve(card);
+            fireSettle();
+          }
+        });
+      }, { threshold: 0.15 });
+      sio.observe(card);
+    }
+  }
+
+  /* -----------------------------------------------------------------------
+     Phase 2: Wafer dot-grid builder (顆影)
+     Builds 256 cells (248 filled, 8 open) once into .wafer-grid.
+     Assigns wave classes wv-0..wv-7 (2 rows per wave = 32 cells each).
+     CSS plays the wave cascade when .is-animating + intersection.
+  ----------------------------------------------------------------------- */
+  function initWaferGrid() {
+    var container = document.querySelector('.p-home .wafer-grid');
+    if (!container) return;
+
+    var TOTAL = 256, FILLED = 248;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < TOTAL; i++) {
+      var dot = document.createElement('i');
+      dot.className = 'wd';
+      if (i < FILLED) dot.classList.add('is-on');
+      var rowIdx = Math.floor(i / 16);
+      var wave = Math.min(Math.floor(rowIdx / 2), 7);
+      dot.classList.add('wv-' + wave);
+      frag.appendChild(dot);
+    }
+    container.appendChild(frag);
+
+    if (reduceMotion) return;
+
+    container.classList.add('is-animating');
+
+    var wrap = container.closest('.wafer-grid-wrap');
+    if (!wrap) return;
+
+    var wio = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          obs.unobserve(wrap);
+          setTimeout(function () {
+            container.classList.remove('is-animating');
+          }, 700);
+        }
+      });
+    }, { threshold: 0.15 });
+    wio.observe(wrap);
+  }
+
+  /* -----------------------------------------------------------------------
      Boot
   ----------------------------------------------------------------------- */
   function init() {
     initReveal();
     initNav();
+    initContactForm();
+    initSettle();
+    initWaferGrid();
   }
 
   if (document.readyState === "loading") {

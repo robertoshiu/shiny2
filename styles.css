@@ -9,8 +9,6 @@
 /* ============================================================= */
 /* === 0 RESET + IMPORT === */
 /* ============================================================= */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
@@ -20,7 +18,7 @@ body {
   min-height: 100vh;
   position: relative;
 }
-@media (max-width: 480px) { body { font-size: 1.0625rem; } }
+@media (max-width: 480px) { body { font-size: 1.0625rem; } :root { --t-body: 1.0625rem; } }
 img, svg { display: block; max-width: 100%; }
 button { background: none; border: none; cursor: pointer; font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -88,6 +86,7 @@ ul, ol { list-style: none; }
   --t-stat:     clamp(1.6rem, 1.1rem + 2.2vw, 2.2rem);
   --t-stat-big: clamp(2.2rem, 1.4rem + 3.6vw, 3.4rem);
   --t-lede:     clamp(1.05rem, 0.98rem + 0.4vw, 1.2rem);
+  --t-body:     1rem;
   --t-small:    0.875rem;
   --t-kicker:   0.6875rem;
   --t-mono-tag: 0.625rem;
@@ -113,7 +112,10 @@ ul, ol { list-style: none; }
   .mesh { opacity: .7; }
 }
 @media (prefers-contrast: more) {
-  .glass,.card,.nav,.strip { background: #fff; }
+  /* Phase 1 fix: .glass is unused; target real glass surfaces in the HTML */
+  .card, .card--heavy, .card--accent, .card--solid,
+  .nav, .strip, .kicker, .stack-card, .nav-mobile,
+  .phase-card { background: #fff; border-color: rgba(10,20,32,.25); }
 }
 
 /* ============================================================= */
@@ -491,6 +493,7 @@ header, main, footer { position: relative; z-index: 1; }
   box-shadow: var(--shadow-e3);
   will-change: transform;
   contain: layout style paint;
+  overflow: hidden; /* clips .settle-band sweep to card bounds */
 }
 @media (max-width: 560px) {
   .stack-card { backdrop-filter: none; background: var(--glass-strong); }
@@ -553,7 +556,7 @@ header, main, footer { position: relative; z-index: 1; }
 }
 .layer .ic svg {
   width: 12px; height: 12px;
-  stroke: #2b6aa0;
+  stroke: var(--cool-ink);
   stroke-width: 2;
   fill: none;
   stroke-linecap: round;
@@ -848,13 +851,33 @@ header, main, footer { position: relative; z-index: 1; }
   }
   .mesh::before, .mesh::after { animation: none !important; transform: none !important; }
   .live i { animation: none !important; }
+  /* Phase 1 fix: instant .01ms transition still fires hover transforms as a jump; neutralize them */
+  .card:hover,
+  .btn--primary:hover,
+  .btn--primary:active,
+  .btn--ghost:hover svg,
+  .stack-card:hover { transform: none !important; }
+  /* Phase 2 settle: pin to final state */
+  .p-home .settle-band { display: none !important; }
+  .p-home .stack-card.is-before-settle .layer { opacity: 1 !important; transform: none !important; }
+  .p-home .stack-card.is-before-settle .card-foot { border-top-color: var(--hair) !important; }
+  .p-home .stack-card.is-before-settle.rim::before { opacity: .7 !important; }
+  .p-home .stack-card.is-settled .layer { opacity: 1 !important; transform: none !important; }
+  .p-home .stack-card.is-settled .card-foot::before { display: none !important; }
+  .p-home .stack-card.is-settled.rim::before { opacity: .7 !important; animation: none !important; }
+  /* Phase 2 wafer grid: show final state immediately */
+  .p-home .wafer-grid.is-animating .wd { opacity: 1 !important; transform: scale(1) !important; animation: none !important; }
+  .p-home .wafer-ring__circle { stroke-dashoffset: 0 !important; transition: none !important; }
 }
 
 /* ============================================================= */
 /* === 7 @SUPPORTS PROGRESSIVE ENHANCEMENT === */
 /* ============================================================= */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass, .card, .nav, .strip, .kicker, .stack-card, .nav-mobile {
+  /* Phase 1 fix: .glass is unused; target real glass surfaces in the HTML */
+  .card, .card--heavy, .card--accent, .card--solid,
+  .nav, .strip, .kicker, .stack-card, .nav-mobile,
+  .phase-card {
     background: rgba(255,255,255,.94);
   }
 }
@@ -903,7 +926,7 @@ header, main, footer { position: relative; z-index: 1; }
   text-align: center;
   font: 500 var(--t-mono-tag)/1 var(--font-mono);
   letter-spacing: .10em;
-  color: var(--ink-mute-aa);
+  color: var(--ink-soft); /* Phase 1 fix: --ink-mute-aa is 4.13:1 on bare mesh, below AA; --ink-soft is 5.99:1 */
   text-transform: uppercase;
   position: relative;
   z-index: 1;
@@ -1191,6 +1214,255 @@ header, main, footer { position: relative; z-index: 1; }
   gap: var(--s-4);
   margin-top: var(--s-6);
   flex-wrap: wrap;
+}
+
+/* ============================================================= */
+/* === Phase 2: Hero settle (.is-settled) === */
+/* ============================================================= */
+
+/* Light band — absolutely positioned inside .stack-card (overflow:hidden clips it) */
+/* Default: display:none → no-JS + reduced-motion show final frame with no band */
+.p-home .settle-band {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 14%;
+  background: linear-gradient(180deg, transparent 0%, rgba(123,168,216,.34) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+/* From-state: JS adds .is-before-settle to prime the card before animation */
+.p-home .stack-card.is-before-settle .settle-band {
+  display: block;
+}
+.p-home .stack-card.is-before-settle .layer {
+  opacity: 0;
+  transform: translateY(0.5px);
+}
+.p-home .stack-card.is-before-settle .card-foot {
+  border-top-color: transparent;
+}
+.p-home .stack-card.is-before-settle.rim::before {
+  opacity: 0;
+}
+
+/* Animation keyframes — transform/opacity only */
+@keyframes settle-sweep {
+  0%   { transform: translateY(-14%); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateY(114%); opacity: 0; }
+}
+@keyframes settle-row {
+  from { opacity: 0; transform: translateY(0.5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes settle-foot-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes settle-rim {
+  from { opacity: 0; }
+  to   { opacity: .7; }
+}
+
+/* Active animations when JS adds .is-settled */
+.p-home .stack-card.is-settled .settle-band {
+  display: block;
+  animation: settle-sweep 1100ms cubic-bezier(.16,1,.3,1) forwards;
+}
+.p-home .stack-card.is-settled .layer:nth-child(1) {
+  animation: settle-row 250ms cubic-bezier(.2,.7,.2,1) 120ms both;
+}
+.p-home .stack-card.is-settled .layer:nth-child(2) {
+  animation: settle-row 250ms cubic-bezier(.2,.7,.2,1) 190ms both;
+}
+.p-home .stack-card.is-settled .layer:nth-child(3) {
+  animation: settle-row 250ms cubic-bezier(.2,.7,.2,1) 260ms both;
+}
+.p-home .stack-card.is-settled .layer:nth-child(4) {
+  animation: settle-row 250ms cubic-bezier(.2,.7,.2,1) 330ms both;
+}
+/* card-foot: hide native border-top, overlay animated ::before */
+.p-home .stack-card.is-settled .card-foot {
+  position: relative;
+  border-top-color: transparent;
+}
+.p-home .stack-card.is-settled .card-foot::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 1px;
+  background: var(--hair);
+  transform-origin: left;
+  animation: settle-foot-line 300ms cubic-bezier(.2,.7,.2,1) 760ms both;
+}
+/* rim opacity: only plays when .is-settled is present */
+.p-home .stack-card.is-settled.rim::before {
+  animation: settle-rim 200ms cubic-bezier(.16,1,.3,1) 900ms both;
+}
+
+/* ============================================================= */
+/* === Phase 2: compute band with wafer grid === */
+/* ============================================================= */
+
+.p-home .compute-band {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(32px,5vw,56px);
+  align-items: center;
+}
+@media (max-width: 900px) { .p-home .compute-band { grid-template-columns: 1fr; } }
+
+/* Wafer grid wrap — relative container for SVG ring, dot grid, label */
+.p-home .wafer-grid-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* SVG concentric hairline ring */
+.p-home .wafer-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.p-home .wafer-ring__circle {
+  stroke-dasharray: 565; /* 2π×90 ≈ 565 */
+  stroke-dashoffset: 565;
+  transition: none;
+}
+/* Stroke draws on reveal (.is-in added by existing IO) */
+.p-home .wafer-grid-wrap.is-in .wafer-ring__circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 600ms cubic-bezier(.16,1,.3,1) 100ms;
+}
+
+/* Dot grid — 16×16 layout */
+.p-home .wafer-grid {
+  display: grid;
+  grid-template-columns: repeat(16,1fr);
+  gap: 3px;
+  padding: 14%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Individual dots — default = final state for no-JS */
+.p-home .wafer-grid .wd {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(43,106,162,.24);
+  border: 1px solid rgba(43,106,162,.24);
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+.p-home .wafer-grid .wd.is-on {
+  background: var(--cool);
+  border-color: var(--cool-deep);
+}
+
+/* Pre-animate state: JS adds .is-animating before intersection */
+.p-home .wafer-grid.is-animating .wd {
+  opacity: 0;
+  transform: scale(.6);
+}
+
+/* Wafer dot reveal keyframe */
+@keyframes wafer-dot-in {
+  from { opacity: 0; transform: scale(.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* 8 wave buckets — staggered 60ms apart */
+.p-home .wafer-grid.is-animating .wd.wv-0 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 0ms both; }
+.p-home .wafer-grid.is-animating .wd.wv-1 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 60ms both; }
+.p-home .wafer-grid.is-animating .wd.wv-2 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 120ms both; }
+.p-home .wafer-grid.is-animating .wd.wv-3 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 180ms both; }
+.p-home .wafer-grid.is-animating .wd.wv-4 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 240ms both; }
+.p-home .wafer-grid.is-animating .wd.wv-5 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 300ms both; }
+.p-home .wafer-grid.is-animating .wd.wv-6 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 360ms both; }
+.p-home .wafer-grid.is-animating .wd.wv-7 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 420ms both; }
+
+/* Overlay label */
+.p-home .wafer-label {
+  position: absolute;
+  bottom: 6%;
+  right: 10%;
+  font: 600 var(--t-mono-tag)/1 var(--font-mono);
+  letter-spacing: .10em;
+  color: var(--cool-ink);
+  background: rgba(255,255,255,.85);
+  border: 1px solid var(--hair-cool);
+  border-radius: var(--r-1);
+  padding: 3px 7px;
+  z-index: 2;
+}
+
+/* Compute specs panel */
+.p-home .compute-specs { padding: var(--s-5); }
+.p-home .compute-spec-head { margin-bottom: var(--s-5); }
+.p-home .compute-stats-row {
+  display: flex;
+  gap: var(--s-6);
+  margin-top: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--hair);
+  flex-wrap: wrap;
+}
+.p-home .compute-big--sm {
+  font-size: clamp(1.4rem,1rem + 2vw,2rem);
+}
+
+/* ============================================================= */
+/* === Phase 2: delivery gate rail === */
+/* ============================================================= */
+
+.p-home .delivery-label {
+  font: 600 var(--t-mono-tag)/1 var(--font-mono);
+  letter-spacing: .10em;
+  color: var(--ink-mute-aa);
+  text-transform: uppercase;
+  margin-bottom: var(--s-2);
+}
+
+.p-home .gate-rail {
+  position: relative;
+  height: 24px;
+  margin-bottom: var(--s-3);
+  display: none; /* hidden on mobile */
+}
+@media (min-width: 769px) { .p-home .gate-rail { display: block; } }
+
+.p-home .gate-rail__track {
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--hair-cool);
+  transform: translateY(-50%);
+}
+
+.p-home .gate-tick {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--cool);
+  background: var(--bg-page);
+  display: block;
 }
 
 /* ===== page: about ===== */
@@ -3468,6 +3740,7 @@ header, main, footer { position: relative; z-index: 1; }
 .p-contact__form-card{ padding: clamp(var(--s-5), 4vw, var(--s-7)); }
 
 .p-contact__form{ display: flex; flex-direction: column; gap: var(--s-5); }
+.p-contact__form[hidden]{ display: none; }
 .p-contact__row{
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3702,3 +3975,66 @@ header, main, footer { position: relative; z-index: 1; }
 }
 
 /* ---------- reduced motion (Foundation handles .reveal; nothing extra) ---------- */
+
+/* ============================================================= */
+/* === perf: opaque below-fold grids — backdrop-filter budget (Phase 1) === */
+/* Budget: home ≤3 (nav + stack-card + strip); inner pages ≤2 (nav + 0-1 hero card) */
+/* All below-fold dense card grids use opaque white to stay within the GPU compositing budget. */
+/* ============================================================= */
+
+/* --- home: below-fold grids (keep: nav, stack-card, .strip) --- */
+.p-home .cap-card,
+.p-home .compute-body .card,
+.p-home .phase-card,
+.p-home .assurance-body .card,
+.p-home .contact-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* --- solutions: all below-fold cards (keep: nav only) --- */
+.p-solutions .sol-fw__row,
+.p-solutions .sol-sla__cell,
+.p-solutions .sol-own__card,
+.p-solutions .sol-block,
+.p-solutions .sol-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* --- technology: all below-fold cards (keep: nav only) --- */
+.p-technology .tech-net__card,
+.p-technology .tech-dotgrid,
+.p-technology .tech-compute__left,
+.p-technology .tech-mes__modules,
+.p-technology .tech-mes__facts,
+.p-technology .tech-data__card,
+.p-technology .tech-sec__card,
+.p-technology .tech-sec__compliance,
+.p-technology .tech-dr__metric-card,
+.p-technology .tech-dr__spec-panel,
+.p-technology .tech-comp__card,
+.p-technology .tech-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* --- about: all below-fold cards (keep: nav only) --- */
+.p-about .s-mission__prose,
+.p-about .s-mission__quote,
+.p-about .s-deliver__row,
+.p-about .s-gov__card,
+.p-about .s-lead__founder,
+.p-about .contact-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* --- careers: all below-fold cards (keep: nav only) --- */
+.p-careers .why-card,
+.p-careers .phase-card,
+.p-careers .team-card,
+.p-careers .roles-card,
+.p-careers .culture-block,
+.p-careers .apply-card { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* --- case-studies: all below-fold cards (keep: nav only) --- */
+.p-case-studies .mix-card,
+.p-case-studies .outcome-cell,
+.p-case-studies .gov-card,
+.p-case-studies .crossfab-card,
+.p-case-studies .contact-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* --- contact: all below-fold cards (keep: nav only) --- */
+.p-contact .p-contact__form-card,
+.p-contact .p-contact__engage-card,
+.p-contact .p-contact__hq,
+.p-contact .p-contact__types { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }

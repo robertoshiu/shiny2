@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant" class="p-home">
 <head>
   <meta charset="utf-8">
@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- no-JS: neutralize reveal hidden state so content is always readable -->
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.wafer-grid-wrap{display:none!important}</style></noscript>
 
   <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
   <script defer src="i18n-dict.js"></script>
@@ -128,7 +128,7 @@
         <div class="hero">
 
           <!-- left: copy -->
-          <div class="hero-copy reveal" style="--i:0">
+          <div class="hero-copy reveal">
             <span class="kicker" data-i18n="home.heroKicker">
               <span class="dot" aria-hidden="true"></span>
               智能晶圓廠 · IT/OT 全棧建置
@@ -153,6 +153,8 @@
 
           <!-- right: floating glass stack card (§6.5) -->
           <div class="stack-card rim reveal" style="--i:1" aria-label="六層技術棧示意">
+            <!-- Phase 2: settle light band (display:none by default; JS shows during animation) -->
+            <div class="settle-band" aria-hidden="true"></div>
             <!-- card top -->
             <div class="card-top">
               <span class="lbl mono" data-i18n="home.stackTitle">六層技術棧</span>
@@ -233,7 +235,7 @@
             <!-- card foot -->
             <div class="card-foot">
               <div class="big num" aria-label="248 GPU">
-                <span data-i18n="home.stackGpuBig">248</span><small data-i18n="home.stackGpuUnit"> GPU</small>
+                <span class="settle-count" data-count="248" data-i18n="home.stackGpuBig">248</span><small data-i18n="home.stackGpuUnit"> GPU</small>
               </div>
               <div class="cap">
                 <div data-i18n="home.stackCapLine1">3×GB300 NVL72 + 4×HGX B300</div>
@@ -259,12 +261,12 @@
         <div class="strip reveal" role="region" aria-label="核心指標">
           <div class="stat">
             <span class="v num">
-              <span data-i18n="home.stat1V">6</span><small data-i18n="home.stat1Unit"> 層</small>
+              <span data-count="6" data-i18n="home.stat1V">6</span><small data-i18n="home.stat1Unit"> 層</small>
             </span>
             <span class="k" data-i18n="home.stat1K">端到端技術棧</span>
           </div>
           <div class="stat">
-            <span class="v num" data-i18n="home.stat2V">99.9%+</span>
+            <span class="v num" data-count="99.9" data-decimals="1" data-suffix="%+" data-i18n="home.stat2V">99.9%+</span>
             <span class="k" data-i18n="home.stat2K">系統可用度</span>
           </div>
           <div class="stat">
@@ -289,7 +291,7 @@
         <ol class="caps-grid" data-stagger aria-label="六項核心能力">
 
           <!-- 01 AI 算力與儲存 -->
-          <li class="card card--heavy cap-card reveal" style="--i:0">
+          <li class="card card--heavy cap-card reveal">
             <div class="cap-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
                 <rect x="5" y="5" width="18" height="18" rx="1.5"/>
@@ -428,10 +430,28 @@
           </div>
         </header>
 
-        <div class="compute-body">
-          <div class="card card--heavy">
-            <div class="compute-big num" aria-label="248 AI GPU">248 <small>GPU</small></div>
-            <div class="compute-sub mono" data-i18n="home.computeHeroSub">FAB300 總配置</div>
+        <!-- Phase 2: compute-band with wafer grid (248/256 visual proof) + spec rows -->
+        <div class="compute-band">
+
+          <!-- LEFT: wafer grid visual -->
+          <div class="wafer-grid-wrap reveal" aria-label="248/256 GPU 配置示意" role="img">
+            <!-- concentric hairline ring — stroke-draws on reveal -->
+            <svg class="wafer-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <circle class="wafer-ring__circle" cx="100" cy="100" r="90"
+                      stroke="var(--cool)" stroke-width="1"/>
+            </svg>
+            <!-- dots built by JS; noscript hides this wrap -->
+            <div class="wafer-grid" aria-hidden="true"></div>
+            <!-- overlay label -->
+            <div class="wafer-label mono" aria-hidden="true">248 / 256</div>
+          </div>
+
+          <!-- RIGHT: spec rows -->
+          <div class="compute-specs card card--heavy reveal" style="--i:1">
+            <div class="compute-spec-head">
+              <div class="compute-big num" aria-label="248 AI GPU"><span data-count="248">248</span> <small>GPU</small></div>
+              <div class="compute-sub mono" data-i18n="home.computeHeroSub">FAB300 總配置</div>
+            </div>
             <dl class="spec-list">
               <div class="spec-row">
                 <dt class="spec-key">GB300 NVL72 × 3</dt>
@@ -454,33 +474,21 @@
                 <dd class="spec-val" data-i18n="home.computeSpecStorage">NVMe 數據湖 · 4 PB</dd>
               </div>
             </dl>
+            <div class="compute-stats-row">
+              <div>
+                <div class="compute-big num compute-big--sm">
+                  <span data-count="4.35" data-decimals="2" data-prefix="RMB " data-suffix="億">RMB 4.35億</span>
+                </div>
+                <div class="compute-sub mono">CapEx 一次性</div>
+              </div>
+              <div>
+                <div class="compute-big num compute-big--sm">300K</div>
+                <div class="compute-sub mono">WSPM · 晶圓月產能</div>
+              </div>
+            </div>
             <p class="compute-note" data-i18n="home.computeCoolNote">GB300 NVL72 必須液冷，機房供電依液冷規格規劃。</p>
           </div>
 
-          <div class="card card--heavy" style="display:flex;flex-direction:column;gap:var(--s-5)">
-            <div>
-              <div class="compute-big num" aria-label="RMB 4.35億 CapEx">RMB<small> 4.35億</small></div>
-              <div class="compute-sub mono">CapEx 一次性</div>
-            </div>
-            <div>
-              <div class="compute-big num">300K</div>
-              <div class="compute-sub mono">WSPM · 晶圓月產能</div>
-            </div>
-            <dl class="spec-list">
-              <div class="spec-row">
-                <dt class="spec-key">RTO</dt>
-                <dd class="spec-val">≤ 4hr</dd>
-              </div>
-              <div class="spec-row">
-                <dt class="spec-key">RPO</dt>
-                <dd class="spec-val">≤ 15min</dd>
-              </div>
-              <div class="spec-row">
-                <dt class="spec-key">SLO</dt>
-                <dd class="spec-val">≥ 95%</dd>
-              </div>
-            </dl>
-          </div>
         </div>
       </div>
     </section>
@@ -546,6 +554,21 @@
             <p class="section-lede" data-i18n="home.deliveryLede">交付依建廠、裝機、試產、量產四階段推進，逐道 Gate 把關；裝機期承接 GB300 主交付與 AI Fabric，試產期完成首輪 DR 演練後進入量產。</p>
           </div>
         </header>
+
+        <!-- Phase 2: engineering gate rail — continuous hairline + 8 tick nodes -->
+        <div class="delivery-label mono" aria-hidden="true">四階段交付 · 八道 GATE</div>
+        <div class="gate-rail" aria-hidden="true">
+          <div class="gate-rail__track"></div>
+          <!-- Gate positions proportional to 22 months total: G1=M3 G2=M6 G3=M9 G4=M12 G5=M15 G6=M17 G7=M21 G8=M22 -->
+          <span class="gate-tick" style="left:13.6%" title="Gate 1 · M3"></span>
+          <span class="gate-tick" style="left:27.3%" title="Gate 2 · M6"></span>
+          <span class="gate-tick" style="left:40.9%" title="Gate 3 · M9"></span>
+          <span class="gate-tick" style="left:54.5%" title="Gate 4 · M12"></span>
+          <span class="gate-tick" style="left:68.2%" title="Gate 5 · M15"></span>
+          <span class="gate-tick" style="left:77.3%" title="Gate 6 · M17"></span>
+          <span class="gate-tick" style="left:95.5%" title="Gate 7 · M21"></span>
+          <span class="gate-tick" style="left:100%" title="Gate 8 · M22+"></span>
+        </div>
 
         <div class="delivery-phases" role="list">
 
