@@ -71,11 +71,24 @@
      Reveal on scroll + counter trigger
   ----------------------------------------------------------------------- */
   function applyStagger(root) {
-    var kids = root.querySelectorAll("[data-stagger] > *");
-    Array.prototype.forEach.call(kids, function (child, i) {
-      if (!child.style.getPropertyValue("--i")) {
-        child.style.setProperty("--i", i);
-      }
+    // If root itself is a [data-stagger] container, index its direct children.
+    // Also index children of any nested [data-stagger] descendants (legacy support).
+    var staggerRoots = [];
+    if (root.hasAttribute("data-stagger")) {
+      staggerRoots.push(root);
+    }
+    var nested = root.querySelectorAll("[data-stagger]");
+    Array.prototype.forEach.call(nested, function (el) { staggerRoots.push(el); });
+
+    Array.prototype.forEach.call(staggerRoots, function (sr) {
+      var children = sr.children;
+      var idx = 0;
+      Array.prototype.forEach.call(children, function (child) {
+        if (!child.style.getPropertyValue("--i")) {
+          child.style.setProperty("--i", Math.min(idx, 7));
+        }
+        idx++;
+      });
     });
   }
 

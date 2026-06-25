@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- no-JS: neutralize reveal hidden state so content is always readable -->
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}.wafer-grid-wrap{display:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}[data-stagger]>*{opacity:1!important;transform:none!important}.wafer-grid-wrap{display:none!important}</style></noscript>
 
   <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
   <script defer src="i18n-dict.js"></script>
@@ -152,7 +152,7 @@
           </div>
 
           <!-- right: floating glass stack card (§6.5) -->
-          <div class="stack-card rim reveal" style="--i:1" aria-label="六層技術棧示意">
+          <div class="stack-card rim reveal" aria-label="六層技術棧示意">
             <!-- Phase 2: settle light band (display:none by default; JS shows during animation) -->
             <div class="settle-band" aria-hidden="true"></div>
             <!-- card top -->
@@ -288,10 +288,10 @@
           </div>
         </header>
 
-        <ol class="caps-grid" data-stagger aria-label="六項核心能力">
+        <ol class="caps-grid reveal" data-stagger aria-label="六項核心能力">
 
           <!-- 01 AI 算力與儲存 -->
-          <li class="card card--heavy cap-card reveal">
+          <li class="card card--heavy cap-card">
             <div class="cap-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
                 <rect x="5" y="5" width="18" height="18" rx="1.5"/>
@@ -315,7 +315,7 @@
           </li>
 
           <!-- 02 製造執行 MES -->
-          <li class="card card--heavy cap-card reveal" style="--i:1">
+          <li class="card card--heavy cap-card">
             <div class="cap-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
                 <rect x="3" y="3.5" width="9" height="5.5" rx="1"/>
@@ -336,7 +336,7 @@
           </li>
 
           <!-- 03 高速網絡 Fabric -->
-          <li class="card card--heavy cap-card reveal" style="--i:2">
+          <li class="card card--heavy cap-card">
             <div class="cap-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
                 <circle cx="14" cy="14" r="3"/>
@@ -357,7 +357,7 @@
           </li>
 
           <!-- 04 資訊安全 OT/IT -->
-          <li class="card card--heavy cap-card reveal" style="--i:3">
+          <li class="card card--heavy cap-card">
             <div class="cap-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2.5L24 6.5L24 14.5C24 19.8 19.6 24.2 14 26C8.4 24.2 4 19.8 4 14.5L4 6.5Z"/>
@@ -373,7 +373,7 @@
           </li>
 
           <!-- 05 異地備援 DR -->
-          <li class="card card--heavy cap-card reveal" style="--i:4">
+          <li class="card card--heavy cap-card">
             <div class="cap-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="1.5" y="6" width="7" height="16" rx="1"/>
@@ -397,7 +397,7 @@
           </li>
 
           <!-- 06 企業整合 -->
-          <li class="card card--heavy cap-card reveal" style="--i:5">
+          <li class="card card--heavy cap-card">
             <div class="cap-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 28 28" fill="none" stroke-width="1.5" stroke-linecap="round">
                 <rect x="3" y="3" width="22" height="4.5" rx="1"/>
@@ -447,7 +447,7 @@
           </div>
 
           <!-- RIGHT: spec rows -->
-          <div class="compute-specs card card--heavy reveal" style="--i:1">
+          <div class="compute-specs card card--heavy reveal">
             <div class="compute-spec-head">
               <div class="compute-big num" aria-label="248 AI GPU"><span data-count="248">248</span> <small>GPU</small></div>
               <div class="compute-sub mono" data-i18n="home.computeHeroSub">FAB300 總配置</div>

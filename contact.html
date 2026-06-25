@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- no-JS: neutralize reveal hidden state so content is always readable -->
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}[data-stagger]>*{opacity:1!important;transform:none!important}</style></noscript>
 
   <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
   <script defer src="i18n-dict.js"></script>
@@ -141,7 +141,7 @@
     </section>
 
     <!-- ===================== 2. CONTACT FORM (.card--accent, §8.7) ===================== -->
-    <section id="contact-form" class="section reveal" style="--i:1" aria-labelledby="form-title">
+    <section id="contact-form" class="section reveal" aria-labelledby="form-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -242,7 +242,7 @@
     </section>
 
     <!-- ===================== 3. HQ COORDINATE CARD (concentric-hairline, §7.4) ===================== -->
-    <section id="hq" class="section reveal" style="--i:2" aria-labelledby="hq-title">
+    <section id="hq" class="section reveal" aria-labelledby="hq-title">
       <div class="wrap">
         <div class="card card--heavy p-contact__hq">
           <div class="p-contact__hq-rings" aria-hidden="true">
@@ -290,7 +290,7 @@
     </section>
 
     <!-- ===================== 4. ENGAGEMENT MODELS (3 cards, §8.7) ===================== -->
-    <section id="engagement" class="section reveal" style="--i:3" aria-labelledby="engage-title">
+    <section id="engagement" class="section reveal" aria-labelledby="engage-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -300,10 +300,10 @@
           </div>
         </header>
 
-        <ol class="p-contact__engage-grid" aria-label="三種合作模式">
+        <ol class="p-contact__engage-grid reveal" data-stagger aria-label="三種合作模式">
 
           <!-- 01 預約諮詢 -->
-          <li class="card card--heavy p-contact__engage-card reveal">
+          <li class="card card--heavy p-contact__engage-card">
             <div class="p-contact__engage-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 16a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -318,7 +318,7 @@
           </li>
 
           <!-- 02 範疇討論 -->
-          <li class="card card--heavy p-contact__engage-card reveal" style="--i:1">
+          <li class="card card--heavy p-contact__engage-card">
             <div class="p-contact__engage-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 5h12l4 4v12H4z"/>
@@ -334,7 +334,7 @@
           </li>
 
           <!-- 03 建置規劃 -->
-          <li class="card card--heavy p-contact__engage-card reveal" style="--i:2">
+          <li class="card card--heavy p-contact__engage-card">
             <div class="p-contact__engage-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="6" width="20" height="14" rx="1.5"/>
@@ -355,7 +355,7 @@
     </section>
 
     <!-- ===================== 5. INQUIRY TYPES CARD (§8.7) ===================== -->
-    <section id="inquiry-types" class="section reveal" style="--i:4" aria-labelledby="types-title">
+    <section id="inquiry-types" class="section reveal" aria-labelledby="types-title">
       <div class="wrap">
         <header class="section-head">
           <div>

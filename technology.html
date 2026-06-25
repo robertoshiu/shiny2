@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- no-JS: neutralize reveal hidden state so content is always readable -->
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}[data-stagger]>*{opacity:1!important;transform:none!important}</style></noscript>
 
   <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
   <script defer src="i18n-dict.js"></script>
@@ -249,10 +249,10 @@
           </div>
         </header>
 
-        <div class="tech-net__cards">
+        <div class="tech-net__cards reveal" data-stagger>
 
           <!-- Quantum-X800 -->
-          <div class="card card--heavy tech-net__card reveal">
+          <div class="card card--heavy tech-net__card">
             <div class="tech-net__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <circle cx="14" cy="14" r="3"/>
@@ -275,7 +275,7 @@
           </div>
 
           <!-- Spectrum-X SN5600 -->
-          <div class="card card--heavy tech-net__card reveal" style="--i:1">
+          <div class="card card--heavy tech-net__card">
             <div class="tech-net__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <rect x="2" y="9" width="24" height="10" rx="1.5"/>
@@ -303,7 +303,7 @@
           </div>
 
           <!-- ConnectX-8 -->
-          <div class="card card--heavy tech-net__card reveal" style="--i:2">
+          <div class="card card--heavy tech-net__card">
             <div class="tech-net__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <rect x="2" y="5" width="18" height="18" rx="1.5"/>
@@ -327,7 +327,7 @@
         </div>
 
         <!-- bandwidth metrics bar -->
-        <div class="tech-net__metrics reveal" style="--i:3" role="list" aria-label="網絡關鍵指標">
+        <div class="tech-net__metrics reveal" role="list" aria-label="網絡關鍵指標">
           <div class="tech-net__metric-cell" role="listitem">
             <div class="tech-net__metric-num num">800<small> Gb/s</small></div>
             <div class="tech-net__metric-label mono" data-i18n="tech.networkBandwidth">東西向頻寬</div>
@@ -417,10 +417,10 @@
           </div>
         </header>
 
-        <div class="tech-data__grid">
+        <div class="tech-data__grid reveal" data-stagger>
 
           <!-- AVEVA PI -->
-          <div class="card card--heavy tech-data__card reveal">
+          <div class="card card--heavy tech-data__card">
             <div class="tech-data__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="3" y1="24" x2="3" y2="4"/>
@@ -435,7 +435,7 @@
           </div>
 
           <!-- Lakehouse EDA -->
-          <div class="card card--heavy tech-data__card reveal" style="--i:1">
+          <div class="card card--heavy tech-data__card">
             <div class="tech-data__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
                 <ellipse cx="14" cy="7" rx="10" ry="3"/>
@@ -453,7 +453,7 @@
           </div>
 
           <!-- Digital Twin -->
-          <div class="card card--heavy tech-data__card reveal" style="--i:2">
+          <div class="card card--heavy tech-data__card">
             <div class="tech-data__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
                 <rect x="2" y="5" width="12" height="12" rx="1"/>
@@ -469,7 +469,7 @@
           </div>
 
           <!-- Agentic RAG -->
-          <div class="card card--heavy tech-data__card reveal" style="--i:3">
+          <div class="card card--heavy tech-data__card">
             <div class="tech-data__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 4 A10 10 0 0 1 24 14 A10 10 0 0 1 14 24 A10 10 0 0 1 5 17" fill="none"/>
@@ -499,10 +499,10 @@
           </div>
         </header>
 
-        <div class="tech-sec__grid">
+        <div class="tech-sec__grid reveal" data-stagger>
 
           <!-- OT Domain -->
-          <div class="card card--heavy tech-sec__card reveal">
+          <div class="card card--heavy tech-sec__card">
             <div class="tech-sec__icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <circle cx="13" cy="13" r="5"/>
@@ -523,7 +523,7 @@
           </div>
 
           <!-- IT/OT Boundary -->
-          <div class="card card--heavy tech-sec__card tech-sec__card--boundary reveal" style="--i:1">
+          <div class="card card--heavy tech-sec__card tech-sec__card--boundary">
             <div class="tech-sec__icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
                 <rect x="11" y="2" width="4" height="22" rx="1"/>
@@ -542,7 +542,7 @@
           </div>
 
           <!-- IT Domain -->
-          <div class="card card--heavy tech-sec__card reveal" style="--i:2">
+          <div class="card card--heavy tech-sec__card">
             <div class="tech-sec__icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5">
                 <rect x="3" y="4" width="20" height="5" rx="1"/>
@@ -579,16 +579,16 @@
           </div>
         </header>
 
-        <div class="tech-dr__body">
+        <div class="tech-dr__body reveal" data-stagger>
 
           <!-- LEFT: RTO/RPO metrics with concentric-hairline motif -->
           <div class="tech-dr__metrics">
-            <div class="card card--heavy tech-dr__metric-card tech-dr__metric-card--primary reveal">
+            <div class="card card--heavy tech-dr__metric-card tech-dr__metric-card--primary">
               <div class="tech-dr__metric-num num">≤ 4<small> hr</small></div>
               <div class="tech-dr__metric-label mono" data-i18n="tech.drRtoLabel">DR RTO</div>
               <p class="tech-dr__metric-sub" data-i18n="tech.drRtoSub">關鍵系統復原時間目標</p>
             </div>
-            <div class="card card--heavy tech-dr__metric-card reveal" style="--i:1">
+            <div class="card card--heavy tech-dr__metric-card">
               <div class="tech-dr__metric-num num">≤ 15<small> min</small></div>
               <div class="tech-dr__metric-label mono" data-i18n="tech.drRpoLabel">DR RPO</div>
               <p class="tech-dr__metric-sub" data-i18n="tech.drRpoSub">數據復原點目標</p>
@@ -596,7 +596,7 @@
           </div>
 
           <!-- RIGHT: DR architecture spec panel -->
-          <div class="card card--heavy tech-dr__spec-panel reveal" style="--i:2">
+          <div class="card card--heavy tech-dr__spec-panel">
             <p class="tech-spec-head mono" data-i18n="tech.drSpecHead">// DR ARCHITECTURE</p>
             <dl class="tech-spec-list">
               <div class="tech-spec-row">
@@ -650,38 +650,38 @@
           <span class="tech-badge tech-badge--lg" role="listitem">ISA-95</span>
         </div>
 
-        <div class="tech-comp__grid">
+        <div class="tech-comp__grid reveal" data-stagger>
 
           <!-- IEC 62443 -->
-          <div class="card card--heavy tech-comp__card reveal">
+          <div class="card card--heavy tech-comp__card">
             <h3 class="tech-comp__name" data-i18n="tech.comp1Name">IEC 62443</h3>
             <p class="tech-comp__sub mono" data-i18n="tech.comp1Sub">工業自動化與控制系統安全</p>
             <p class="tech-comp__desc" data-i18n="tech.comp1Desc">OT 域安全架構主要參考標準，定義分區（Zone）、管道（Conduit）與安全等級（SL）。</p>
           </div>
 
           <!-- SEMI E187 -->
-          <div class="card card--heavy tech-comp__card reveal" style="--i:1">
+          <div class="card card--heavy tech-comp__card">
             <h3 class="tech-comp__name" data-i18n="tech.comp2Name">SEMI E187</h3>
             <p class="tech-comp__sub mono" data-i18n="tech.comp2Sub">半導體工廠網路安全規範</p>
             <p class="tech-comp__desc" data-i18n="tech.comp2Desc">SEMI 針對晶圓廠設備與網路的專項安全規範，覆蓋 SECS-GEM 通訊安全要求。</p>
           </div>
 
           <!-- ISA-95 -->
-          <div class="card card--heavy tech-comp__card reveal" style="--i:2">
+          <div class="card card--heavy tech-comp__card">
             <h3 class="tech-comp__name" data-i18n="tech.comp3Name">ISA-95</h3>
             <p class="tech-comp__sub mono" data-i18n="tech.comp3Sub">企業控制系統整合標準</p>
             <p class="tech-comp__desc" data-i18n="tech.comp3Desc">L3↔L4 整合架構依據，確保 MES 與 ERP/PLM 的資訊交換模型一致。</p>
           </div>
 
           <!-- 等保 2.0 三級 -->
-          <div class="card card--heavy tech-comp__card reveal" style="--i:3">
+          <div class="card card--heavy tech-comp__card">
             <h3 class="tech-comp__name" data-i18n="tech.comp4Name">等保 2.0 三級</h3>
             <p class="tech-comp__sub mono" data-i18n="tech.comp4Sub">網路安全等級保護</p>
             <p class="tech-comp__desc" data-i18n="tech.comp4Desc">中國網路安全等級保護 2.0 三級認證，適用於關鍵資訊基礎設施的安全要求。</p>
           </div>
 
           <!-- 密評 -->
-          <div class="card card--heavy tech-comp__card reveal" style="--i:4">
+          <div class="card card--heavy tech-comp__card">
             <h3 class="tech-comp__name" data-i18n="tech.comp5Name">密評</h3>
             <p class="tech-comp__sub mono" data-i18n="tech.comp5Sub">商用密碼應用評估</p>
             <p class="tech-comp__desc" data-i18n="tech.comp5Desc">商用密碼算法（SM2/SM3/SM4）應用安全評估，適用於具有密碼合規要求的場景。</p>

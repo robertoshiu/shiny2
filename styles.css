@@ -832,9 +832,31 @@ header, main, footer { position: relative; z-index: 1; }
   opacity: 1;
   transform: translateY(0);
 }
-/* stagger children via --i */
-.reveal.is-in > [style*="--i:"],
-.is-in > [style*="--i:"] {
+
+/* ── stagger grid containers ──────────────────────────────────────
+   Containers with [data-stagger] act as the observer target but do
+   NOT animate themselves (opacity stays 1, no translateY).
+   Their direct children carry the stagger animation instead.
+   applyStagger() sets style="--i:N" (0,1,2,…) on each child.
+   Cap: var(--i,0) so a child without --i is still visible (delay=0).
+   ────────────────────────────────────────────────────────────────*/
+.reveal[data-stagger] {
+  opacity: 1;
+  transform: none;
+  /* no transition needed — container itself doesn't animate */
+  transition: none;
+}
+/* children: hidden until parent gets .is-in */
+.reveal[data-stagger]:not(.is-in) > * {
+  opacity: 0;
+  transform: translateY(12px);
+}
+/* children: cascade in after parent is observed */
+.reveal[data-stagger].is-in > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--d-slow) var(--ease-out),
+              transform var(--d-slow) var(--ease-out);
   transition-delay: calc(var(--i, 0) * 60ms);
 }
 
@@ -848,6 +870,13 @@ header, main, footer { position: relative; z-index: 1; }
   .reveal, .is-in {
     opacity: 1 !important;
     transform: none !important;
+  }
+  /* stagger children: pin to visible with no delay */
+  .reveal[data-stagger]:not(.is-in) > *,
+  .reveal[data-stagger].is-in > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition-delay: 0ms !important;
   }
   .mesh::before, .mesh::after { animation: none !important; transform: none !important; }
   .live i { animation: none !important; }

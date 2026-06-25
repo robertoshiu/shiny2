@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- no-JS: neutralize reveal hidden state so content is always readable -->
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}[data-stagger]>*{opacity:1!important;transform:none!important}</style></noscript>
 
   <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
   <script defer src="i18n-dict.js"></script>
@@ -162,9 +162,9 @@
           </div>
         </header>
 
-        <div class="s-mission__body">
+        <div class="s-mission__body reveal" data-stagger>
           <!-- mission prose -->
-          <div class="card card--heavy s-mission__prose reveal" style="--i:1">
+          <div class="card card--heavy s-mission__prose">
             <p class="s-mission__p" data-i18n="about.missionP1">
               顯藝科技的定位不是設備供應商，而是晶圓廠的 IT/OT+AI 全棧系統整合商——直接為晶圓廠承擔從架構設計、軟硬體選型、現場實施到持續運維的全程責任，以明確 SLA 保障交付品質。FAB300 參考建置以高量產 MES 平台為核心、NVIDIA GB300 NVL72 AI Fabric 為算力底座，是我們能力的具象化證明。
             </p>
@@ -182,7 +182,7 @@
           </div>
 
           <!-- pull-quote card — distinct from prose body; drawn from the hero lede -->
-          <figure class="card card--accent rim s-mission__quote reveal" style="--i:2">
+          <figure class="card card--accent rim s-mission__quote">
             <span class="s-mission__quote-mark mono" aria-hidden="true">// POSITIONING</span>
             <blockquote class="s-mission__quote-text" data-i18n="about.missionQuoteDistinct">
               從 L1 設備訊號到 L6 備援層，以明確 SLA 承擔建置、整合與維運全程責任，並交還 100% 歸檔的跨廠範本。
@@ -277,10 +277,10 @@
           </div>
         </header>
 
-        <div class="s-gov__grid">
+        <div class="s-gov__grid reveal" data-stagger>
 
           <!-- RACI -->
-          <article class="card card--heavy s-gov__card reveal" style="--i:1">
+          <article class="card card--heavy s-gov__card">
             <div class="s-gov__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="1" y="1" width="8" height="8" rx="1"/>
@@ -295,7 +295,7 @@
           </article>
 
           <!-- 8 GATES -->
-          <article class="card card--heavy s-gov__card reveal" style="--i:2">
+          <article class="card card--heavy s-gov__card">
             <div class="s-gov__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="1" y1="10" x2="19" y2="10"/>
@@ -311,7 +311,7 @@
           </article>
 
           <!-- RISK ESCALATION -->
-          <article class="card card--heavy s-gov__card reveal" style="--i:3">
+          <article class="card card--heavy s-gov__card">
             <div class="s-gov__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10 2 L19 18 H1 Z"/>
@@ -326,7 +326,7 @@
           </article>
 
           <!-- DR DRILLS -->
-          <article class="card card--heavy s-gov__card reveal" style="--i:4">
+          <article class="card card--heavy s-gov__card">
             <div class="s-gov__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="1" y="5" width="5" height="10" rx=".8"/>
@@ -357,10 +357,10 @@
           </div>
         </header>
 
-        <div class="delivery-phases" role="list" aria-label="四階段交付時程">
+        <div class="delivery-phases reveal" data-stagger role="list" aria-label="四階段交付時程">
 
           <!-- Phase 1: Build -->
-          <article class="phase-card reveal" style="--i:1" role="listitem">
+          <article class="phase-card" role="listitem">
             <div><span class="phase-idx mono">P1</span><span class="phase-gate mono" data-i18n="about.phase1Pct">Gate 1–2</span></div>
             <h3 data-i18n="about.phase1Label">建廠期</h3>
             <p class="phase-period mono" data-i18n="about.phase1Range">M1 – M6</p>
@@ -369,7 +369,7 @@
           </article>
 
           <!-- Phase 2: Install -->
-          <article class="phase-card is-primary reveal" style="--i:2" role="listitem">
+          <article class="phase-card is-primary" role="listitem">
             <div><span class="phase-idx mono">P2</span><span class="phase-gate mono" data-i18n="about.phase2Pct">Gate 3–5</span></div>
             <h3 data-i18n="about.phase2Label">裝機期</h3>
             <p class="phase-period mono" data-i18n="about.phase2Range">M7 – M15</p>
@@ -378,7 +378,7 @@
           </article>
 
           <!-- Phase 3: Ramp -->
-          <article class="phase-card reveal" style="--i:3" role="listitem">
+          <article class="phase-card" role="listitem">
             <div><span class="phase-idx mono">P3</span><span class="phase-gate mono" data-i18n="about.phase3Pct">Gate 6–7</span></div>
             <h3 data-i18n="about.phase3Label">試產期</h3>
             <p class="phase-period mono" data-i18n="about.phase3Range">M16 – M21</p>
@@ -387,7 +387,7 @@
           </article>
 
           <!-- Phase 4: HVM -->
-          <article class="phase-card reveal" style="--i:4" role="listitem">
+          <article class="phase-card" role="listitem">
             <div><span class="phase-idx mono">P4</span><span class="phase-gate mono" data-i18n="about.phase4Pct">Gate 8</span></div>
             <h3 data-i18n="about.phase4Label">量產期</h3>
             <p class="phase-period mono" data-i18n="about.phase4Range">M22+</p>

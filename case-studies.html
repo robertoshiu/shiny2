@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- no-JS: neutralize reveal hidden state so content is always readable -->
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}[data-stagger]>*{opacity:1!important;transform:none!important}</style></noscript>
 
   <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
   <script defer src="i18n-dict.js"></script>
@@ -261,9 +261,9 @@
           </div>
         </header>
 
-        <div class="timeline-grid" role="list">
+        <div class="timeline-grid reveal" data-stagger role="list">
 
-          <article class="timeline-phase reveal" style="--i:1" role="listitem">
+          <article class="timeline-phase" role="listitem">
             <div class="timeline-phase__head">
               <span class="timeline-phase__idx mono" aria-hidden="true">PHASE 01</span>
               <span class="timeline-phase__gate mono">Gate 1–2</span>
@@ -277,7 +277,7 @@
             <p class="timeline-phase__desc" data-i18n="case.tlPhase1Desc">廠房改建、液冷機房、供電系統、基礎網絡鋪設。</p>
           </article>
 
-          <article class="timeline-phase timeline-phase--active reveal" style="--i:2" role="listitem">
+          <article class="timeline-phase timeline-phase--active" role="listitem">
             <div class="timeline-phase__head">
               <span class="timeline-phase__idx mono" aria-hidden="true">PHASE 02</span>
               <span class="timeline-phase__gate mono">Gate 3–5</span>
@@ -291,7 +291,7 @@
             <p class="timeline-phase__desc" data-i18n="case.tlPhase2Desc">GB300 NVL72 × 3 主交付與上架、AI Fabric 聯調、MES FAB300 安裝、OT 安全部署。</p>
           </article>
 
-          <article class="timeline-phase reveal" style="--i:3" role="listitem">
+          <article class="timeline-phase" role="listitem">
             <div class="timeline-phase__head">
               <span class="timeline-phase__idx mono" aria-hidden="true">PHASE 03</span>
               <span class="timeline-phase__gate mono">Gate 6–7</span>
@@ -305,7 +305,7 @@
             <p class="timeline-phase__desc" data-i18n="case.tlPhase3Desc">全系統整合測試、AI 模型訓練、DR 首輪演練、良率爬坡驗收。</p>
           </article>
 
-          <article class="timeline-phase reveal" style="--i:4" role="listitem">
+          <article class="timeline-phase" role="listitem">
             <div class="timeline-phase__head">
               <span class="timeline-phase__idx mono" aria-hidden="true">PHASE 04</span>
               <span class="timeline-phase__gate mono">Gate 8</span>
@@ -338,30 +338,30 @@
           </div>
         </header>
 
-        <div class="outcomes-grid" role="list">
+        <div class="outcomes-grid reveal" data-stagger role="list">
 
-          <div class="card card--heavy outcome-cell reveal" style="--i:1" role="listitem">
+          <div class="card card--heavy outcome-cell" role="listitem">
             <span class="outcome-cell__annotation mono" aria-hidden="true">// YLD.01</span>
             <div class="outcome-cell__value num" aria-label="良率目標大於等於 90%">≥ 90<span class="u">%</span></div>
             <span class="outcome-cell__label" data-i18n="case.out1Label">良率目標</span>
             <p class="outcome-cell__desc" data-i18n="case.out1Desc">AI 輔助製程調控，SPC/YMS 即時回饋，量產爬坡期即介入。</p>
           </div>
 
-          <div class="card card--heavy outcome-cell reveal" style="--i:2" role="listitem">
+          <div class="card card--heavy outcome-cell" role="listitem">
             <span class="outcome-cell__annotation mono" aria-hidden="true">// SLO.02</span>
             <div class="outcome-cell__value num" aria-label="系統 SLO 大於等於 95%">≥ 95<span class="u">%</span></div>
             <span class="outcome-cell__label" data-i18n="case.out2Label">系統 SLO</span>
             <p class="outcome-cell__desc" data-i18n="case.out2Desc">全棧六層系統可用率承諾，SOC 24×7 監控保障，覆蓋 MES 及 AI Fabric。</p>
           </div>
 
-          <div class="card card--heavy outcome-cell reveal" style="--i:3" role="listitem">
+          <div class="card card--heavy outcome-cell" role="listitem">
             <span class="outcome-cell__annotation mono" aria-hidden="true">// DR.03</span>
             <div class="outcome-cell__value num" aria-label="DR RTO 小於等於 4 小時">≤ 4<span class="u">hr</span></div>
             <span class="outcome-cell__label" data-i18n="case.out3Label">DR RTO</span>
             <p class="outcome-cell__desc" data-i18n="case.out3Desc">關鍵系統恢復時間目標；溫備援架構 + SD-WAN 雙 ISP 冗餘保障。</p>
           </div>
 
-          <div class="card card--heavy outcome-cell reveal" style="--i:4" role="listitem">
+          <div class="card card--heavy outcome-cell" role="listitem">
             <span class="outcome-cell__annotation mono" aria-hidden="true">// DR.04</span>
             <div class="outcome-cell__value num" aria-label="DR RPO 小於等於 15 分鐘">≤ 15<span class="u">min</span></div>
             <span class="outcome-cell__label" data-i18n="case.out4Label">DR RPO</span>
@@ -393,10 +393,10 @@
           </div>
         </header>
 
-        <div class="gov-grid">
+        <div class="gov-grid reveal" data-stagger>
 
           <!-- Card 1: RACI -->
-          <div class="card card--heavy gov-card reveal" style="--i:1">
+          <div class="card card--heavy gov-card">
             <span class="gov-card__ref mono" aria-hidden="true">// GOV.01</span>
             <h3 class="gov-card__title" data-i18n="case.govRaciTitle">RACI 責任矩陣</h3>
             <p class="gov-card__desc" data-i18n="case.govRaciDesc">每個決策議題設定唯一的「Accountable」，避免責任模糊。跨越 IT、OT、工程與廠方四方的所有重大決策，均有書面 RACI 記錄，作為合約附件執行。</p>
@@ -417,7 +417,7 @@
           </div>
 
           <!-- Card 2: 8 Gate -->
-          <div class="card card--heavy gov-card reveal" style="--i:2">
+          <div class="card card--heavy gov-card">
             <span class="gov-card__ref mono" aria-hidden="true">// GOV.02</span>
             <h3 class="gov-card__title"><span data-i18n="case.govGateTitle">8 道 Gate</span> <span class="em" data-i18n="case.govGateTitleAccent">把關</span></h3>
             <p class="gov-card__desc" data-i18n="case.govGateDesc">交付依八道 Gate 分階段推進；每道 Gate 提交驗收文件，確認後才進入下一階段。進度透明、全程可稽核，技術與治理雙重把關。</p>
@@ -456,7 +456,7 @@
           </div>
         </header>
 
-        <div class="card card--accent crossfab-card rim reveal" style="--i:1">
+        <div class="card card--accent crossfab-card rim reveal">
           <div class="crossfab-card__body">
             <p class="crossfab-card__intro" data-i18n="case.crossfabIntroV4">跨廠複製的前提是誠實評估：每家晶圓廠的機台組合、製程節點、廠房條件不同，範本只能減少重複摸索，無法消除所有定制工作。顯藝科技承諾的是「交付可操作的藍圖」，而非「複製貼上的標準包」。</p>
 

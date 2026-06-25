@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- no-JS: neutralize reveal hidden state so content is always readable -->
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}[data-stagger]>*{opacity:1!important;transform:none!important}</style></noscript>
 
   <!-- deferred scripts — dictionary BEFORE runtime BEFORE core (§9.3) -->
   <script defer src="i18n-dict.js"></script>
@@ -249,27 +249,27 @@
           </div>
         </header>
 
-        <div class="sol-sla" role="list" aria-label="SLA 承諾指標">
+        <div class="sol-sla reveal" data-stagger role="list" aria-label="SLA 承諾指標">
 
-          <div class="card card--heavy sol-sla__cell reveal" role="listitem">
+          <div class="card card--heavy sol-sla__cell" role="listitem">
             <span class="sol-sla__num num">≤ 4<small>hr</small></span>
             <span class="sol-sla__label" data-i18n="sol.slaRTOLabel">DR RTO</span>
             <span class="sol-sla__sub mono" data-i18n="sol.slaRTOSub">關鍵系統 · 溫備援跨區域</span>
           </div>
 
-          <div class="card card--heavy sol-sla__cell reveal" role="listitem" style="--i:1">
+          <div class="card card--heavy sol-sla__cell" role="listitem">
             <span class="sol-sla__num num">≤ 15<small>min</small></span>
             <span class="sol-sla__label" data-i18n="sol.slaRPOLabel">DR RPO</span>
             <span class="sol-sla__sub mono" data-i18n="sol.slaRPOSub">異步複製 · 數據損失上限</span>
           </div>
 
-          <div class="card card--heavy sol-sla__cell reveal" role="listitem" style="--i:2">
+          <div class="card card--heavy sol-sla__cell" role="listitem">
             <span class="sol-sla__num num">≥ 90<small>%</small></span>
             <span class="sol-sla__label" data-i18n="sol.slaYieldLabel">良率目標</span>
             <span class="sol-sla__sub mono" data-i18n="sol.slaYieldSub">SPC/YMS 閉環 · APC R2R+FDC</span>
           </div>
 
-          <div class="card card--heavy sol-sla__cell reveal" role="listitem" style="--i:3">
+          <div class="card card--heavy sol-sla__cell" role="listitem">
             <span class="sol-sla__num num">≥ 95<small>%</small></span>
             <span class="sol-sla__label" data-i18n="sol.slaSLOLabel">系統 SLO</span>
             <span class="sol-sla__sub mono" data-i18n="sol.slaSLOSub">全系統可用性 · SOC 24×7 監控</span>
@@ -302,10 +302,10 @@
           </div>
         </header>
 
-        <div class="sol-own" role="list" aria-label="自建 vs 顯藝科技直接交付">
+        <div class="sol-own reveal" data-stagger role="list" aria-label="自建 vs 顯藝科技直接交付">
 
           <!-- Card A: in-house build -->
-          <article class="card card--heavy sol-own__card reveal" role="listitem">
+          <article class="card card--heavy sol-own__card" role="listitem">
             <p class="sol-own__en mono" data-i18n="sol.ownInhouseEn">IN-HOUSE BUILD</p>
             <h3 class="sol-own__title" data-i18n="sol.ownInhouseTitle">晶圓廠自建團隊</h3>
             <ul class="sol-own__list sol-own__list--con">
@@ -316,7 +316,7 @@
           </article>
 
           <!-- Card B: ShinyLogic delivery -->
-          <article class="card card--heavy sol-own__card sol-own__card--us reveal" style="--i:1" role="listitem">
+          <article class="card card--heavy sol-own__card sol-own__card--us" role="listitem">
             <!-- "知識資產 100% 歸檔" promoted to bold leading line (build-vs-buy decisive) -->
             <span class="sol-tag sol-tag--accent sol-own__tag" data-i18n="sol.ownUsTag">知識資產 100% 歸檔</span>
             <p class="sol-own__en mono" data-i18n="sol.ownUsEn">SHINYLOGIC · DIRECT DELIVERY</p>
@@ -343,10 +343,10 @@
           </div>
         </header>
 
-        <div class="sol-blocks" role="list" aria-label="六大解決方案詳解">
+        <div class="sol-blocks reveal" data-stagger role="list" aria-label="六大解決方案詳解">
 
           <!-- SOL-A: AI 算力與儲存 -->
-          <article class="card card--heavy sol-block reveal" role="listitem" aria-labelledby="sol-block-ai">
+          <article class="card card--heavy sol-block" role="listitem" aria-labelledby="sol-block-ai">
             <header class="sol-block__head">
               <div class="sol-block__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -391,7 +391,7 @@
           </article>
 
           <!-- SOL-B: 製造執行 MES -->
-          <article class="card card--heavy sol-block reveal" style="--i:1" role="listitem" aria-labelledby="sol-block-mes">
+          <article class="card card--heavy sol-block" role="listitem" aria-labelledby="sol-block-mes">
             <header class="sol-block__head">
               <div class="sol-block__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -433,7 +433,7 @@
           </article>
 
           <!-- SOL-C: 高速網絡 Fabric -->
-          <article class="card card--heavy sol-block reveal" style="--i:2" role="listitem" aria-labelledby="sol-block-net">
+          <article class="card card--heavy sol-block" role="listitem" aria-labelledby="sol-block-net">
             <header class="sol-block__head">
               <div class="sol-block__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -475,7 +475,7 @@
           </article>
 
           <!-- SOL-D: 資訊安全 OT/IT -->
-          <article class="card card--heavy sol-block reveal" style="--i:3" role="listitem" aria-labelledby="sol-block-sec">
+          <article class="card card--heavy sol-block" role="listitem" aria-labelledby="sol-block-sec">
             <header class="sol-block__head">
               <div class="sol-block__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -512,7 +512,7 @@
           </article>
 
           <!-- SOL-E: 異地備援 DR -->
-          <article class="card card--heavy sol-block reveal" style="--i:4" role="listitem" aria-labelledby="sol-block-dr">
+          <article class="card card--heavy sol-block" role="listitem" aria-labelledby="sol-block-dr">
             <header class="sol-block__head">
               <div class="sol-block__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -557,7 +557,7 @@
           </article>
 
           <!-- SOL-F: 企業整合 -->
-          <article class="card card--heavy sol-block reveal" style="--i:5" role="listitem" aria-labelledby="sol-block-ent">
+          <article class="card card--heavy sol-block" role="listitem" aria-labelledby="sol-block-ent">
             <header class="sol-block__head">
               <div class="sol-block__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
