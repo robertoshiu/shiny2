@@ -1336,6 +1336,7 @@ header, main, footer { position: relative; z-index: 1; }
   height: 100%;
 }
 .p-home .wafer-ring__circle {
+  stroke: var(--cool); /* CSS owns the color — var() does not resolve in the SVG attribute */
   stroke-dasharray: 565; /* 2π×90 ≈ 565 */
   stroke-dashoffset: 565;
   transition: none;
