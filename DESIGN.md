@@ -344,6 +344,29 @@ for active/selected (active language, active nav tab, active phase step).
 - **Live dot pulse:** halo `box-shadow` scale/opacity loop, 2.4 s, `--ease-out`.
 - **Mesh blobs do NOT animate by default** (motion‑sickness + paint cost). Optional ≤±2% 60 s drift only
   if QA confirms no jank on a 4‑year‑old laptop.
+- **Settle (one‑shot) — homepage `.stack-card` signature.** On first view of `.p-home .stack-card`, JS
+  (`initSettle()`) fires a single non‑repeating 4‑keyframe sequence (定光, "light settles"):
+  1. `.is-before-settle` applied (from‑state): `.layer` rows at `opacity:0; transform:translateY(9px)`;
+     `.card-foot` `border-top-color:transparent`; `.rim::before` `opacity:0`; `.settle-band` `display:block`.
+  2. On next animation frame, `.is-settled` replaces it, triggering four named keyframes:
+     - **`settle-sweep`** — a `~18%`-height light band (`.settle-band`, peak `rgba(123,168,216,.60)`)
+       translates from `−18%` to `+118%` over **1300 ms** (`--ease-out`, `transform` only).
+     - **`settle-row`** — each `.layer` cascades in from `translateY(9px)+opacity:0` over **320 ms**
+       with an **~85 ms stagger** per row (delays: 140 / 225 / 310 / 395 ms).
+     - **`settle-foot-line`** — `.card-foot::before` (the hairline divider) scales from `scaleX(0)`
+       to `scaleX(1)` in **300 ms** at `880 ms` delay.
+     - **`settle-rim`** — `.rim::before` fades `opacity: 0 → .8` in **220 ms** at `1040 ms` delay.
+  3. On `animationend` of `.settle-band`, JS removes `.is-settled` and `.is-before-settle`; the band
+     receives `display:none` in JS. The page returns to its natural static state — no class persists.
+  - **Single‑play, self‑terminating.** Fires once per load. No `infinite` loop.
+  - **Transform / opacity only.** ZERO `backdrop-filter`, ZERO `filter`, ZERO paint-triggering properties.
+  - **`count-up` integration:** the `.settle-count` (the `248` foot figure) is triggered by JS ~720 ms
+    into the settle sequence, after all rows have cascaded in.
+  - **Reduced‑motion + no‑JS:** default CSS defines the final resting frame directly — `.settle-band`
+    `display:none`, `.layer` `opacity:1; transform:none`, `.card-foot` border visible, `.rim::before`
+    `opacity:.7`. The from‑state classes (`.is-before-settle`, `.is-settled`) are never added; the counter
+    resolves its final value via `renderCounter`. Motion users and static users see identical final output.
+  - **The ONLY permitted infinite motion on the homepage** is the 2.4 s live‑dot pulse (§6.9).
 
 **Reduced motion (co‑equal, never an afterthought):**
 ```css
@@ -562,17 +585,124 @@ col3 language switcher + `hello@shinylogic.tech`. Below a hairline, mono meta li
 `FAB300 REFERENCE BUILD · CapEx 一次性 RMB 4.35 億 · 3 年 TCO RMB 6.07 億`, then
 `© 2026 顯藝科技 ShinyLogic.`
 
-### 6.12 v3 components REMOVED in v4 (do not port)
+### 6.12 Count‑up counters `[data-count]` (顆影)
+Animated figure engine built into `script.js`. Any element with `data-count` animates from 0 to its target
+once on reveal (triggered by `IntersectionObserver` at ≥15% / 40% for loose counters), then is unobserved.
+
+**Attributes:**
+```html
+data-count="248"          <!-- numeric target (required) -->
+data-decimals="1"         <!-- decimal places, default 0 -->
+data-prefix="RMB "        <!-- prepended string, default "" -->
+data-suffix="%+"          <!-- appended string, default "" -->
+```
+**CLS 0 by design:** on first render the engine measures the element's final-value width, then locks it via
+`min-width` in JS — so no layout shift occurs as digits grow. `font-variant-numeric:tabular-nums` on all
+counter elements ensures digits are fixed-pitch.
+
+**Reduced‑motion + no‑JS:** the element's in‑HTML text is already the final value. Under `prefers-reduced-
+motion`, JS calls `renderCounter(el, target)` immediately (no rAF loop). No-JS: the HTML value is shown as-
+is without any interaction.
+
+**Usage on the homepage:** tagged on `.settle-count` (hero `248`), the stat strip `6` / `99.9%+`, and the
+compute section `248 GPU` and `RMB 4.35億` figures.
+
+### 6.13 Wafer‑grid `.wafer-grid` — 248/256 compute visual
+
+A 20 × 20 CSS grid (400 cells total) that renders a circular 300 mm wafer disc on the home `#compute`
+section. Built dynamically by `initWaferGrid()` on DOMContentLoaded.
+
+**Structure:**
+- **400 `<i class="wd">` cells** are created and appended in a single `DocumentFragment`.
+- **256 disc cells** (nearest‑to‑center by Euclidean distance, `.wd` with wave class) form the visible
+  disc. The remaining **144 corner cells** receive `.wd--void` (`visibility:hidden`) — they occupy grid
+  tracks so the silhouette stays circular, but are invisible.
+- **248 filled cells** (`.wd.is-on`, filled `--cool`) represent active GPU dies; the outer **8 disc cells**
+  are open rings (unfilled, `rgba(43,106,162,.24)` border only).
+- **Wave classes `wv-0` – `wv-7`** are assigned by rank in disc (0 = center, 255 = rim), in 8 bands of
+  32 cells each. CSS uses these to play a concentric reveal cascade when `.is-animating` is set.
+
+**Concentric‑hairline SVG ring (`.wafer-ring`):** an `<svg>` absolutely positioned over the grid wrap,
+containing a `<circle class="wafer-ring__circle">`. No fill, no glow — 1 px stroke `var(--cool)`. On
+reveal (`.wafer-grid-wrap.is-in` added by the existing IO), the stroke animates in via
+`stroke-dashoffset: 452 → 0` over **600 ms** (`--ease-out`, 100 ms delay).
+
+**Mono label** (`.wafer-label`): `"248 / 256"` overlay in `--font-mono`, `--cool-ink`, `--hair-cool`
+border, `rgba(255,255,255,.85)` background — bottom‑right of the wrap.
+
+**Reveal animation:** on intersection (≥15% visible, `.wafer-grid-wrap`), JS adds `.is-animating` to
+`.wafer-grid`. CSS transitions each `.wd` from `opacity:0; transform:scale(.6)` to final using the wave
+bucket delay (0 / 60 / 120 / 180 / 240 / 300 / 360 / 420 ms × 220 ms duration via `@keyframes
+wafer-dot-in`). `.is-animating` is removed after **700 ms** (JS `setTimeout`), returning cells to their
+natural final state.
+
+**Reduced‑motion:** `initWaferGrid()` returns before adding any IO observer; all cells render in their
+default final state (`opacity:1; transform:scale(1)`). `stroke-dashoffset:0` pinned via
+`prefers-reduced-motion` override in CSS.
+
+**Performance:** ZERO `backdrop-filter`. All motion is `opacity` + `transform` + SVG `stroke-dashoffset`
+(compositor‑only). The grid is scoped to `.p-home` and reuse on `technology.html` is planned (§8.4).
+
+### 6.14 Delivery continuous timeline `.timeline-wrap` / `.timeline-axis` / `.timeline-rail`
+
+The `#delivery` section on the homepage renders a single proportional time axis rather than four equal
+bars, so gate spacing reflects actual schedule math.
+
+**Desktop (≥769 px) — `.timeline-wrap`:** a flex column wrapping `.timeline-axis` (92 px tall) and a
+phase detail row. The axis contains:
+- **`.timeline-rail`** — 1 px absolute hairline, `background:var(--hair-cool)`, at `top:46px`.
+- **`.tl-seg` segments** — absolutely positioned `height:18px` bands centered on the rail, colored
+  `rgba(43,106,162,.06/.12/.06/.04)` per phase (建廠 / 裝機 / 試產 / 量産). Proportional widths match
+  M1–M6 / M7–M15 / M16–M21 / M22+ from §12. Segment labels (`.tl-seg__label`) sit above the bar.
+- **`.tl-gate` nodes** — 8 gate markers (G1–G8) absolute on the rail at true schedule positions.
+  Each is a small circle (ring) straddling the hairline; labels (G1–G8) appear below.
+- **Month markers** (M1, M6, M15, M21, M22+) at bottom of the axis.
+
+**Mobile (<769 px) — `.delivery-phases`:** a 4-column (responsive down to 2-col → 1-col) stacked card
+grid as a fallback; `.timeline-wrap` is `display:none`.
+
+**Motion:** static — no animated widths, no JS interactions. `font-variant-numeric:tabular-nums` on
+`.timeline-wrap`. ZERO `backdrop-filter`.
+
+### 6.15 Phase 3 echo components (being added in Phase 3)
+
+Three new Foundation classes that extend the existing motif grammar to inner pages. Document them here so
+§11.4 "every shipped class appears in §6/§7" is satisfied before they land.
+
+#### `.layer-stack` — six‑layer literal diagram
+A static stack diagram showing L1 → L6 in physical stacking order, for use on `about.html` and
+`solutions.html`. Structure: a 1 px `--cool` vertical spine with per‑layer horizontal node ticks at each
+level, progressive glass-tint deepening from L1 (lightest) to L6, L6 capped (closed top),
+L1–L3 bracketed as one equipment-data plane (matching the §6.5 stack card's single merged row), and L-index
+labels (`L1`–`L6`) in `--font-mono` optically centered on each tick. No backdrop-filter; no animation —
+this is the full six-row architecture made static and literal.
+
+#### `.ring-focus` — inner‑page hero echo
+One concentric-hairline ring per inner‑page hero. On `.is-in` (added by the existing `IntersectionObserver`
+reveal, same as all `.reveal` elements), the ring "settles into focus": `scale(1.06) → scale(1)` +
+`opacity:0 → target` over **~450 ms** (`--ease-out`). One `.ring-focus` per hero — never stacked.
+Same "settle into precision" grammar as the homepage `.stack-card` settle, applied to the ring motif.
+
+#### `.cta-concentric` — shared Foundation CTA class
+A single class that replaces per-page copy-pasted concentric-hairline CTA block markup. Encapsulates the
+concentric ring backdrop (two rings: outer r≈220, inner r≈160, opacity .15/.10 as specified in §7 motif 4),
+the `.card--accent` wrapper, and the CTA heading/button layout. Use this class on every page's closing CTA
+block — do not write a custom inline SVG ring per page.
+
+### 6.16 v3 components REMOVED in v4 (do not port)
 `.grain` (SVG noise) · the rotating 300 mm wafer hero SVG · the blueprint micro‑grid · `.section-index`
 big faint numbers · `.reticle` as a *default* surface (now opt‑in `.card--reticle`) · the animated
 `.marquee` partner strip (→ static text **trust strip**) · the top `.statusbar` (→ footer). The light‑glass
 nav pill is the only chrome above the fold.
 
+> **Cross‑ref:** §6.13 (`.wafer-grid`) is the v4 replacement for the v3 rotating 300 mm wafer SVG. The
+> disc form is preserved; rotation and grain are removed.
+
 ---
 
 ## 7. Signature Motifs
 
-v3 carried 7 motifs; v4 **keeps 3, adds 2**, each implemented once and used sparingly so it reads as
+v3 carried 7 motifs; v4 **keeps 3, adds 4**, each implemented once and used sparingly so it reads as
 engineering, not decoration.
 
 1. **Brand glyph (new wordmark mark).** 22×22 rounded square (6 px), vertical gradient `#1d4f7c→#3b82c4`,
@@ -582,14 +712,24 @@ engineering, not decoration.
 2. **The glass‑layering metaphor.** Four reading layers — mesh (substrate) → ink on mesh (device data) →
    glass panels (instrumentation) → nav pill (control). This guides z‑index and keeps glass *selective*.
 3. **Six‑layer stack** (reinterpreted from v3's accordion): promoted to the hero brand element (§6.5);
-   the full six‑row spec lives as a static diagram on Solutions/About.
+   the full six‑row spec lives as a static diagram on Solutions/About (Phase 3: `.layer-stack`, §6.15).
 4. **Concentric hairline** (new — the reticle reborn): a 1 px `--cool` ring, no fill/glow, in exactly three
    places — behind the nav glyph (r≈14, .25), as the "coverage zones" backdrop on the contact CTA (r≈220
-   + 160, .15/.10), and as the dashed section divider on Solutions/Case‑studies. This is metrology language
-   in one round motif.
+   + 160, .15/.10), and as the dashed section divider on Solutions/Case‑studies. Shared via `.cta-concentric`
+   (§6.15) on every page's closing CTA. Also used as a single inner-page hero echo via `.ring-focus` (§6.15).
+   This is metrology language in one round motif. **Identity is static; only its arrival animates.**
 5. **Mono telemetry** (preserved): kickers, unit tags, `L1–L6` indices, "FAB300 運行中", "// FIG.0x" — all
    IBM Plex Mono in `--ink-mute`/`--cool-ink`. The mesh (§2.5) is the only soft element; its desaturated
    steel‑blue + neutral blobs evoke cleanroom light, never warm/candy tones.
+6. **Wafer disc** (new — replaces v3 rotating wafer): the `.wafer-grid` (§6.13) renders a 20×20 dot grid
+   carved into a circular disc (256 cells visible, 248 filled `--cool`, 8 open rim rings) — a literal
+   count of the 248 active GPU dies. It is a diagram, not a logo. The disc's IDENTITY is static; only its
+   ARRIVAL animates (concentric wave fill, once on reveal). ZERO backdrop-filter; zero `infinite` loops.
+   Placed on home `#compute`; to be reused on `technology.html` (§8.4).
+7. **Settle light band** (new — the homepage one-shot signature): `.settle-sweep` is the single use of a
+   moving light element on the site — a translucent band sweeping the stack card once on first view, then
+   gone. See §5 "Settle (one‑shot)" for full timing spec. Like the concentric hairline and the wafer disc:
+   **the motif's IDENTITY is static (the stack card at rest); only its ARRIVAL animates.**
 
 ---
 
@@ -735,6 +875,24 @@ card's `backdrop-filter` → `--glass-strong`; **never animate** `backdrop-filte
 swap the mesh to a pre‑blurred PNG (one cached compositor layer); Lighthouse on a throttled Moto‑G4 profile,
 no paint frame >50 ms.
 
+**Phase 1 implementation (opaque below‑fold grids):** Dense, text‑heavy card grids that appear below the
+viewport fold use scoped opaque rules (`background:#fff; backdrop-filter:none`) rather than the default glass
+`backdrop-filter:var(--blur-3)`. This keeps the active blur count within budget on every page. The approved
+classes are listed in `styles.css` under the `/* === perf: opaque below-fold grids */` block. Hero‑adjacent
+surfaces (`.nav`, `.stack-card`, `.strip` on home) retain their blur. The `.card--solid` modifier class is
+the semantic escape hatch for any future explicitly opaque card.
+
+### 11.2.1 Phase 2/3 motion: ZERO additional `backdrop-filter` (CONFIRMED)
+The Settle animation (§5), the Wafer‑grid reveal (§6.13), and the Ring‑focus reveal (§6.15) add **zero**
+new `backdrop-filter` surfaces. All motion is strictly:
+- `opacity` + `transform` (compositor layers, no paint).
+- SVG `stroke-dashoffset` (GPU path).
+- No `filter`, no `clip-path` animation, no `background-color` tween on glass surfaces.
+
+The Phase 2 blur budget is unchanged from Phase 1: nav pill + stack card + stat strip = 3 simultaneous
+`backdrop-filter` surfaces on home above-fold. Lighthouse paint-frame gate: **no frame >50 ms** on a
+throttled Moto‑G4 profile. This gate applies to all Phase 2/3 motion additions.
+
 ### 11.3 Looking generic / "AI slop" (HIGH)
 The design system *is* the mitigation: desaturated asymmetric mesh (no purple/pink), single accent hue,
 the six‑layer stack card as defensible brand IP, real numbers (`248`, not `200+`; 3‑cell strip not 5),
@@ -831,6 +989,18 @@ body / 3:1 large (≥18.66 px bold or ≥24 px).
 ---
 
 ## Changelog
+- **2026‑06‑25** — Phase 2 homepage signature + Phase 3 echo components documented. Added §5 "Settle
+  (one‑shot)" named motion entry (`.is-before-settle` / `.is-settled`, 4 keyframes, self-terminating,
+  zero backdrop-filter). Added §6.12 count-up `[data-count]` engine spec. Added §6.13 `.wafer-grid`
+  component spec (20×20 grid, 256-cell disc, 248 filled `--cool`, `wv-0..wv-7` wave cascade, `.wafer-ring__circle`
+  SVG hairline, `.wd--void` corner voiding, `initWaferGrid()`). Added §6.14 `.timeline-wrap` / `.timeline-axis` /
+  `.timeline-rail` delivery continuous timeline spec (G1–G8 gates, 4 proportional segments, mobile
+  `.delivery-phases` fallback). Added §6.15 Phase 3 echo components (`.layer-stack`, `.ring-focus`,
+  `.cta-concentric`). Updated §7 from "3+2" to "3+4" motifs, added wafer disc (motif 6) and settle light
+  band (motif 7); added static-identity/arrival-only-animates principle to concentric hairline, wafer disc,
+  and settle band. Updated §11.2.1 to reaffirm zero `backdrop-filter` and ≤50 ms paint gate for all
+  Phase 2/3 additions. Old §6.12 (v3 removals) renumbered to §6.16.
+- **2026‑06‑25** — Phase 1 foundation fixes: defined `--t-body:1rem` token (§3.2); fixed `#2b6aa0` hex typo → `var(--cool-ink)` in `.layer .ic svg`; removed render-blocking `@import` font (HTML `<link>`s carry it); repaired phantom `.glass` fallback selectors in `prefers-contrast:more` and `@supports not backdrop-filter` blocks (replaced with real surface classes); trust-strip text upgraded to `--ink-soft` (5.99:1 on bare mesh, AA); reduced-motion hover transforms neutralized; contact form static submit handler added; opaque below-fold grid rules added per §11.2; no-op `style="--i:0"` removed; HQ coordinate double-space → ` · ` in all i18n locales.
 - **2026‑06‑24** — Brand mark switched to `logo.png` (circular emblem) beside the wordmark in nav + footer
   (§6.1); old SVG glyph superseded for the nav, kept as favicon. Added homepage‑only hero background video
   `init.mp4` with an AA legibility scrim + reduced‑motion/mobile mesh fallback (§6.3); inner pages keep the

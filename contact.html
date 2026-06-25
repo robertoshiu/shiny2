@@ -118,7 +118,7 @@
     <!-- ===================== 1. PAGE HERO (centered, §8.7) ===================== -->
     <section class="section hero-inner p-contact__hero" aria-labelledby="contact-hero-title">
       <div class="wrap">
-        <div class="p-contact__hero-copy reveal" style="--i:0">
+        <div class="p-contact__hero-copy reveal">
           <span class="kicker" data-i18n="contact.heroKickerV4">
             <span class="dot" aria-hidden="true"></span>
             ENGAGE · 預約諮詢
@@ -220,7 +220,7 @@
           </form>
 
           <!-- Inline success (static demo, shown on submit) -->
-          <div class="form__success p-contact__success" id="contactConfirm" role="alert" aria-live="polite" hidden>
+          <div class="form__success p-contact__success" id="contactConfirm" role="alert" aria-live="polite" tabindex="-1" hidden>
             <div class="p-contact__success-head">
               <svg class="p-contact__success-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
@@ -272,7 +272,7 @@
               <div class="p-contact__hq-row">
                 <dt class="p-contact__hq-key mono" data-i18n="contact.coordLabel">座標</dt>
                 <dd class="p-contact__hq-val num">
-                  <span class="mono" data-i18n="contact.coordVal">N 24°08′  E 120°41′</span>
+                  <span class="mono" data-i18n="contact.coordVal">N 24°08′ · E 120°41′</span>
                   <span class="p-contact__hq-coordnote" data-i18n="contact.coordNote">臺灣 · 新竹科學工業園區附近</span>
                 </dd>
               </div>
@@ -296,7 +296,7 @@
         <ol class="p-contact__engage-grid" aria-label="三種合作模式">
 
           <!-- 01 預約諮詢 -->
-          <li class="card card--heavy p-contact__engage-card reveal" style="--i:0">
+          <li class="card card--heavy p-contact__engage-card reveal">
             <div class="p-contact__engage-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 16a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>

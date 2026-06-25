@@ -116,9 +116,16 @@
   <main id="top">
 
     <!-- ===================== PAGE HERO ===================== -->
-    <section class="section tech-hero reveal" style="--i:0" aria-labelledby="tech-hero-title">
+    <section class="section tech-hero reveal" aria-labelledby="tech-hero-title">
       <div class="wrap">
-        <div class="tech-hero__inner">
+        <div class="tech-hero__inner" style="position:relative;">
+          <!-- Ring-focus echo: anchored at right-center, rings bleed off edge -->
+          <div class="ring-focus p-technology__hero-ring" aria-hidden="true"
+               style="--rf-r1:400px;--rf-r2:280px;--rf-r3:165px;">
+            <span class="ring-focus__ring ring-focus__ring--1"></span>
+            <span class="ring-focus__ring ring-focus__ring--2"></span>
+            <span class="ring-focus__ring ring-focus__ring--3"></span>
+          </div>
           <span class="kicker" data-i18n="tech.heroKicker">
             <span class="dot" aria-hidden="true"></span>
             工程技術深探 · ENGINEERING DEEP-DIVE
@@ -151,7 +158,7 @@
     </section>
 
     <!-- ===================== 01 · AI COMPUTE ===================== -->
-    <section id="tech-compute" class="section reveal" style="--i:0" aria-labelledby="tech-compute-title">
+    <section id="tech-compute" class="section reveal" aria-labelledby="tech-compute-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -199,35 +206,21 @@
             <p class="tech-compute__note" data-i18n="tech.computeCoolNote">GB300 NVL72 必須液冷，機房供電依液冷規格規劃。</p>
           </div><!-- /.tech-compute__left -->
 
-          <!-- RIGHT: 248-GPU dot grid (256 dots, 248 filled, concentric-hairline backdrop) -->
+          <!-- RIGHT: wafer-grid (shared Foundation component, JS-built, same as homepage) -->
           <div class="tech-compute__right">
-            <div class="tech-dotgrid card card--heavy"
+            <div class="wafer-grid-wrap reveal"
                  role="img"
                  data-i18n-attr="aria-label:tech.computeAriaGrid"
                  aria-label="GPU 配置示意圖：256 格中 248 格為已配置 AI GPU，含 GB300 NVL72 算力 GPU 與 HGX B300 推理 GPU。">
-              <p class="tech-spec-head mono tech-dotgrid__telem" aria-hidden="true">// FIG.01 · 248 / 256 GPU</p>
-              <div class="tech-dotgrid__field" aria-hidden="true">
-                <span class="tech-dotgrid__rings" aria-hidden="true"></span>
-                <div class="tech-dotgrid__dots">
-                  <!-- 256 dots: 248 filled (.is-on), last 8 empty -->
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i>
-                  <i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d is-on"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i>
-                </div>
-              </div>
+              <!-- concentric hairline ring — stroke-draws on reveal -->
+              <svg class="wafer-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <circle class="wafer-ring__circle" cx="100" cy="100" r="72"
+                        stroke="#3b82c4" stroke-width="1"/>
+              </svg>
+              <!-- dots built by JS -->
+              <div class="wafer-grid" aria-hidden="true"></div>
+              <!-- overlay label / no-JS fallback text -->
+              <div class="wafer-label mono" aria-hidden="true">248 / 256</div>
             </div>
 
             <div class="tech-dotgrid__legend" role="list" aria-label="GPU 配置圖例">
@@ -246,7 +239,7 @@
     </section>
 
     <!-- ===================== 02 · NETWORK FABRIC ===================== -->
-    <section id="tech-network" class="section reveal" style="--i:0" aria-labelledby="tech-network-title">
+    <section id="tech-network" class="section reveal" aria-labelledby="tech-network-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -259,7 +252,7 @@
         <div class="tech-net__cards">
 
           <!-- Quantum-X800 -->
-          <div class="card card--heavy tech-net__card reveal" style="--i:0">
+          <div class="card card--heavy tech-net__card reveal">
             <div class="tech-net__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <circle cx="14" cy="14" r="3"/>
@@ -352,7 +345,7 @@
     </section>
 
     <!-- ===================== 03 · MES · FAB300 ===================== -->
-    <section id="tech-mes" class="section reveal" style="--i:0" aria-labelledby="tech-mes-title">
+    <section id="tech-mes" class="section reveal" aria-labelledby="tech-mes-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -414,7 +407,7 @@
     </section>
 
     <!-- ===================== 04 · DATA & AI ===================== -->
-    <section id="tech-data" class="section reveal" style="--i:0" aria-labelledby="tech-data-title">
+    <section id="tech-data" class="section reveal" aria-labelledby="tech-data-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -427,7 +420,7 @@
         <div class="tech-data__grid">
 
           <!-- AVEVA PI -->
-          <div class="card card--heavy tech-data__card reveal" style="--i:0">
+          <div class="card card--heavy tech-data__card reveal">
             <div class="tech-data__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="3" y1="24" x2="3" y2="4"/>
@@ -496,7 +489,7 @@
     </section>
 
     <!-- ===================== 05 · SECURITY ===================== -->
-    <section id="tech-security" class="section reveal" style="--i:0" aria-labelledby="tech-sec-title">
+    <section id="tech-security" class="section reveal" aria-labelledby="tech-sec-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -509,7 +502,7 @@
         <div class="tech-sec__grid">
 
           <!-- OT Domain -->
-          <div class="card card--heavy tech-sec__card reveal" style="--i:0">
+          <div class="card card--heavy tech-sec__card reveal">
             <div class="tech-sec__icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <circle cx="13" cy="13" r="5"/>
@@ -524,7 +517,6 @@
             <span class="tech-sec__sub mono" data-i18n="tech.secDomain1Sub">OPERATIONAL TECHNOLOGY</span>
             <div class="tech-sec__chips">
               <span class="tech-tag" data-i18n="tech.secOtChip1">OT 入侵偵測與資產可視化</span>
-              <span class="tech-tag" data-i18n="tech.secOtChip2">OT 入侵偵測 (IDS)</span>
               <span class="tech-tag" data-i18n="tech.secOtChip3">SECS-GEM / OPC UA 監控</span>
               <span class="tech-tag" data-i18n="tech.secOtChip4">設備固件完整性驗證</span>
             </div>
@@ -573,22 +565,11 @@
 
         </div>
 
-        <!-- compliance alignment strip -->
-        <div class="card card--heavy tech-sec__compliance reveal" style="--i:3">
-          <span class="tech-spec-head mono" data-i18n="tech.secComplianceHead">// COMPLIANCE ALIGNMENT</span>
-          <div class="tech-sec__badges">
-            <span class="tech-badge">IEC 62443</span>
-            <span class="tech-badge">SEMI E187</span>
-            <span class="tech-badge">ISA-95</span>
-            <span class="tech-badge" data-i18n="tech.secBadge4">等保 2.0 三級</span>
-            <span class="tech-badge" data-i18n="tech.secBadge5">密評</span>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- ===================== 06 · RESILIENCE · DR ===================== -->
-    <section id="tech-dr" class="section reveal" style="--i:0" aria-labelledby="tech-dr-title">
+    <section id="tech-dr" class="section reveal" aria-labelledby="tech-dr-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -602,7 +583,7 @@
 
           <!-- LEFT: RTO/RPO metrics with concentric-hairline motif -->
           <div class="tech-dr__metrics">
-            <div class="card card--heavy tech-dr__metric-card tech-dr__metric-card--primary reveal" style="--i:0">
+            <div class="card card--heavy tech-dr__metric-card tech-dr__metric-card--primary reveal">
               <div class="tech-dr__metric-num num">≤ 4<small> hr</small></div>
               <div class="tech-dr__metric-label mono" data-i18n="tech.drRtoLabel">DR RTO</div>
               <p class="tech-dr__metric-sub" data-i18n="tech.drRtoSub">關鍵系統復原時間目標</p>
@@ -650,7 +631,7 @@
     </section>
 
     <!-- ===================== 07 · COMPLIANCE ===================== -->
-    <section id="tech-compliance" class="section reveal" style="--i:0" aria-labelledby="tech-comp-title">
+    <section id="tech-compliance" class="section reveal" aria-labelledby="tech-comp-title">
       <div class="wrap">
         <header class="section-head">
           <div>
@@ -661,7 +642,7 @@
         </header>
 
         <!-- compliance tag row -->
-        <div class="tech-comp__tags reveal" style="--i:0" role="list" aria-label="合規標準">
+        <div class="tech-comp__tags reveal" role="list" aria-label="合規標準">
           <span class="tech-badge tech-badge--lg" role="listitem" data-i18n="tech.comp4Name">等保 2.0 三級</span>
           <span class="tech-badge tech-badge--lg" role="listitem" data-i18n="tech.comp5Name">密評</span>
           <span class="tech-badge tech-badge--lg" role="listitem">IEC 62443</span>
@@ -672,7 +653,7 @@
         <div class="tech-comp__grid">
 
           <!-- IEC 62443 -->
-          <div class="card card--heavy tech-comp__card reveal" style="--i:0">
+          <div class="card card--heavy tech-comp__card reveal">
             <h3 class="tech-comp__name" data-i18n="tech.comp1Name">IEC 62443</h3>
             <p class="tech-comp__sub mono" data-i18n="tech.comp1Sub">工業自動化與控制系統安全</p>
             <p class="tech-comp__desc" data-i18n="tech.comp1Desc">OT 域安全架構主要參考標準，定義分區（Zone）、管道（Conduit）與安全等級（SL）。</p>
@@ -706,32 +687,20 @@
             <p class="tech-comp__desc" data-i18n="tech.comp5Desc">商用密碼算法（SM2/SM3/SM4）應用安全評估，適用於具有密碼合規要求的場景。</p>
           </div>
 
-          <!-- Summary -->
-          <div class="card card--heavy tech-comp__card tech-comp__card--summary reveal" style="--i:5">
-            <p class="tech-spec-head mono" data-i18n="tech.compSummaryHead">// COMPLIANCE SUMMARY</p>
-            <div class="tech-comp__summary-tags">
-              <span class="tech-badge">IEC 62443</span>
-              <span class="tech-badge">SEMI E187</span>
-              <span class="tech-badge">ISA-95</span>
-              <span class="tech-badge" data-i18n="tech.comp4Name">等保 2.0 三級</span>
-              <span class="tech-badge" data-i18n="tech.comp5Name">密評</span>
-            </div>
-            <p class="tech-comp__summary-note" data-i18n="tech.compSummaryNote">所有架構層均對齊以上五項標準；合規文件於 8 道 Gate 逐階驗證。</p>
-          </div>
-
         </div>
       </div>
     </section>
 
     <!-- ===================== CONTACT CTA ===================== -->
+    <!-- Shared .cta-concentric Foundation component (§6.15) — replaces bespoke .tech-cta -->
     <section id="contact-cta" class="section" aria-labelledby="tech-cta-title">
       <div class="wrap">
-        <div class="card card--accent tech-cta rim reveal" style="--i:0">
-          <div class="tech-cta__inner">
+        <section class="card--accent cta-concentric reveal">
+          <div class="cta-concentric__inner">
             <span class="kicker" data-i18n="tech.ctaKicker"><span class="dot" aria-hidden="true"></span>ENGAGE</span>
             <h2 id="tech-cta-title" data-i18n-html="tech.ctaTitle">技術底座<span class="em">已就位</span></h2>
             <p data-i18n="tech.ctaBody">顯藝科技直接為晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任 — 完整六層技術架構，每個決策均有規格文件與合規紀錄為後盾。</p>
-            <div class="tech-cta__btns">
+            <div class="cta-concentric__btns">
               <a class="btn--primary btn--lg" href="contact.html" data-i18n="cta.plan">預約諮詢</a>
               <a class="btn--ghost" href="case-studies.html" data-i18n="tech.ctaGhost">
                 查看方法論深探
@@ -741,7 +710,7 @@
               </a>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
 

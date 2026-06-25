@@ -116,9 +116,17 @@
   <main id="top">
 
     <!-- ===================== PAGE HERO (inner page — kicker + h1 + lede, no stack card) ===================== -->
-    <section class="section about-hero" aria-labelledby="about-hero-title">
+    <section class="section about-hero" aria-labelledby="about-hero-title" style="overflow:hidden;">
       <div class="wrap">
-        <div class="about-hero__copy reveal" style="--i:0">
+        <div class="about-hero__copy reveal" style="position:relative;">
+          <!-- Ring-focus echo: single instance, anchored at right-center bleeding off the right edge -->
+          <div class="ring-focus p-about__hero-ring" aria-hidden="true"
+               style="--rf-r1:380px;--rf-r2:260px;--rf-r3:155px;">
+            <span class="ring-focus__ring ring-focus__ring--1"></span>
+            <span class="ring-focus__ring ring-focus__ring--2"></span>
+            <span class="ring-focus__ring ring-focus__ring--3"></span>
+          </div>
+
           <span class="kicker" data-i18n="about.heroKicker">
             <span class="dot" aria-hidden="true"></span>
             關於顯藝科技 · WHO WE ARE  //  SYSTEMS INTEGRATOR
@@ -173,11 +181,11 @@
             </div>
           </div>
 
-          <!-- pull-quote card -->
+          <!-- pull-quote card — distinct from prose body; drawn from the hero lede -->
           <figure class="card card--accent rim s-mission__quote reveal" style="--i:2">
             <span class="s-mission__quote-mark mono" aria-hidden="true">// POSITIONING</span>
-            <blockquote class="s-mission__quote-text" data-i18n="about.missionPullQuote">
-              競爭基準不是其他整合商，而是 fab 的自建團隊選項。我們補上這一層，並把知識資產留在你手上。
+            <blockquote class="s-mission__quote-text" data-i18n="about.missionQuoteDistinct">
+              從 L1 設備訊號到 L6 備援層，以明確 SLA 承擔建置、整合與維運全程責任，並交還 100% 歸檔的跨廠範本。
             </blockquote>
             <figcaption class="s-mission__quote-cap" data-i18n="common.descriptor">智能晶圓廠 IT/OT 全棧系統整合商</figcaption>
           </figure>
@@ -196,70 +204,53 @@
           </div>
         </header>
 
-        <!-- static six-row architecture diagram (L1 → L6, each: CN name + EN sublabel + 1-line desc) -->
-        <div class="s-deliver__stack" role="list" aria-label="六層技術堆疊架構">
+        <!-- Six-layer architecture diagram — .layer-stack Foundation component (§6.15) -->
+        <!-- L6 at top (cap + strongest tint), descending to L1; L1–L3 bracketed as equipment-data plane -->
+        <ol class="layer-stack reveal" aria-label="六層技術堆疊架構">
 
-          <!-- L1 INPUT -->
-          <div class="s-deliver__row card card--heavy reveal" style="--i:1" role="listitem">
-            <span class="s-deliver__index mono" aria-hidden="true">L1</span>
-            <div class="s-deliver__names">
-              <span class="s-deliver__name-tc" data-i18n="about.deliverL1Name">輸入層</span>
-              <span class="s-deliver__name-en mono" data-i18n="about.deliverL1En">INPUT LAYER</span>
-            </div>
-            <span class="s-deliver__desc" data-i18n="about.deliverL1Desc">8 大工藝機台 · SECS-GEM / GEM300 · OPC UA 廠務 · 傳感網絡</span>
-          </div>
-
-          <!-- L2 DATA -->
-          <div class="s-deliver__row card card--heavy reveal" style="--i:2" role="listitem">
-            <span class="s-deliver__index mono" aria-hidden="true">L2</span>
-            <div class="s-deliver__names">
-              <span class="s-deliver__name-tc" data-i18n="about.deliverL2Name">數據層</span>
-              <span class="s-deliver__name-en mono" data-i18n="about.deliverL2En">DATA LAYER</span>
-            </div>
-            <span class="s-deliver__desc" data-i18n="about.deliverL2Desc">Historian 時序歸檔 · NVMe Lakehouse · EDA 高頻採集</span>
-          </div>
-
-          <!-- L3 COMPUTE -->
-          <div class="s-deliver__row card card--heavy reveal" style="--i:3" role="listitem">
-            <span class="s-deliver__index mono" aria-hidden="true">L3</span>
-            <div class="s-deliver__names">
-              <span class="s-deliver__name-tc" data-i18n="about.deliverL3Name">算力層</span>
-              <span class="s-deliver__name-en mono" data-i18n="about.deliverL3En">COMPUTE LAYER</span>
-            </div>
-            <span class="s-deliver__desc" data-i18n="about.deliverL3Desc">GB300 NVL72 AI Fabric · HGX B300 推理 · 800Gb/s Fabric</span>
-          </div>
-
-          <!-- L4 APPLICATION -->
-          <div class="s-deliver__row card card--heavy reveal" style="--i:4" role="listitem">
-            <span class="s-deliver__index mono" aria-hidden="true">L4</span>
-            <div class="s-deliver__names">
-              <span class="s-deliver__name-tc" data-i18n="about.deliverL4Name">應用層</span>
-              <span class="s-deliver__name-en mono" data-i18n="about.deliverL4En">APPLICATION LAYER</span>
-            </div>
-            <span class="s-deliver__desc" data-i18n="about.deliverL4Desc">Agentic RAG / LLM · Digital Twin（Omniverse）· 高量產 MES 平台（FAB300）</span>
-          </div>
+          <!-- L6 RESILIENCE — top of stack, capped -->
+          <li class="layer-stack__row layer-stack__row--cap" style="--ls-depth:6">
+            <span class="layer-stack__idx">L6</span>
+            <span class="layer-stack__name" data-i18n="about.deliverL6Name">備援層</span>
+            <span class="layer-stack__desc" data-i18n="about.deliverL6Desc">溫備援跨區域 · 異步複製 · SD-WAN 雙 ISP · RTO ≤ 4hr / RPO ≤ 15min</span>
+          </li>
 
           <!-- L5 GOVERNANCE -->
-          <div class="s-deliver__row card card--heavy reveal" style="--i:5" role="listitem">
-            <span class="s-deliver__index mono" aria-hidden="true">L5</span>
-            <div class="s-deliver__names">
-              <span class="s-deliver__name-tc" data-i18n="about.deliverL5Name">治理層</span>
-              <span class="s-deliver__name-en mono" data-i18n="about.deliverL5En">GOVERNANCE LAYER</span>
-            </div>
-            <span class="s-deliver__desc" data-i18n="about.deliverL5Desc">CCC 中控台 · SOC 24×7 · OT 入侵偵測與資產可視化 · 合規底座</span>
-          </div>
+          <li class="layer-stack__row" style="--ls-depth:5">
+            <span class="layer-stack__idx">L5</span>
+            <span class="layer-stack__name" data-i18n="about.deliverL5Name">治理層</span>
+            <span class="layer-stack__desc" data-i18n="about.deliverL5Desc">CCC 中控台 · SOC 24×7 · OT 入侵偵測與資產可視化 · 合規底座</span>
+          </li>
 
-          <!-- L6 RESILIENCE -->
-          <div class="s-deliver__row card card--heavy reveal" style="--i:6" role="listitem">
-            <span class="s-deliver__index mono" aria-hidden="true">L6</span>
-            <div class="s-deliver__names">
-              <span class="s-deliver__name-tc" data-i18n="about.deliverL6Name">備援層</span>
-              <span class="s-deliver__name-en mono" data-i18n="about.deliverL6En">RESILIENCE LAYER</span>
-            </div>
-            <span class="s-deliver__desc" data-i18n="about.deliverL6Desc">溫備援跨區域 · 異步複製 · SD-WAN 雙 ISP · RTO ≤ 4hr / RPO ≤ 15min</span>
-          </div>
+          <!-- L4 APPLICATION -->
+          <li class="layer-stack__row" style="--ls-depth:4">
+            <span class="layer-stack__idx">L4</span>
+            <span class="layer-stack__name" data-i18n="about.deliverL4Name">應用層</span>
+            <span class="layer-stack__desc" data-i18n="about.deliverL4Desc">Agentic RAG / LLM · Digital Twin（Omniverse）· 高量產 MES 平台（FAB300）</span>
+          </li>
 
-        </div><!-- /.s-deliver__stack -->
+          <!-- L3 COMPUTE — begins equipment-data plane bracket -->
+          <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:3">
+            <span class="layer-stack__idx">L3</span>
+            <span class="layer-stack__name" data-i18n="about.deliverL3Name">算力層</span>
+            <span class="layer-stack__desc" data-i18n="about.deliverL3Desc">GB300 NVL72 AI Fabric · HGX B300 推理 · 800Gb/s Fabric</span>
+          </li>
+
+          <!-- L2 DATA — equipment-data plane -->
+          <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:2">
+            <span class="layer-stack__idx">L2</span>
+            <span class="layer-stack__name" data-i18n="about.deliverL2Name">數據層</span>
+            <span class="layer-stack__desc" data-i18n="about.deliverL2Desc">Historian 時序歸檔 · NVMe Lakehouse · EDA 高頻採集</span>
+          </li>
+
+          <!-- L1 INPUT — bottom of equipment-data plane bracket -->
+          <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:1">
+            <span class="layer-stack__idx">L1</span>
+            <span class="layer-stack__name" data-i18n="about.deliverL1Name">輸入層</span>
+            <span class="layer-stack__desc" data-i18n="about.deliverL1Desc">8 大工藝機台 · SECS-GEM / GEM300 · OPC UA 廠務 · 傳感網絡</span>
+          </li>
+
+        </ol><!-- /.layer-stack -->
 
         <!-- full-stack scope note + compliance tags -->
         <p class="s-deliver__note" data-i18n="about.deliverSideText">
@@ -439,17 +430,17 @@
       </div>
     </section>
 
-    <!-- ===================== 6. CONTACT CTA (.card--accent rim) ===================== -->
+    <!-- ===================== 6. CONTACT CTA — .cta-concentric Foundation component (§6.15) ===================== -->
     <section id="contact-cta" class="section" aria-labelledby="contact-cta-title">
       <div class="wrap">
-        <div class="card card--accent contact-cta rim reveal">
-          <div class="contact-cta-inner">
+        <section class="card--accent cta-concentric reveal">
+          <div class="cta-concentric__inner">
             <span class="kicker" data-i18n="about.ctaKickerPill"><span class="dot" aria-hidden="true"></span>ENGAGE</span>
             <h2 id="contact-cta-title" data-i18n-html="about.ctaTitleHtml">為您的晶圓廠，交付 <span class="em">IT/OT+AI 全棧</span></h2>
             <p data-i18n="about.ctaBody">您的晶圓廠專注製程卓越；我們直接承擔 IT/OT+AI 全棧的建置、整合與維運責任，以明確 SLA 保障交付，並交還 100% 歸檔的跨廠範本，讓知識資產永遠在您手中。</p>
-            <div class="contact-cta-btns">
+            <div class="cta-concentric__btns">
               <a class="btn--primary btn--lg" href="contact.html" data-i18n="nav.cta">啟動建置規劃</a>
-              <a class="btn--ghost" href="mailto:hello@shinylogic.tech">
+              <a class="btn--ghost" href="contact.html" data-i18n="about.ctaEmail">
                 hello@shinylogic.tech
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4"/>
@@ -457,7 +448,7 @@
               </a>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
 

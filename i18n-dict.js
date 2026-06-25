@@ -1,4 +1,4 @@
-/* =============================================================
+﻿/* =============================================================
    i18n-dict.js — updated by Stage-2 direct-to-fab pivot
    Locales: zh-Hant (default) · en · zh-Hans
    Key count: 1264 per locale
@@ -441,8 +441,8 @@ window.I18N = {
     "contact.coordLabel": "座標",
     "contact.coordNote": "臺灣 · 新竹科學工業園區附近",
     "contact.coordNoteEn": "Taiwan · Hsinchu Science Park vicinity",
-    "contact.coordVal": "N 24°08′  E 120°41′",
-    "contact.ctaCoord": "N 24°08′  E 120°41′  ·  TAIWAN",
+    "contact.coordVal": "N 24°08′ · E 120°41′",
+    "contact.ctaCoord": "N 24°08′ · E 120°41′ · TAIWAN",
     "contact.ctaGhost": "查看交付流程",
     "contact.ctaKicker": "// CTA · ENGAGE NOW",
     "contact.ctaMetric1Label": "IT/OT+AI 整合",
@@ -1099,6 +1099,7 @@ window.I18N = {
     "about.leadKickerPill": "LEADERSHIP & CREDENTIALS",
     "about.missionKickerPill": "MISSION & POSITIONING",
     "about.missionPullQuote": "競爭基準不是其他整合商，而是 fab 的自建團隊選項。我們補上這一層，並把知識資產留在你手上。",
+    "about.missionQuoteDistinct": "從 L1 設備訊號到 L6 備援層，以明確 SLA 承擔建置、整合與維運全程責任，並交還 100% 歸檔的跨廠範本。",
     "about.phase1Staff": "9",
     "about.phase2Staff": "45",
     "about.phase3Staff": "85",
@@ -1707,8 +1708,8 @@ window.I18N = {
     "contact.coordLabel": "Coordinates",
     "contact.coordNote": "Taiwan · Hsinchu Science Park vicinity",
     "contact.coordNoteEn": "Taiwan · Hsinchu Science Park vicinity",
-    "contact.coordVal": "N 24°08′  E 120°41′",
-    "contact.ctaCoord": "N 24°08′  E 120°41′  ·  TAIWAN",
+    "contact.coordVal": "N 24°08′ · E 120°41′",
+    "contact.ctaCoord": "N 24°08′ · E 120°41′ · TAIWAN",
     "contact.ctaGhost": "See delivery process",
     "contact.ctaKicker": "// CTA · ENGAGE NOW",
     "contact.ctaMetric1Label": "IT/OT+AI delivery",
@@ -2365,6 +2366,7 @@ window.I18N = {
     "about.leadKickerPill": "LEADERSHIP & CREDENTIALS",
     "about.missionKickerPill": "MISSION & POSITIONING",
     "about.missionPullQuote": "Our benchmark isn't other integrators — it's the fab's own in-house build option. We fill that layer, and we leave the knowledge assets in your hands.",
+    "about.missionQuoteDistinct": "From L1 equipment signals to L6 resilience — we own build, integration, and operations under explicit SLA, and hand back a 100% archived cross-fab template.",
     "about.phase1Staff": "9",
     "about.phase2Staff": "45",
     "about.phase3Staff": "85",
@@ -2973,8 +2975,8 @@ window.I18N = {
     "contact.coordLabel": "坐标",
     "contact.coordNote": "台湾 · 新竹科学工业园区附近",
     "contact.coordNoteEn": "Taiwan · Hsinchu Science Park vicinity",
-    "contact.coordVal": "N 24°08′  E 120°41′",
-    "contact.ctaCoord": "N 24°08′  E 120°41′  ·  TAIWAN",
+    "contact.coordVal": "N 24°08′ · E 120°41′",
+    "contact.ctaCoord": "N 24°08′ · E 120°41′ · TAIWAN",
     "contact.ctaGhost": "查看交付流程",
     "contact.ctaKicker": "// CTA · ENGAGE NOW",
     "contact.ctaMetric1Label": "IT/OT+AI 集成",
@@ -3631,6 +3633,7 @@ window.I18N = {
     "about.leadKickerPill": "LEADERSHIP & CREDENTIALS",
     "about.missionKickerPill": "MISSION & POSITIONING",
     "about.missionPullQuote": "竞争基准不是其他集成商，而是 fab 的自建团队选项。我们补上这一层，并把知识资产留在你手上。",
+    "about.missionQuoteDistinct": "从 L1 设备信号到 L6 备援层，以明确 SLA 承担建设、集成与运维全程责任，并交还 100% 归档的跨厂模板。",
     "about.phase1Staff": "9",
     "about.phase2Staff": "45",
     "about.phase3Staff": "85",

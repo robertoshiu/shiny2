@@ -118,7 +118,15 @@
     <!-- ===================== 1. PAGE HERO ===================== -->
     <section class="section sol-hero" aria-labelledby="sol-hero-title">
       <div class="wrap">
-        <div class="sol-hero__copy reveal" style="--i:0">
+        <div class="sol-hero__copy reveal" style="position:relative;">
+          <!-- Ring-focus echo: single instance, anchored at right-center so rings bleed tastefully off the edge -->
+          <div class="ring-focus p-solutions__hero-ring" aria-hidden="true"
+               style="--rf-r1:400px;--rf-r2:280px;--rf-r3:170px;">
+            <span class="ring-focus__ring ring-focus__ring--1"></span>
+            <span class="ring-focus__ring ring-focus__ring--2"></span>
+            <span class="ring-focus__ring ring-focus__ring--3"></span>
+          </div>
+
           <span class="kicker" data-i18n="sol.heroKicker">
             <span class="dot" aria-hidden="true"></span>
             解決方案 · 六層全棧
@@ -131,7 +139,7 @@
           </p>
 
           <div class="sol-hero__cta">
-            <a class="btn--primary" href="#sol-blocks" data-i18n="sol.ctaExplore">探索解決方案</a>
+            <a class="btn--primary" href="#sol-framework" data-i18n="sol.ctaExplore">探索解決方案</a>
             <a class="btn--ghost" href="contact.html" data-i18n="cta.plan">
               預約諮詢
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -154,67 +162,74 @@
           </div>
         </header>
 
-        <!-- Framework rows — 6 layers, each: index + problem + scope + outcome tag -->
-        <ol class="sol-fw" role="list" aria-label="六層架構解決框架">
+        <!-- Framework: six-layer stack diagram (.layer-stack Foundation component §6.15) -->
+        <!-- L6 at top (cap), descending to L1; L1–L3 bracketed as equipment-data plane -->
+        <ol class="layer-stack reveal" aria-label="六層架構解決框架">
 
-          <li class="card card--heavy sol-fw__row reveal" style="--i:0">
-            <span class="sol-fw__index mono" aria-hidden="true">L1</span>
-            <div class="sol-fw__body">
-              <h3 class="sol-fw__name" data-i18n="sol.fwL1Name">輸入層 / INPUT</h3>
-              <p class="sol-fw__problem" data-i18n="sol.fwL1Problem">問題：異質機台協議分歧，訊號孤立，無法統一進入數據管道。</p>
-              <p class="sol-fw__scope" data-i18n="sol.fwL1Scope">範圍：8 大工藝機台 SECS-GEM / GEM300 接入；OPC UA 廠務；EAP 設備自動化；邊緣預處理節點。</p>
-            </div>
-            <span class="sol-fw__tag" data-i18n="sol.fwL1Outcome">協議統一輸出</span>
+          <!-- L6 — top of stack, capped -->
+          <li class="layer-stack__row layer-stack__row--cap" style="--ls-depth:6">
+            <span class="layer-stack__idx">L6</span>
+            <span class="layer-stack__name" data-i18n="sol.fwL6Name">備援層 / RESILIENCE</span>
+            <span class="layer-stack__desc">
+              <strong data-i18n="sol.fwL6Outcome">RTO ≤ 4hr 業務連續</strong>
+              &ensp;—&ensp;<span data-i18n="sol.fwL6Problem">問題：晶圓廠停機成本極高，單點故障或區域性災難可能造成不可逆產線損失，業務連續性需要架構級保障而非事後補救。</span>
+              &ensp;<span data-i18n="sol.fwL6Scope">範圍：溫備援跨區域架構；異步複製與 SD-WAN 雙 ISP；2 × HGX B300 關鍵推理備援；DR 季度演練納入治理閉環；RTO ≤ 4hr / RPO ≤ 15min。</span>
+            </span>
           </li>
 
-          <li class="card card--heavy sol-fw__row reveal" style="--i:1">
-            <span class="sol-fw__index mono" aria-hidden="true">L2</span>
-            <div class="sol-fw__body">
-              <h3 class="sol-fw__name" data-i18n="sol.fwL2Name">數據層 / DATA</h3>
-              <p class="sol-fw__problem" data-i18n="sol.fwL2Problem">問題：高頻設備波形數據量大、時序複雜，傳統資料庫無法支撐 AI 特徵工程與 EDA 分析。</p>
-              <p class="sol-fw__scope" data-i18n="sol.fwL2Scope">範圍：Historian 時序歸檔；Lakehouse EDA 高頻採集；NVMe 數據湖；數據治理與存取控制。</p>
-            </div>
-            <span class="sol-fw__tag" data-i18n="sol.fwL2Outcome">NVMe 結構化數據湖</span>
+          <!-- L5 -->
+          <li class="layer-stack__row" style="--ls-depth:5">
+            <span class="layer-stack__idx">L5</span>
+            <span class="layer-stack__name" data-i18n="sol.fwL5Name">治理層 / GOVERNANCE</span>
+            <span class="layer-stack__desc">
+              <strong data-i18n="sol.fwL5Outcome">IEC 62443 雙域合規</strong>
+              &ensp;—&ensp;<span data-i18n="sol.fwL5Problem">問題：OT 與 IT 網絡邊界模糊，合規要求多軌並行，APT 攻擊與內部威脅難以統一可視化與響應。</span>
+              &ensp;<span data-i18n="sol.fwL5Scope">範圍：CCC 中控台全廠事件整合；SOC 24×7 SIEM/SOAR 驅動；OT 入侵偵測與資產可視化；IEC 62443 / SEMI E187 / 等保 2.0 三級合規底座。</span>
+            </span>
           </li>
 
-          <li class="card card--heavy sol-fw__row reveal" style="--i:2">
-            <span class="sol-fw__index mono" aria-hidden="true">L3</span>
-            <div class="sol-fw__body">
-              <h3 class="sol-fw__name" data-i18n="sol.fwL3Name">算力層 / COMPUTE</h3>
-              <p class="sol-fw__problem" data-i18n="sol.fwL3Problem">問題：AI 訓練與即時推理需要超算級算力，普通伺服器集群無法支撐 Digital Twin 與 Agentic RAG 同時運行。</p>
-              <p class="sol-fw__scope" data-i18n="sol.fwL3Scope">範圍：3 × GB300 NVL72（液冷）AI Fabric；4 × HGX B300 邊緣推理；Quantum-X800 800Gb/s XDR 全互聯；Spectrum-X SN5600 東西向網。</p>
-            </div>
-            <span class="sol-fw__tag" data-i18n="sol.fwL3Outcome">AI Fabric 決策算力</span>
+          <!-- L4 -->
+          <li class="layer-stack__row" style="--ls-depth:4">
+            <span class="layer-stack__idx">L4</span>
+            <span class="layer-stack__name" data-i18n="sol.fwL4Name">應用層 / APPLICATION</span>
+            <span class="layer-stack__desc">
+              <strong data-i18n="sol.fwL4Outcome">HVM MES 自動決策</strong>
+              &ensp;—&ensp;<span data-i18n="sol.fwL4Problem">問題：製程知識分散在人腦與 Excel，機台異常後靠工程師人工研判，決策閉環耗時長且無法規模化。</span>
+              &ensp;<span data-i18n="sol.fwL4Scope">範圍：高量產 MES 平台（FAB300）MES 核心；Agentic RAG / LLM 自主推理；NVIDIA Omniverse Digital Twin；ECR / ECO 工程變更管理。</span>
+            </span>
           </li>
 
-          <li class="card card--heavy sol-fw__row reveal" style="--i:3">
-            <span class="sol-fw__index mono" aria-hidden="true">L4</span>
-            <div class="sol-fw__body">
-              <h3 class="sol-fw__name" data-i18n="sol.fwL4Name">應用層 / APPLICATION</h3>
-              <p class="sol-fw__problem" data-i18n="sol.fwL4Problem">問題：製程知識分散在人腦與 Excel，機台異常後靠工程師人工研判，決策閉環耗時長且無法規模化。</p>
-              <p class="sol-fw__scope" data-i18n="sol.fwL4Scope">範圍：高量產 MES 平台（FAB300）MES 核心；Agentic RAG / LLM 自主推理；NVIDIA Omniverse Digital Twin；ECR / ECO 工程變更管理。</p>
-            </div>
-            <span class="sol-fw__tag" data-i18n="sol.fwL4Outcome">HVM MES 自動決策</span>
+          <!-- L3 — begins equipment-data plane bracket -->
+          <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:3">
+            <span class="layer-stack__idx">L3</span>
+            <span class="layer-stack__name" data-i18n="sol.fwL3Name">算力層 / COMPUTE</span>
+            <span class="layer-stack__desc">
+              <strong data-i18n="sol.fwL3Outcome">AI Fabric 決策算力</strong>
+              &ensp;—&ensp;<span data-i18n="sol.fwL3Problem">問題：AI 訓練與即時推理需要超算級算力，普通伺服器集群無法支撐 Digital Twin 與 Agentic RAG 同時運行。</span>
+              &ensp;<span data-i18n="sol.fwL3Scope">範圍：3 × GB300 NVL72（液冷）AI Fabric；4 × HGX B300 邊緣推理；Quantum-X800 800Gb/s XDR 全互聯；Spectrum-X SN5600 東西向網。</span>
+            </span>
           </li>
 
-          <li class="card card--heavy sol-fw__row reveal" style="--i:4">
-            <span class="sol-fw__index mono" aria-hidden="true">L5</span>
-            <div class="sol-fw__body">
-              <h3 class="sol-fw__name" data-i18n="sol.fwL5Name">治理層 / GOVERNANCE</h3>
-              <p class="sol-fw__problem" data-i18n="sol.fwL5Problem">問題：OT 與 IT 網絡邊界模糊，合規要求多軌並行，APT 攻擊與內部威脅難以統一可視化與響應。</p>
-              <p class="sol-fw__scope" data-i18n="sol.fwL5Scope">範圍：CCC 中控台全廠事件整合；SOC 24×7 SIEM/SOAR 驅動；OT 入侵偵測與資產可視化；IEC 62443 / SEMI E187 / 等保 2.0 三級合規底座。</p>
-            </div>
-            <span class="sol-fw__tag" data-i18n="sol.fwL5Outcome">IEC 62443 雙域合規</span>
+          <!-- L2 — equipment-data plane -->
+          <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:2">
+            <span class="layer-stack__idx">L2</span>
+            <span class="layer-stack__name" data-i18n="sol.fwL2Name">數據層 / DATA</span>
+            <span class="layer-stack__desc">
+              <strong data-i18n="sol.fwL2Outcome">NVMe 結構化數據湖</strong>
+              &ensp;—&ensp;<span data-i18n="sol.fwL2Problem">問題：高頻設備波形數據量大、時序複雜，傳統資料庫無法支撐 AI 特徵工程與 EDA 分析。</span>
+              &ensp;<span data-i18n="sol.fwL2Scope">範圍：Historian 時序歸檔；Lakehouse EDA 高頻採集；NVMe 數據湖；數據治理與存取控制。</span>
+            </span>
           </li>
 
-          <li class="card card--heavy sol-fw__row reveal" style="--i:5">
-            <span class="sol-fw__index mono" aria-hidden="true">L6</span>
-            <div class="sol-fw__body">
-              <h3 class="sol-fw__name" data-i18n="sol.fwL6Name">備援層 / RESILIENCE</h3>
-              <p class="sol-fw__problem" data-i18n="sol.fwL6Problem">問題：晶圓廠停機成本極高，單點故障或區域性災難可能造成不可逆產線損失，業務連續性需要架構級保障而非事後補救。</p>
-              <p class="sol-fw__scope" data-i18n="sol.fwL6Scope">範圍：溫備援跨區域架構；異步複製與 SD-WAN 雙 ISP；2 × HGX B300 關鍵推理備援；DR 季度演練納入治理閉環；RTO ≤ 4hr / RPO ≤ 15min。</p>
-            </div>
-            <span class="sol-fw__tag sol-fw__tag--accent" data-i18n="sol.fwL6Outcome">RTO ≤ 4hr 業務連續</span>
+          <!-- L1 — bottom of equipment-data plane bracket -->
+          <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:1">
+            <span class="layer-stack__idx">L1</span>
+            <span class="layer-stack__name" data-i18n="sol.fwL1Name">輸入層 / INPUT</span>
+            <span class="layer-stack__desc">
+              <strong data-i18n="sol.fwL1Outcome">協議統一輸出</strong>
+              &ensp;—&ensp;<span data-i18n="sol.fwL1Problem">問題：異質機台協議分歧，訊號孤立，無法統一進入數據管道。</span>
+              &ensp;<span data-i18n="sol.fwL1Scope">範圍：8 大工藝機台 SECS-GEM / GEM300 接入；OPC UA 廠務；EAP 設備自動化；邊緣預處理節點。</span>
+            </span>
           </li>
 
         </ol>
@@ -236,7 +251,7 @@
 
         <div class="sol-sla" role="list" aria-label="SLA 承諾指標">
 
-          <div class="card card--heavy sol-sla__cell reveal" role="listitem" style="--i:0">
+          <div class="card card--heavy sol-sla__cell reveal" role="listitem">
             <span class="sol-sla__num num">≤ 4<small>hr</small></span>
             <span class="sol-sla__label" data-i18n="sol.slaRTOLabel">DR RTO</span>
             <span class="sol-sla__sub mono" data-i18n="sol.slaRTOSub">關鍵系統 · 溫備援跨區域</span>
@@ -290,7 +305,7 @@
         <div class="sol-own" role="list" aria-label="自建 vs 顯藝科技直接交付">
 
           <!-- Card A: in-house build -->
-          <article class="card card--heavy sol-own__card reveal" style="--i:0" role="listitem">
+          <article class="card card--heavy sol-own__card reveal" role="listitem">
             <p class="sol-own__en mono" data-i18n="sol.ownInhouseEn">IN-HOUSE BUILD</p>
             <h3 class="sol-own__title" data-i18n="sol.ownInhouseTitle">晶圓廠自建團隊</h3>
             <ul class="sol-own__list sol-own__list--con">
@@ -302,6 +317,8 @@
 
           <!-- Card B: ShinyLogic delivery -->
           <article class="card card--heavy sol-own__card sol-own__card--us reveal" style="--i:1" role="listitem">
+            <!-- "知識資產 100% 歸檔" promoted to bold leading line (build-vs-buy decisive) -->
+            <span class="sol-tag sol-tag--accent sol-own__tag" data-i18n="sol.ownUsTag">知識資產 100% 歸檔</span>
             <p class="sol-own__en mono" data-i18n="sol.ownUsEn">SHINYLOGIC · DIRECT DELIVERY</p>
             <h3 class="sol-own__title" data-i18n="sol.ownUsTitle">顯藝科技直接交付</h3>
             <ul class="sol-own__list sol-own__list--pro">
@@ -309,7 +326,6 @@
               <li data-i18n="sol.ownUs2">擁有可複製交付模板，是消除進度不確定性最直接的方式 — 我們是承擔者，不是分包商。</li>
               <li data-i18n="sol.ownUs3">完工後將跨廠複製就緒的整合模板 100% 歸檔移交給您（配置基線、接口規範、Gate 文件、SLA 框架），供下一座晶圓廠複用，無鎖定。</li>
             </ul>
-            <span class="sol-tag sol-tag--accent sol-own__tag" data-i18n="sol.ownUsTag">知識資產 100% 歸檔</span>
           </article>
 
         </div>
@@ -330,7 +346,7 @@
         <div class="sol-blocks" role="list" aria-label="六大解決方案詳解">
 
           <!-- SOL-A: AI 算力與儲存 -->
-          <article class="card card--heavy sol-block reveal" style="--i:0" role="listitem" aria-labelledby="sol-block-ai">
+          <article class="card card--heavy sol-block reveal" role="listitem" aria-labelledby="sol-block-ai">
             <header class="sol-block__head">
               <div class="sol-block__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -589,22 +605,17 @@
     </section>
 
     <!-- ===================== 6. CONTACT CTA ===================== -->
+    <!-- Shared .cta-concentric Foundation component (§6.15) — replaces bespoke .sol-cta -->
     <section id="contact-cta" class="section" aria-labelledby="contact-cta-title">
       <div class="wrap">
-        <div class="card card--accent sol-cta rim reveal">
-          <div class="sol-cta__inner">
+        <section class="card--accent cta-concentric reveal">
+          <div class="cta-concentric__inner">
             <span class="kicker" data-i18n="sol.ctaBandKicker"><span class="dot" aria-hidden="true"></span>ENGAGE · 直接交付晶圓廠</span>
             <h2 id="contact-cta-title" data-i18n-html="sol.ctaBandTitle">為您的晶圓廠交付並承擔<span class="em">全棧責任</span></h2>
             <p data-i18n="sol.ctaBandText">顯藝科技直接為您的晶圓廠承擔 IT/OT+AI 全棧的建置、整合與維運責任 — 六層架構、合規底座、異地備援與 100% 歸檔模板，以合約 SLA 為後盾直接交付。</p>
-            <div class="sol-cta__btns">
+            <div class="cta-concentric__btns">
               <a class="btn--primary btn--lg" href="contact.html" data-i18n="cta.plan">預約諮詢</a>
-              <a class="btn--ghost" href="case-studies.html" data-i18n="sol.ctaCaseStudy">
-                查看 FAB300 方法論
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4"/>
-                </svg>
-              </a>
-              <a class="btn--ghost" href="mailto:hello@shinylogic.tech">
+              <a class="btn--ghost" href="contact.html">
                 hello@shinylogic.tech
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4"/>
@@ -612,7 +623,7 @@
               </a>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
 

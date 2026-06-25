@@ -217,10 +217,10 @@
         requestAnimationFrame(function () {
           card.classList.add('is-settled');
 
-          // Trigger foot count-up after row cascade ends (~580ms)
+          // Trigger foot count-up after row cascade ends (~715ms total: last row at 395ms + 320ms)
           var sc = card.querySelector('.settle-count');
           if (sc) {
-            setTimeout(function () { animateCounter(sc); }, 580);
+            setTimeout(function () { animateCounter(sc); }, 720);
           }
 
           // On band animationend: restore natural state
@@ -254,45 +254,78 @@
 
   /* -----------------------------------------------------------------------
      Phase 2: Wafer dot-grid builder (顆影)
-     Builds 256 cells (248 filled, 8 open) once into .wafer-grid.
-     Assigns wave classes wv-0..wv-7 (2 rows per wave = 32 cells each).
-     CSS plays the wave cascade when .is-animating + intersection.
+     Builds an 18×18 = 324-cell grid. The 256 cells nearest the center
+     form the visible wafer disc; the 68 outer/corner cells get .wd--void
+     (visibility:hidden, still occupies grid tracks so silhouette is round).
+     Of the 256 disc cells: nearest 248 = filled (.is-on), outer 8 = open rings.
+     Wave classes wv-0..wv-7 assigned by distance band (≤8 bands) among
+     visible cells only. CSS plays the wave cascade when .is-animating.
   ----------------------------------------------------------------------- */
   function initWaferGrid() {
-    var container = document.querySelector('.p-home .wafer-grid');
-    if (!container) return;
+    var grids = document.querySelectorAll('.wafer-grid');
+    if (!grids.length) return;
 
-    var TOTAL = 256, FILLED = 248;
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < TOTAL; i++) {
-      var dot = document.createElement('i');
-      dot.className = 'wd';
-      if (i < FILLED) dot.classList.add('is-on');
-      var rowIdx = Math.floor(i / 16);
-      var wave = Math.min(Math.floor(rowIdx / 2), 7);
-      dot.classList.add('wv-' + wave);
-      frag.appendChild(dot);
+    var COLS = 20, ROWS = 20;           // grid larger than the disc so corners are truly dropped → round wafer
+    var TOTAL_CELLS = COLS * ROWS;      // 400
+    var DISC_SIZE = 256;                // visible wafer dies (nearest 256 → genuine circle, 144 corner cells voided)
+    var FILLED = 248;                   // filled (is-on) dies; outer 8 = open rings
+    var cx = (COLS - 1) / 2;           // 9.5
+    var cy = (ROWS - 1) / 2;           // 9.5
+
+    // Build distance list for all cells (shared across all grid instances)
+    var cells = [];
+    for (var idx = 0; idx < TOTAL_CELLS; idx++) {
+      var col = idx % COLS;
+      var row = Math.floor(idx / COLS);
+      var dx = col - cx;
+      var dy = row - cy;
+      cells.push({ idx: idx, dist: Math.sqrt(dx * dx + dy * dy), row: row });
     }
-    container.appendChild(frag);
 
-    if (reduceMotion) return;
+    // Sort by distance to find which 256 are nearest (= disc)
+    var sorted = cells.slice().sort(function (a, b) { return a.dist - b.dist; });
+    var discSet = {};
+    for (var k = 0; k < DISC_SIZE; k++) { discSet[sorted[k].idx] = k; }
 
-    container.classList.add('is-animating');
-
-    var wrap = container.closest('.wafer-grid-wrap');
-    if (!wrap) return;
-
-    var wio = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          obs.unobserve(wrap);
-          setTimeout(function () {
-            container.classList.remove('is-animating');
-          }, 700);
+    grids.forEach(function (container) {
+      // Among disc: nearest FILLED are .is-on; the outer 8 are open rings
+      // Wave assignment: divide DISC_SIZE into 8 equal bands of 32 each
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < TOTAL_CELLS; i++) {
+        var dot = document.createElement('i');
+        dot.className = 'wd';
+        if (i in discSet) {
+          var rankInDisc = discSet[i]; // 0 = nearest, 255 = outermost visible
+          if (rankInDisc < FILLED) dot.classList.add('is-on');
+          var wave = Math.min(Math.floor(rankInDisc / 32), 7);
+          dot.classList.add('wv-' + wave);
+        } else {
+          dot.classList.add('wd--void');
         }
-      });
-    }, { threshold: 0.15 });
-    wio.observe(wrap);
+        frag.appendChild(dot);
+      }
+      container.appendChild(frag);
+
+      if (reduceMotion) return;
+
+      var wrap = container.closest('.wafer-grid-wrap');
+      if (!wrap) return;
+
+      var wio = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            obs.unobserve(entry.target);
+            var grid = entry.target.querySelector('.wafer-grid');
+            if (!grid) return;
+            grid.classList.add('is-animating');
+            setTimeout(function () {
+              grid.classList.remove('is-animating');
+            }, 700);
+          }
+        });
+      }, { threshold: 0.15 });
+      wio.observe(wrap);
+    });
   }
 
   /* -----------------------------------------------------------------------

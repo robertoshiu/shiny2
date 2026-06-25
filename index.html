@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant" class="p-home">
 <head>
   <meta charset="utf-8">
@@ -59,7 +59,7 @@
 
       <!-- brand: logo mark (logo.png, §7.1) + wordmark -->
       <a class="brand" href="index.html" aria-label="顯藝科技 ShinyLogic 首頁" data-i18n-attr="aria-label:nav.ariaHome">
-        <img class="brand__logo" src="logo.png" alt="顯藝科技 ShinyLogic" width="28" height="28" decoding="async">
+        <img class="brand__logo" src="logo.png" alt="顯藝科技 ShinyLogic" width="38" height="38" decoding="async">
         <span class="brand__col">
           <span class="brand__en">SHINYLOGIC</span>
           <span class="brand__tc">顯藝科技</span>
@@ -437,7 +437,7 @@
           <div class="wafer-grid-wrap reveal" aria-label="248/256 GPU 配置示意" role="img">
             <!-- concentric hairline ring — stroke-draws on reveal -->
             <svg class="wafer-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-              <circle class="wafer-ring__circle" cx="100" cy="100" r="90"
+              <circle class="wafer-ring__circle" cx="100" cy="100" r="72"
                       stroke="#3b82c4" stroke-width="1"/>
             </svg>
             <!-- dots built by JS; noscript hides this wrap -->
@@ -555,21 +555,106 @@
           </div>
         </header>
 
-        <!-- Phase 2: engineering gate rail — continuous hairline + 8 tick nodes -->
-        <div class="delivery-label mono" aria-hidden="true">四階段交付 · 八道 GATE</div>
-        <div class="gate-rail" aria-hidden="true">
-          <div class="gate-rail__track"></div>
-          <!-- Gate positions proportional to 22 months total: G1=M3 G2=M6 G3=M9 G4=M12 G5=M15 G6=M17 G7=M21 G8=M22 -->
-          <span class="gate-tick" style="left:13.6%" title="Gate 1 · M3"></span>
-          <span class="gate-tick" style="left:27.3%" title="Gate 2 · M6"></span>
-          <span class="gate-tick" style="left:40.9%" title="Gate 3 · M9"></span>
-          <span class="gate-tick" style="left:54.5%" title="Gate 4 · M12"></span>
-          <span class="gate-tick" style="left:68.2%" title="Gate 5 · M15"></span>
-          <span class="gate-tick" style="left:77.3%" title="Gate 6 · M17"></span>
-          <span class="gate-tick" style="left:95.5%" title="Gate 7 · M21"></span>
-          <span class="gate-tick" style="left:100%" title="Gate 8 · M22+"></span>
-        </div>
+        <!-- DESKTOP: continuous engineering timeline axis (≥769px) -->
+        <!-- MOBILE: falls back to stacked phase cards below -->
+        <div class="timeline-wrap" aria-label="四階段交付時間軸" role="img">
 
+          <!-- Continuous rail + phase segments + gate ticks + month markers -->
+          <div class="timeline-axis" aria-hidden="true">
+            <!-- 1px hairline rail -->
+            <div class="timeline-rail"></div>
+
+            <!-- Month-scale markers at bottom of axis -->
+            <span class="tm-marker" style="left:0%">M1</span>
+            <span class="tm-marker" style="left:27.3%">M6</span>
+            <span class="tm-marker" style="left:68.2%">M15</span>
+            <span class="tm-marker" style="left:95.5%">M21</span>
+            <span class="tm-marker" style="left:100%">M22+</span>
+
+            <!-- 4 phase segments: proportional left/width over 22-month span -->
+            <!-- 建廠 M1-6: 0–27.3% | 裝機 M7-15: 27.3–68.2% | 試產 M16-21: 68.2–95.5% | 量產 M22+: 95.5–100% -->
+            <div class="tl-seg tl-seg--1" style="left:0%;width:27.3%">
+              <span class="tl-seg__label">
+                <span class="tl-seg__name" data-i18n="home.deliveryP1Name">建廠期</span>
+                <span class="tl-seg__period">M1–6</span>
+              </span>
+            </div>
+            <div class="tl-seg tl-seg--2" style="left:27.3%;width:40.9%">
+              <span class="tl-seg__label">
+                <span class="tl-seg__name" data-i18n="home.deliveryP2Name">裝機期</span>
+                <span class="tl-seg__period">M7–15</span>
+              </span>
+            </div>
+            <div class="tl-seg tl-seg--3" style="left:68.2%;width:27.3%">
+              <span class="tl-seg__label">
+                <span class="tl-seg__name" data-i18n="home.deliveryP3Name">試產期</span>
+                <span class="tl-seg__period">M16–21</span>
+              </span>
+            </div>
+            <!-- 量産: short segment with open-ended arrow marker -->
+            <div class="tl-seg tl-seg--4 tl-seg--open" style="left:95.5%;width:4.5%">
+              <span class="tl-seg__arrow" aria-hidden="true">▸</span>
+              <span class="tl-seg__label">
+                <span class="tl-seg__name" data-i18n="home.deliveryP4Name">量產期</span>
+                <span class="tl-seg__period">M22+</span>
+              </span>
+            </div>
+
+            <!-- 8 gate ticks at their true proportional positions (reusing existing left% values) -->
+            <!-- G1=M3=13.6% G2=M6=27.3% G3=M9=40.9% G4=M12=54.5% G5=M15=68.2% G6=M17=77.3% G7=M21=95.5% G8=M22=100% -->
+            <span class="tl-gate" style="left:13.6%" title="Gate 1 · M3"><span class="tl-gate__lbl">G1</span></span>
+            <span class="tl-gate" style="left:27.3%" title="Gate 2 · M6"><span class="tl-gate__lbl">G2</span></span>
+            <span class="tl-gate" style="left:40.9%" title="Gate 3 · M9"><span class="tl-gate__lbl">G3</span></span>
+            <span class="tl-gate" style="left:54.5%" title="Gate 4 · M12"><span class="tl-gate__lbl">G4</span></span>
+            <span class="tl-gate" style="left:68.2%" title="Gate 5 · M15"><span class="tl-gate__lbl">G5</span></span>
+            <span class="tl-gate" style="left:77.3%" title="Gate 6 · M17"><span class="tl-gate__lbl">G6</span></span>
+            <span class="tl-gate" style="left:95.5%" title="Gate 7 · M21"><span class="tl-gate__lbl">G7</span></span>
+            <span class="tl-gate" style="left:100%" title="Gate 8 · M22+"><span class="tl-gate__lbl">G8</span></span>
+          </div>
+
+          <!-- Phase detail rows — flex proportional, aligned under each segment -->
+          <div class="timeline-details" aria-hidden="true">
+
+            <div class="tl-detail">
+              <p class="tl-detail__gate">GATE 1–2</p>
+              <ul class="tl-detail__list">
+                <li>機房土建 &amp; 供電</li>
+                <li>液冷管路施工</li>
+                <li>消防安防佈設</li>
+              </ul>
+            </div>
+
+            <div class="tl-detail tl-detail--primary">
+              <p class="tl-detail__gate">GATE 3–5</p>
+              <ul class="tl-detail__list">
+                <li>GB300 NVL72 × 3 主交付</li>
+                <li>AI Fabric 聯調</li>
+                <li>MES FAB300 安裝</li>
+                <li>OT 安全部署</li>
+              </ul>
+            </div>
+
+            <div class="tl-detail">
+              <p class="tl-detail__gate">GATE 6–7</p>
+              <ul class="tl-detail__list">
+                <li>全系統整合測試</li>
+                <li>DR 首輪演練</li>
+                <li>良率爬坡驗收</li>
+              </ul>
+            </div>
+
+            <div class="tl-detail">
+              <p class="tl-detail__gate">GATE 8</p>
+              <ul class="tl-detail__list">
+                <li>HVM 量產爬坡</li>
+                <li>SLO ≥ 95%</li>
+              </ul>
+            </div>
+
+          </div>
+        </div><!-- /.timeline-wrap -->
+
+        <!-- MOBILE FALLBACK: stacked phase cards (shown only at ≤768px) -->
         <div class="delivery-phases" role="list">
 
           <article class="phase-card" role="listitem">

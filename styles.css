@@ -240,19 +240,19 @@ header, main, footer { position: relative; z-index: 1; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
   flex-shrink: 0;
   min-height: 44px;
 }
 .brand__glyph { flex-shrink: 0; }
 .brand__logo {
-  width: 28px;
-  height: 28px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   flex: 0 0 auto;
   display: block;
 }
-@media (max-width: 768px) { .brand__logo { width: 26px; height: 26px; } }
+@media (max-width: 768px) { .brand__logo { width: 34px; height: 34px; } }
 .brand__col { display: flex; flex-direction: column; gap: 1px; }
 .brand__en {
   font: 800 12.5px/1 var(--font-display);
@@ -864,7 +864,7 @@ header, main, footer { position: relative; z-index: 1; }
   .p-home .stack-card.is-before-settle.rim::before { opacity: .7 !important; }
   .p-home .stack-card.is-settled .layer { opacity: 1 !important; transform: none !important; }
   .p-home .stack-card.is-settled .card-foot::before { display: none !important; }
-  .p-home .stack-card.is-settled.rim::before { opacity: .7 !important; animation: none !important; }
+  .p-home .stack-card.is-settled.rim::before { opacity: .8 !important; animation: none !important; }
   /* Phase 2 wafer grid: show final state immediately */
   .p-home .wafer-grid.is-animating .wd { opacity: 1 !important; transform: scale(1) !important; animation: none !important; }
   .p-home .wafer-ring__circle { stroke-dashoffset: 0 !important; transition: none !important; }
@@ -1063,18 +1063,7 @@ header, main, footer { position: relative; z-index: 1; }
 }
 @media (max-width: 768px) { .p-home .mes-body { grid-template-columns: 1fr; } }
 
-/* delivery strip */
-.p-home .delivery-phases {
-  display: grid;
-  grid-template-columns: 19fr 37fr 25fr 13fr;
-  gap: var(--s-3);
-}
-@media (max-width: 768px) {
-  .p-home .delivery-phases { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 480px) {
-  .p-home .delivery-phases { grid-template-columns: 1fr; }
-}
+/* delivery phase cards (mobile fallback — show/hide controlled in the timeline block below) */
 .p-home .phase-card {
   background: var(--glass);
   border: 1px solid var(--glass-stroke);
@@ -1227,8 +1216,15 @@ header, main, footer { position: relative; z-index: 1; }
   position: absolute;
   inset-inline: 0;
   top: 0;
-  height: 14%;
-  background: linear-gradient(180deg, transparent 0%, rgba(123,168,216,.34) 50%, transparent 100%);
+  height: 18%;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(123,168,216,.22) 18%,
+    rgba(255,255,255,.52) 40%,
+    rgba(123,168,216,.60) 50%,
+    rgba(255,255,255,.52) 60%,
+    rgba(123,168,216,.22) 82%,
+    transparent 100%);
   pointer-events: none;
   z-index: 2;
   opacity: 0;
@@ -1240,7 +1236,7 @@ header, main, footer { position: relative; z-index: 1; }
 }
 .p-home .stack-card.is-before-settle .layer {
   opacity: 0;
-  transform: translateY(0.5px);
+  transform: translateY(9px);
 }
 .p-home .stack-card.is-before-settle .card-foot {
   border-top-color: transparent;
@@ -1251,13 +1247,13 @@ header, main, footer { position: relative; z-index: 1; }
 
 /* Animation keyframes — transform/opacity only */
 @keyframes settle-sweep {
-  0%   { transform: translateY(-14%); opacity: 0; }
-  12%  { opacity: 1; }
+  0%   { transform: translateY(-18%); opacity: 0; }
+  10%  { opacity: 1; }
   88%  { opacity: 1; }
-  100% { transform: translateY(114%); opacity: 0; }
+  100% { transform: translateY(118%); opacity: 0; }
 }
 @keyframes settle-row {
-  from { opacity: 0; transform: translateY(0.5px); }
+  from { opacity: 0; transform: translateY(9px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes settle-foot-line {
@@ -1266,25 +1262,25 @@ header, main, footer { position: relative; z-index: 1; }
 }
 @keyframes settle-rim {
   from { opacity: 0; }
-  to   { opacity: .7; }
+  to   { opacity: .8; }
 }
 
 /* Active animations when JS adds .is-settled */
 .p-home .stack-card.is-settled .settle-band {
   display: block;
-  animation: settle-sweep 1100ms cubic-bezier(.16,1,.3,1) forwards;
+  animation: settle-sweep 1300ms cubic-bezier(.16,1,.3,1) forwards;
 }
 .p-home .stack-card.is-settled .layer:nth-child(1) {
-  animation: settle-row 250ms cubic-bezier(.2,.7,.2,1) 120ms both;
+  animation: settle-row 320ms cubic-bezier(.16,1,.3,1) 140ms both;
 }
 .p-home .stack-card.is-settled .layer:nth-child(2) {
-  animation: settle-row 250ms cubic-bezier(.2,.7,.2,1) 190ms both;
+  animation: settle-row 320ms cubic-bezier(.16,1,.3,1) 225ms both;
 }
 .p-home .stack-card.is-settled .layer:nth-child(3) {
-  animation: settle-row 250ms cubic-bezier(.2,.7,.2,1) 260ms both;
+  animation: settle-row 320ms cubic-bezier(.16,1,.3,1) 310ms both;
 }
 .p-home .stack-card.is-settled .layer:nth-child(4) {
-  animation: settle-row 250ms cubic-bezier(.2,.7,.2,1) 330ms both;
+  animation: settle-row 320ms cubic-bezier(.16,1,.3,1) 395ms both;
 }
 /* card-foot: hide native border-top, overlay animated ::before */
 .p-home .stack-card.is-settled .card-foot {
@@ -1298,11 +1294,11 @@ header, main, footer { position: relative; z-index: 1; }
   height: 1px;
   background: var(--hair);
   transform-origin: left;
-  animation: settle-foot-line 300ms cubic-bezier(.2,.7,.2,1) 760ms both;
+  animation: settle-foot-line 300ms cubic-bezier(.2,.7,.2,1) 880ms both;
 }
 /* rim opacity: only plays when .is-settled is present */
 .p-home .stack-card.is-settled.rim::before {
-  animation: settle-rim 200ms cubic-bezier(.16,1,.3,1) 900ms both;
+  animation: settle-rim 220ms cubic-bezier(.16,1,.3,1) 1040ms both;
 }
 
 /* ============================================================= */
@@ -1323,6 +1319,7 @@ header, main, footer { position: relative; z-index: 1; }
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%; /* definite width: auto margins below would otherwise shrink-wrap this grid item to its min-content, collapsing the dot field */
   aspect-ratio: 1;
   max-width: 340px;
   margin: 0 auto;
@@ -1337,8 +1334,8 @@ header, main, footer { position: relative; z-index: 1; }
 }
 .p-home .wafer-ring__circle {
   stroke: var(--cool); /* CSS owns the color — var() does not resolve in the SVG attribute */
-  stroke-dasharray: 565; /* 2π×90 ≈ 565 */
-  stroke-dashoffset: 565;
+  stroke-dasharray: 452; /* 2π×72 ≈ 452 */
+  stroke-dashoffset: 452;
   transition: none;
 }
 /* Stroke draws on reveal (.is-in added by existing IO) */
@@ -1347,14 +1344,14 @@ header, main, footer { position: relative; z-index: 1; }
   transition: stroke-dashoffset 600ms cubic-bezier(.16,1,.3,1) 100ms;
 }
 
-/* Dot grid — 16×16 layout */
+/* Dot grid — 20×20 layout (256-cell disc carved from 400; corners voided → round wafer) */
 .p-home .wafer-grid {
   display: grid;
-  grid-template-columns: repeat(16,1fr);
+  grid-template-columns: repeat(20,1fr);
   gap: 3px;
   padding: 14%;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1;
   position: relative;
   z-index: 1;
 }
@@ -1374,10 +1371,20 @@ header, main, footer { position: relative; z-index: 1; }
   border-color: var(--cool-deep);
 }
 
+/* Void cells: corners outside the disc — hidden but hold grid space */
+.p-home .wafer-grid .wd--void {
+  visibility: hidden;
+}
+
 /* Pre-animate state: JS adds .is-animating before intersection */
 .p-home .wafer-grid.is-animating .wd {
   opacity: 0;
   transform: scale(.6);
+}
+/* Void cells don't animate — keep them hidden/invisible during wave */
+.p-home .wafer-grid.is-animating .wd--void {
+  animation: none;
+  opacity: 0;
 }
 
 /* Wafer dot reveal keyframe */
@@ -1427,44 +1434,186 @@ header, main, footer { position: relative; z-index: 1; }
 }
 
 /* ============================================================= */
-/* === Phase 2: delivery gate rail === */
+/* === Phase 2: delivery continuous timeline axis === */
 /* ============================================================= */
 
-.p-home .delivery-label {
+/* Timeline wrap — desktop only; mobile uses .delivery-phases fallback */
+.p-home .timeline-wrap {
+  display: none; /* hidden on mobile */
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: var(--s-5);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+@media (min-width: 769px) { .p-home .timeline-wrap { display: flex; } }
+
+/* Mobile: hide the timeline, show phase cards */
+.p-home .delivery-phases {
+  display: grid;
+  grid-template-columns: 19fr 37fr 25fr 13fr;
+  gap: var(--s-3);
+}
+@media (min-width: 769px) { .p-home .delivery-phases { display: none; } }
+@media (max-width: 768px) { .p-home .delivery-phases { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .p-home .delivery-phases { grid-template-columns: 1fr; } }
+
+/* Timeline axis — all layers stack in one relative container */
+/* Structure (top→bottom within .timeline-axis):
+   [0–28px]  Phase label row (name + period above the bar)
+   [28–46px] Segment bars (18px tall) — the colored phase bands on the rail
+   [46px]    Rail hairline (the continuous 1px axis)
+   [46–62px] Gate tick marks straddle the rail
+   [62–76px] Gate labels (G1–G8) below ticks
+   [76–92px] Month markers (M1, M6, M15, M21, M22+) at bottom
+*/
+.p-home .timeline-axis {
+  position: relative;
+  height: 92px;
+}
+/* hide .timeline-months — month markers are inside .timeline-axis now */
+.p-home .timeline-months { display: none; }
+
+/* 1px hairline rail */
+.p-home .timeline-rail {
+  position: absolute;
+  top: 46px;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--hair-cool);
+}
+
+/* Phase segments: 18px tall, centered on the rail at top:37px */
+.p-home .tl-seg {
+  position: absolute;
+  top: 28px;
+  height: 18px;
+  border: 1px solid var(--hair-cool);
+  box-sizing: border-box;
+  overflow: visible;
+}
+/* Color fills per phase — opaque, no backdrop-filter */
+.p-home .tl-seg--1 { background: rgba(43,106,162,.06); }
+.p-home .tl-seg--2 { background: rgba(43,106,162,.12); border-color: var(--cool); } /* primary phase */
+.p-home .tl-seg--3 { background: rgba(43,106,162,.06); }
+.p-home .tl-seg--4 { background: rgba(43,106,162,.04); border-right: none; } /* open-ended */
+
+/* Segment label — above the bar */
+.p-home .tl-seg__label {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  white-space: nowrap;
+}
+.p-home .tl-seg__name {
+  font: 600 11px/1.2 var(--font-display);
+  color: var(--ink);
+  letter-spacing: -.002em;
+}
+.p-home .tl-seg__period {
+  font: 500 var(--t-mono-tag)/1 var(--font-mono);
+  color: var(--cool-ink);
+  letter-spacing: .06em;
+}
+/* Open-ended arrow for 量産 */
+.p-home .tl-seg--open .tl-seg__label { display: none; } /* too narrow — arrow + detail row suffice */
+.p-home .tl-seg__arrow {
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 9px;
+  color: var(--cool-ink);
+  line-height: 1;
+}
+
+/* Gate tick nodes — small ring on the rail */
+.p-home .tl-gate {
+  position: absolute;
+  top: 46px;
+  transform: translate(-50%, -50%);
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--cool);
+  background: var(--bg-page);
+  display: block;
+  z-index: 2;
+}
+/* Gate label below the tick */
+.p-home .tl-gate__lbl {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 600 var(--t-mono-tag)/1 var(--font-mono);
+  letter-spacing: .06em;
+  color: var(--cool-ink);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* Month-scale markers — inside the axis, at the bottom */
+.p-home .tm-marker {
+  position: absolute;
+  top: 76px;
+  transform: translateX(-50%);
+  font: 600 var(--t-mono-tag)/1 var(--font-mono);
+  letter-spacing: .10em;
+  color: var(--ink-mute-aa);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* First and last marker alignment */
+.p-home .tm-marker:first-child { transform: none; }
+.p-home .tm-marker:last-child  { transform: translateX(-100%); }
+
+/* Phase detail rows — flex row with proportional flex-basis, aligned to axis */
+/* flex widths match segment widths: 27.3 / 40.9 / 27.3 / 4.5 */
+.p-home .timeline-details {
+  display: flex;
+  align-items: flex-start;
+  margin-top: var(--s-6);
+  border-top: 1px solid var(--hair);
+  padding-top: var(--s-4);
+}
+.p-home .tl-detail {
+  flex: 0 0 27.3%;
+  padding-right: var(--s-4);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.p-home .tl-detail:nth-child(2) { flex-basis: 40.9%; }
+.p-home .tl-detail:nth-child(4) { flex: 1 0 4.5%; padding-right: 0; }
+.p-home .tl-detail--primary .tl-detail__gate { color: var(--cool-ink); }
+.p-home .tl-detail__gate {
   font: 600 var(--t-mono-tag)/1 var(--font-mono);
   letter-spacing: .10em;
   color: var(--ink-mute-aa);
   text-transform: uppercase;
   margin-bottom: var(--s-2);
 }
-
-.p-home .gate-rail {
-  position: relative;
-  height: 24px;
-  margin-bottom: var(--s-3);
-  display: none; /* hidden on mobile */
+.p-home .tl-detail__list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
-@media (min-width: 769px) { .p-home .gate-rail { display: block; } }
-
-.p-home .gate-rail__track {
-  position: absolute;
-  top: 50%;
-  left: 0; right: 0;
-  height: 1px;
-  background: var(--hair-cool);
-  transform: translateY(-50%);
+.p-home .tl-detail__list li {
+  font: 400 var(--t-small)/1.4 var(--font-mono);
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.p-home .tl-detail__list li::before {
+  content: "· ";
+  color: var(--cool-ink);
 }
 
-.p-home .gate-tick {
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%,-50%);
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  border: 1px solid var(--cool);
-  background: var(--bg-page);
-  display: block;
-}
+/* Keep old gate-rail hidden (not used on home anymore but kept for other pages) */
+.p-home .gate-rail { display: none !important; }
+.p-home .delivery-label { display: none; }
 
 /* ===== page: about ===== */
 /* =============================================================
@@ -1649,15 +1798,15 @@ header, main, footer { position: relative; z-index: 1; }
   gap: var(--s-3);
 }
 .p-about .s-gov__icon {
-  width: 40px; height: 40px;
+  width: 48px; height: 48px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--cool-mist);
   border: 1px solid rgba(59,130,196,.2);
   color: var(--cool-ink);
   flex-shrink: 0;
 }
-.p-about .s-gov__icon svg { stroke: var(--cool-ink); }
+.p-about .s-gov__icon svg { width: 24px; height: 24px; stroke: var(--cool-ink); stroke-width: 1.6; }
 .p-about .s-gov__card-title {
   font-size: var(--t-h3);
   font-weight: 600;
@@ -1781,53 +1930,37 @@ header, main, footer { position: relative; z-index: 1; }
   margin-top: var(--s-2);
 }
 
-/* ---------- 6. CONTACT CTA (mirror of .p-home concentric-hairline motif) ---------- */
-.p-about .contact-cta {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: clamp(48px,8vw,80px) var(--s-6);
+/* ---------- 6. CONTACT CTA — .cta-concentric Foundation component (§6.15) ---------- */
+/* Old bespoke .contact-cta block removed; .cta-concentric is Foundation. */
+
+/* Hero ring-focus: anchored to right-center of hero copy — rings bleed off the right edge */
+.p-about .p-about__hero-ring {
+  inset: unset;
+  top: 50%;
+  right: -20px;
+  left: auto;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
 }
-.p-about .contact-cta::before,
-.p-about .contact-cta::after {
-  content: "";
-  position: absolute;
-  top: 50%; left: 50%;
-  border-radius: 50%;
-  border: 1px solid rgba(43,106,162,.15);
-  pointer-events: none;
-  transform: translate(-50%,-50%);
+
+/* Perf override: .cta-concentric is already opaque (#fff); confirm no blur.            */
+/* The old blurred .s-deliver__row (card--heavy with backdrop-filter) is replaced by    */
+/* the opaque .layer-stack — this RESOLVES the about backdrop-filter-budget breach.      */
+.p-about .cta-concentric {
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
-.p-about .contact-cta::before {
-  width: 440px; height: 440px;
-  border-color: rgba(43,106,162,.10);
+/* .em inside CTA h2: AA-safe gradient capped at --cool-ink */
+.p-about .cta-concentric h2 .em {
+  background: linear-gradient(120deg, var(--cool-deep) 0%, var(--cool-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.p-about .contact-cta::after {
-  width: 320px; height: 320px;
-  border-color: rgba(43,106,162,.15);
-}
-.p-about .contact-cta-inner { position: relative; z-index: 1; }
-.p-about .contact-cta h2 {
-  font-size: var(--t-h2);
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -.010em;
-  margin-top: var(--s-3);
-}
-.p-about .contact-cta p {
-  font-size: var(--t-lede);
-  color: var(--ink-soft);
-  max-width: 52ch;
-  margin: var(--s-4) auto 0;
-  line-height: 1.62;
-}
-.p-about .contact-cta-btns {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-4);
-  margin-top: var(--s-6);
-  flex-wrap: wrap;
+@supports not (background-clip: text) {
+  .p-about .cta-concentric h2 .em { color: var(--cool-deep); }
 }
 
 /* ===== page: solutions ===== */
@@ -1860,12 +1993,14 @@ header, main, footer { position: relative; z-index: 1; }
 /* --- 1. PAGE HERO (inner page; mesh is the background) --- */
 .p-solutions .sol-hero {
   padding-block: clamp(56px,9vw,104px) clamp(32px,5vw,56px);
+  overflow: hidden; /* clips ring-focus bleed cleanly */
 }
 .p-solutions .sol-hero__copy {
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
   max-width: 60ch;
+  position: relative; /* needed for .ring-focus absolute child */
 }
 .p-solutions .sol-hero h1 {
   font-size: var(--t-h1);
@@ -1873,6 +2008,36 @@ header, main, footer { position: relative; z-index: 1; }
   line-height: 1.12;
   letter-spacing: -0.015em;
   color: var(--ink);
+}
+
+/* Hero ring-focus: anchored to right-center of hero copy — rings bleed off the right edge */
+.p-solutions .p-solutions__hero-ring {
+  inset: unset;
+  top: 50%;
+  right: -160px;
+  left: auto;
+  bottom: auto;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+}
+/* Ring centers are at top:50% left:50% from .ring-focus; since it's 0×0 at right-center,
+   rings will fan out from that anchor point — outer ring (400px) bleeds ~200px off the edge. */
+
+/* Hero .em gradient — AA audit fix (§2.2):
+   The h1 .em span uses background-clip:text. At h1 display size (≥28px)
+   AA-large (3:1) is satisfied by the gradient. Cap the light stop at
+   --cool-ink (#2b6aa2, 5.0:1 on glass-strong) for sub-24px uses elsewhere.
+   Provide opaque fallback for @supports not (background-clip:text). */
+@supports not (background-clip: text) {
+  .p-solutions .sol-hero h1 .em { color: var(--cool-deep); }
+}
+/* Belt-and-suspenders: ensure gradient light stop stays ≥ --cool-ink */
+.p-solutions .sol-hero h1 .em {
+  background: linear-gradient(120deg, var(--cool-deep) 0%, var(--cool-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .p-solutions .sol-hero__lede {
   font-size: var(--t-lede);
@@ -2039,9 +2204,46 @@ header, main, footer { position: relative; z-index: 1; }
   gap: var(--s-3);
   padding: clamp(24px,3vw,32px);
 }
+
+/* In-house card: desaturated / dimmed — makes the choice visually decisive */
+.p-solutions .sol-own__card:not(.sol-own__card--us) {
+  opacity: .72;
+  filter: saturate(.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-solutions .sol-own__card:not(.sol-own__card--us) { filter: none; }
+}
+
+/* ShinyLogic card: cool rim-light, accent left-edge, elevation */
 .p-solutions .sol-own__card--us {
   border-color: var(--hair-cool);
+  border-left: 3px solid var(--cool-ink);
   box-shadow: var(--shadow-e3);
+  /* cool rim-light via existing .rim pattern inlined */
+  position: relative;
+}
+/* Rim-light gradient on the ShinyLogic card */
+.p-solutions .sol-own__card--us::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(123,168,216,.5) 0%, rgba(255,255,255,0) 36%);
+  -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+  opacity: .7;
+}
+/* Promoted leading line: "知識資產 100% 歸檔" tag sits prominently at top */
+.p-solutions .sol-own__card--us .sol-own__tag {
+  order: -1;
+  align-self: flex-start;
+  margin-top: 0;
+  margin-bottom: var(--s-2);
+  font-size: var(--t-small);
+  font-weight: 700;
 }
 .p-solutions .sol-own__en {
   font: 600 var(--t-mono-tag)/1 var(--font-mono);
@@ -2183,53 +2385,136 @@ header, main, footer { position: relative; z-index: 1; }
   padding-top: var(--s-2);
 }
 
-/* --- 6. CONTACT CTA (concentric hairline motif §7.4) --- */
-.p-solutions .sol-cta {
+/* --- 6. CONTACT CTA — replaced by .cta-concentric Foundation component --- */
+/* Perf override: .cta-concentric is already opaque (#fff); confirm no blur */
+.p-solutions .cta-concentric {
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* .em inside CTA h2: same AA-safe gradient capped at --cool-ink */
+.p-solutions .cta-concentric h2 .em {
+  background: linear-gradient(120deg, var(--cool-deep) 0%, var(--cool-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports not (background-clip: text) {
+  .p-solutions .cta-concentric h2 .em { color: var(--cool-deep); }
+}
+
+/* --- technology: wafer-grid (mirrors .p-home block; scoped to avoid cross-page bleed) --- */
+.p-technology .wafer-grid-wrap {
   position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: clamp(48px,8vw,80px) var(--s-6);
-}
-.p-solutions .sol-cta::before,
-.p-solutions .sol-cta::after {
-  content: "";
-  position: absolute;
-  top: 50%; left: 50%;
-  border-radius: 50%;
-  border: 1px solid rgba(43,106,162,.15);
-  pointer-events: none;
-  transform: translate(-50%,-50%);
-}
-.p-solutions .sol-cta::before {
-  width: 440px; height: 440px;
-  border-color: rgba(43,106,162,.10);
-}
-.p-solutions .sol-cta::after {
-  width: 320px; height: 320px;
-  border-color: rgba(43,106,162,.15);
-}
-.p-solutions .sol-cta__inner { position: relative; z-index: 1; }
-.p-solutions .sol-cta h2 {
-  font-size: var(--t-h2);
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -.010em;
-  margin-top: var(--s-3);
-}
-.p-solutions .sol-cta p {
-  font-size: var(--t-lede);
-  color: var(--ink-soft);
-  max-width: 56ch;
-  margin: var(--s-4) auto 0;
-  line-height: 1.62;
-}
-.p-solutions .sol-cta__btns {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--s-4);
-  margin-top: var(--s-6);
-  flex-wrap: wrap;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.p-technology .wafer-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.p-technology .wafer-ring__circle {
+  stroke: var(--cool);
+  stroke-dasharray: 452;
+  stroke-dashoffset: 452;
+  transition: none;
+}
+.p-technology .wafer-grid-wrap.is-in .wafer-ring__circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 600ms cubic-bezier(.16,1,.3,1) 100ms;
+}
+.p-technology .wafer-grid {
+  display: grid;
+  grid-template-columns: repeat(20,1fr);
+  gap: 3px;
+  padding: 14%;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  z-index: 1;
+}
+.p-technology .wafer-grid .wd {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(43,106,162,.24);
+  border: 1px solid rgba(43,106,162,.24);
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+.p-technology .wafer-grid .wd.is-on {
+  background: var(--cool);
+  border-color: var(--cool-deep);
+}
+.p-technology .wafer-grid .wd--void {
+  visibility: hidden;
+}
+.p-technology .wafer-grid.is-animating .wd {
+  opacity: 0;
+  transform: scale(.6);
+}
+.p-technology .wafer-grid.is-animating .wd--void {
+  animation: none;
+  opacity: 0;
+}
+.p-technology .wafer-grid.is-animating .wd.wv-0 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 0ms both; }
+.p-technology .wafer-grid.is-animating .wd.wv-1 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 60ms both; }
+.p-technology .wafer-grid.is-animating .wd.wv-2 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 120ms both; }
+.p-technology .wafer-grid.is-animating .wd.wv-3 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 180ms both; }
+.p-technology .wafer-grid.is-animating .wd.wv-4 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 240ms both; }
+.p-technology .wafer-grid.is-animating .wd.wv-5 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 300ms both; }
+.p-technology .wafer-grid.is-animating .wd.wv-6 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 360ms both; }
+.p-technology .wafer-grid.is-animating .wd.wv-7 { animation: wafer-dot-in 220ms cubic-bezier(.2,.7,.2,1) 420ms both; }
+.p-technology .wafer-label {
+  position: absolute;
+  bottom: 6%;
+  right: 10%;
+  font: 600 var(--t-mono-tag)/1 var(--font-mono);
+  letter-spacing: .10em;
+  color: var(--cool-ink);
+  background: rgba(255,255,255,.85);
+  border: 1px solid var(--hair-cool);
+  border-radius: var(--r-1);
+  padding: 3px 7px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-technology .wafer-grid.is-animating .wd { opacity: 1 !important; transform: scale(1) !important; animation: none !important; }
+  .p-technology .wafer-ring__circle { stroke-dashoffset: 0 !important; transition: none !important; }
+}
+
+/* --- technology: hero ring-focus positioning --- */
+.p-technology .p-technology__hero-ring {
+  inset: unset;
+  top: 50%;
+  right: -160px;
+  left: auto;
+  bottom: auto;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+}
+
+/* --- technology: cta-concentric override --- */
+.p-technology .cta-concentric {
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.p-technology .cta-concentric h2 .em {
+  background: linear-gradient(120deg, var(--cool-deep) 0%, var(--cool-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports not (background-clip: text) {
+  .p-technology .cta-concentric h2 .em { color: var(--cool-deep); }
 }
 
 /* ===== page: technology ===== */
@@ -2372,57 +2657,6 @@ header, main, footer { position: relative; z-index: 1; }
 
 /* --- the 248-GPU dot grid (256 dots, 248 filled, concentric hairline backdrop) --- */
 .p-technology .tech-compute__right { display: flex; flex-direction: column; gap: var(--s-4); }
-.p-technology .tech-dotgrid { display: flex; flex-direction: column; }
-.p-technology .tech-dotgrid__telem { margin-bottom: var(--s-4); color: var(--ink-mute-aa); }
-.p-technology .tech-dotgrid__field {
-  position: relative;
-  border-radius: var(--r-4);
-  overflow: hidden;
-}
-/* faint concentric-hairline backdrop (§7.4) */
-.p-technology .tech-dotgrid__rings {
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 86%; aspect-ratio: 1;
-  transform: translate(-50%,-50%);
-  pointer-events: none;
-  border-radius: 50%;
-  border: 1px solid rgba(43,106,162,.12);
-  box-shadow:
-    0 0 0 1px rgba(43,106,162,0),
-    inset 0 0 0 999px rgba(255,255,255,0);
-}
-.p-technology .tech-dotgrid__rings::before,
-.p-technology .tech-dotgrid__rings::after {
-  content: "";
-  position: absolute;
-  top: 50%; left: 50%;
-  border-radius: 50%;
-  border: 1px solid rgba(43,106,162,.10);
-  transform: translate(-50%,-50%);
-}
-.p-technology .tech-dotgrid__rings::before { width: 66%; height: 66%; border-color: rgba(43,106,162,.12); }
-.p-technology .tech-dotgrid__rings::after  { width: 38%; height: 38%; border-color: rgba(43,106,162,.16); }
-
-.p-technology .tech-dotgrid__dots {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(16,1fr);
-  gap: clamp(4px,1.1vw,8px);
-  padding: clamp(8px,2vw,16px);
-}
-.p-technology .tech-dotgrid__dots .d {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgba(43,106,162,.10);
-  border: 1px solid rgba(43,106,162,.16);
-}
-.p-technology .tech-dotgrid__dots .d.is-on {
-  background: var(--cool);
-  border-color: var(--cool-deep);
-  box-shadow: 0 1px 2px rgba(13,33,58,.12);
-}
 
 .p-technology .tech-dotgrid__legend {
   display: flex;
@@ -2644,14 +2878,6 @@ header, main, footer { position: relative; z-index: 1; }
 }
 .p-technology .tech-sec__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
 
-.p-technology .tech-sec__compliance {
-  margin-top: clamp(20px,3vw,32px);
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-}
-.p-technology .tech-sec__badges { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-
 /* =============================================================
    06 · RESILIENCE · DR — metrics (concentric hairline) + spec panel
    ============================================================= */
@@ -2747,51 +2973,6 @@ header, main, footer { position: relative; z-index: 1; }
   line-height: 1.7;
   color: var(--ink-mute-aa);
   margin-top: var(--s-4);
-}
-
-/* =============================================================
-   CONTACT CTA — concentric-hairline motif (mirrors .p-home .contact-cta)
-   ============================================================= */
-.p-technology .tech-cta {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: clamp(48px,8vw,80px) var(--s-6);
-}
-.p-technology .tech-cta::before,
-.p-technology .tech-cta::after {
-  content: "";
-  position: absolute;
-  top: 50%; left: 50%;
-  border-radius: 50%;
-  border: 1px solid rgba(43,106,162,.15);
-  pointer-events: none;
-  transform: translate(-50%,-50%);
-}
-.p-technology .tech-cta::before { width: 440px; height: 440px; border-color: rgba(43,106,162,.10); }
-.p-technology .tech-cta::after  { width: 320px; height: 320px; border-color: rgba(43,106,162,.15); }
-.p-technology .tech-cta__inner { position: relative; z-index: 1; }
-.p-technology .tech-cta h2 {
-  font-size: var(--t-h2);
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -.010em;
-  margin-top: var(--s-3);
-}
-.p-technology .tech-cta p {
-  font-size: var(--t-lede);
-  color: var(--ink-soft);
-  max-width: 56ch;
-  margin: var(--s-4) auto 0;
-  line-height: 1.62;
-}
-.p-technology .tech-cta__btns {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-4);
-  margin-top: var(--s-6);
-  flex-wrap: wrap;
 }
 
 /* ===== page: case-studies ===== */
@@ -3991,33 +4172,33 @@ header, main, footer { position: relative; z-index: 1; }
 .p-home .contact-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* --- solutions: all below-fold cards (keep: nav only) --- */
-.p-solutions .sol-fw__row,
+/* .sol-fw__row/.sol-cta replaced by .layer-stack__row/.cta-concentric (Phase 3).   */
+/* .layer-stack__row already has no backdrop-filter (opaque tint) — not listed here. */
+/* .cta-concentric perf override is in the .p-solutions page-scoped block.           */
 .p-solutions .sol-sla__cell,
 .p-solutions .sol-own__card,
-.p-solutions .sol-block,
-.p-solutions .sol-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.p-solutions .sol-block { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* --- technology: all below-fold cards (keep: nav only) --- */
 .p-technology .tech-net__card,
-.p-technology .tech-dotgrid,
+.p-technology .wafer-grid-wrap,
 .p-technology .tech-compute__left,
 .p-technology .tech-mes__modules,
 .p-technology .tech-mes__facts,
 .p-technology .tech-data__card,
 .p-technology .tech-sec__card,
-.p-technology .tech-sec__compliance,
 .p-technology .tech-dr__metric-card,
 .p-technology .tech-dr__spec-panel,
 .p-technology .tech-comp__card,
-.p-technology .tech-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.p-technology .cta-concentric { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* --- about: all below-fold cards (keep: nav only) --- */
+/* .s-deliver__row removed — replaced by .layer-stack__row (already opaque, no backdrop-filter) */
+/* .contact-cta removed — replaced by .cta-concentric (opaque override in .p-about scoped block) */
 .p-about .s-mission__prose,
 .p-about .s-mission__quote,
-.p-about .s-deliver__row,
 .p-about .s-gov__card,
-.p-about .s-lead__founder,
-.p-about .contact-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.p-about .s-lead__founder { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* --- careers: all below-fold cards (keep: nav only) --- */
 .p-careers .why-card,
@@ -4039,3 +4220,360 @@ header, main, footer { position: relative; z-index: 1; }
 .p-contact .p-contact__engage-card,
 .p-contact .p-contact__hq,
 .p-contact .p-contact__types { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* ============================================================= */
+/* === FOUNDATION COMPONENTS — ADDITIVE BLOCK (inner-page pass) */
+/* ===   1. .layer-stack   — six-layer stacked diagram           */
+/* ===   2. .ring-focus    — concentric-hairline reveal hero echo*/
+/* ===   3. .cta-concentric — unified CTA with concentric rings  */
+/* No backdrop-filter. No existing selectors modified.           */
+/* ============================================================= */
+
+/* ------------------------------------------------------------- */
+/* 1. LAYER STACK (.layer-stack)                                  */
+/*    Renders L6 (top) → L1 (bottom) as a vertical diagram.      */
+/*    A 1px --cool vertical SPINE with node ticks runs the full  */
+/*    height. L1-L3 share a grouping bracket on the left.        */
+/*    Progressive glass tint deepens L1→L6 via custom property.  */
+/*    Zero backdrop-filter; radius ≥ --r-5; AA-safe text.        */
+/*                                                                */
+/*    Expected markup:                                            */
+/*    <ol class="layer-stack" aria-label="六層技術棧">             */
+/*      <li class="layer-stack__row" style="--ls-depth:6">        */
+/*        <span class="layer-stack__idx" aria-label="L6">L6</span>*/
+/*        <span class="layer-stack__name">決策迴路</span>           */
+/*        <span class="layer-stack__desc">...</span>              */
+/*      </li>                                                     */
+/*      ... (L5, L4, L3, L2, L1 — L1 last = bottom of stack)    */
+/*    </ol>                                                       */
+/*                                                                */
+/*    --ls-depth: 1–6 on each <li>, drives tint depth.           */
+/*    Add class .layer-stack__row--cap on L6 for top treatment.  */
+/*    L1–L3 rows: add .layer-stack__row--group.                  */
+/* ------------------------------------------------------------- */
+
+.layer-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 0;
+  list-style: none;
+  /* left gutter = 48px for spine + index column */
+}
+
+/* The vertical SPINE — 1px --cool line threading all 6 rows */
+.layer-stack::before {
+  content: "";
+  position: absolute;
+  left: 23px; /* center of the 48px left-gutter */
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--cool);
+  opacity: .28;
+  pointer-events: none;
+}
+
+/* Each row */
+.layer-stack__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px minmax(120px, 180px) 1fr;
+  align-items: start;
+  gap: clamp(10px, 2vw, 20px);
+  padding: var(--s-4) var(--s-5) var(--s-4) 0;
+  border-radius: var(--r-5);
+  /* Progressive tint: --ls-depth 1-6 → opacity 0.03..0.11 */
+  background: rgba(123,168,216, calc(var(--ls-depth, 1) * 0.018));
+  border: 1px solid var(--hair-cool);
+  margin-bottom: var(--s-2);
+  /* Opaque surface — no backdrop-filter */
+  transition: background var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
+}
+.layer-stack__row:hover {
+  background: rgba(123,168,216, calc(var(--ls-depth, 1) * 0.028 + 0.04));
+  border-color: rgba(123,168,216,.40);
+}
+
+/* Spine node tick — small ring where spine meets each row */
+.layer-stack__row::before {
+  content: "";
+  position: absolute;
+  left: 19px; /* spine-center (23) minus 4px (half of 8px node) */
+  top: calc(var(--s-4) + 0.5em); /* align node with the top-aligned L-index, not mid-row */
+  transform: translateY(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--cool);
+  background: var(--bg-page);
+  z-index: 1;
+}
+
+/* L6 cap: slightly stronger top treatment */
+.layer-stack__row--cap {
+  border-color: rgba(123,168,216,.35);
+  background: rgba(123,168,216, calc(6 * 0.018));
+  box-shadow: var(--shadow-e1);
+}
+.layer-stack__row--cap .layer-stack__idx { color: var(--cool-deep); }
+
+/* L1-L3 bracket grouping — a left accent that does NOT shift content
+   (inset shadow, not border+padding, so all 6 rows stay column-aligned) */
+.layer-stack__row--group {
+  box-shadow: inset 3px 0 0 var(--cool-soft);
+}
+
+/* L-index (IBM Plex Mono, --cool-ink, optically centered) */
+.layer-stack__idx {
+  font: 700 var(--t-h3)/1 var(--font-mono);
+  color: var(--cool-ink);
+  letter-spacing: .02em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  /* push the index text clear of the spine node dot (node ends ~27px) */
+  padding-left: 32px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Layer name */
+.layer-stack__name {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -.005em;
+  line-height: 1.25;
+}
+
+/* Layer description */
+.layer-stack__desc {
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Mobile: collapse to 2-col (idx + name+desc stacked) */
+@media (max-width: 640px) {
+  .layer-stack__row {
+    grid-template-columns: 60px 1fr;
+    row-gap: var(--s-2);
+  }
+  .layer-stack__desc { grid-column: 2 / -1; }
+}
+
+/* Reduced motion — pin to final (no animation on this component; future-proof) */
+@media (prefers-reduced-motion: reduce) {
+  .layer-stack__row { transition: none; }
+}
+
+/* @supports: no new backdrop-filter — already opaque; no fallback needed */
+
+
+/* ------------------------------------------------------------- */
+/* 2. RING FOCUS (.ring-focus)                                    */
+/*    Concentric hairline rings that animate ONCE on .is-in.      */
+/*    Zero backdrop-filter, zero fill/glow.                       */
+/*    Default/no-.is-in = rings at final opacity, no transform.   */
+/*    Animation: scale(1.06)→scale(1) + opacity 0→target,        */
+/*    outer ring first, staggered 0 / 80 / 160ms.                */
+/*                                                                */
+/*    Expected markup:                                            */
+/*    <div class="ring-focus" aria-hidden="true">                 */
+/*      <span class="ring-focus__ring ring-focus__ring--1"></span>*/
+/*      <span class="ring-focus__ring ring-focus__ring--2"></span>*/
+/*      <span class="ring-focus__ring ring-focus__ring--3"></span>*/
+/*    </div>                                                      */
+/*                                                                */
+/*    Wrap the hero element that has .reveal; the rings sit       */
+/*    absolutely inside — or place .ring-focus as a sibling and   */
+/*    position absolutely. Both patterns work. The .is-in class   */
+/*    (added by initReveal IO) triggers the animation.            */
+/*                                                                */
+/*    Sizes default: outer ~280px, mid ~200px, inner ~130px.      */
+/*    Override via CSS custom properties if needed per page.      */
+/* ------------------------------------------------------------- */
+
+.ring-focus {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Contains the rings; parent must be position:relative */
+}
+
+/* Shared ring rules */
+.ring-focus__ring {
+  display: block;
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+  border: 1px solid var(--hair-cool);
+  /* Default: final state (no-JS / before reveal IO) */
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  /* No transition by default — animation only fires once via keyframe */
+}
+
+/* Ring sizes */
+.ring-focus__ring--1 {
+  width: var(--rf-r1, 280px);
+  height: var(--rf-r1, 280px);
+}
+.ring-focus__ring--2 {
+  width: var(--rf-r2, 200px);
+  height: var(--rf-r2, 200px);
+}
+.ring-focus__ring--3 {
+  width: var(--rf-r3, 130px);
+  height: var(--rf-r3, 130px);
+}
+
+/* Animation keyframe — runs once: scale down + fade in */
+@keyframes ring-focus-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* On .is-in: animate rings in, outer→inner stagger */
+.is-in .ring-focus__ring--1,
+.reveal.is-in ~ .ring-focus .ring-focus__ring--1,
+.ring-focus.is-in .ring-focus__ring--1 {
+  animation: ring-focus-in var(--d-slow) var(--ease-out) 0ms both;
+}
+.is-in .ring-focus__ring--2,
+.reveal.is-in ~ .ring-focus .ring-focus__ring--2,
+.ring-focus.is-in .ring-focus__ring--2 {
+  animation: ring-focus-in var(--d-slow) var(--ease-out) 80ms both;
+}
+.is-in .ring-focus__ring--3,
+.reveal.is-in ~ .ring-focus .ring-focus__ring--3,
+.ring-focus.is-in .ring-focus__ring--3 {
+  animation: ring-focus-in var(--d-slow) var(--ease-out) 160ms both;
+}
+
+/* Reduced motion: pin to final state immediately, no animation */
+@media (prefers-reduced-motion: reduce) {
+  .ring-focus__ring {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+    animation: none !important;
+  }
+}
+
+
+/* ------------------------------------------------------------- */
+/* 3. CTA CONCENTRIC (.cta-concentric)                           */
+/*    Shared Foundation CTA class unifying .contact-cta /        */
+/*    .sol-cta / .tech-cta. Two concentric hairline rings behind  */
+/*    centered content. Opaque surface (no backdrop-filter).      */
+/*    Uses --hair-cool consistently (fixes the per-page copies    */
+/*    that used raw rgba instead of --hair-cool).                  */
+/*                                                                */
+/*    Expected markup:                                            */
+/*    <section class="card--accent cta-concentric reveal">        */
+/*      <div class="cta-concentric__inner">                       */
+/*        <span class="kicker">...</span>                         */
+/*        <h2>...</h2>                                            */
+/*        <p>...</p>                                              */
+/*        <div class="cta-concentric__btns">                      */
+/*          <a class="btn--primary btn--lg">...</a>               */
+/*          <a class="btn--ghost">...</a>                         */
+/*        </div>                                                   */
+/*      </div>                                                    */
+/*    </section>                                                   */
+/*                                                                */
+/*    The two rings are generated by ::before and ::after.        */
+/*    Outer ring: 440px, opacity .10. Inner ring: 320px, .15.     */
+/*    Both use --hair-cool (not raw rgba).                         */
+/*                                                                */
+/*    For the opaque-budget override (see perf block §11.2),      */
+/*    add the selector to the perf block as needed per page.      */
+/* ------------------------------------------------------------- */
+
+.cta-concentric {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(48px, 8vw, 80px) var(--s-6);
+  /* Opaque surface — no backdrop-filter */
+  background: #fff;
+}
+
+/* Two concentric hairline rings */
+.cta-concentric::before,
+.cta-concentric::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  /* Use --hair-cool (rgba(123,168,216,.22)) for ring color */
+  border: 1px solid var(--hair-cool);
+  transform: translate(-50%, -50%);
+}
+
+/* Outer ring — slightly lower opacity */
+.cta-concentric::before {
+  width: 440px; height: 440px;
+  opacity: .45; /* 45% of --hair-cool → ~.10 effective opacity */
+}
+
+/* Inner ring — at full --hair-cool opacity */
+.cta-concentric::after {
+  width: 320px; height: 320px;
+  opacity: .68; /* 68% of --hair-cool → ~.15 effective opacity */
+}
+
+/* Inner content container: lifts above pseudo rings */
+.cta-concentric__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.cta-concentric__inner h2 {
+  font-size: var(--t-h2);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.010em;
+  margin-top: var(--s-3);
+  max-width: 28ch;
+  margin-inline: auto;
+}
+
+.cta-concentric__inner p {
+  font-size: var(--t-lede);
+  color: var(--ink-soft);
+  max-width: 52ch;
+  margin: 0 auto;
+  line-height: 1.62;
+}
+
+.cta-concentric__btns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin-top: var(--s-2);
+}
+
+/* Reduced motion: no animation on this component — rings are static */
+@media (prefers-reduced-motion: reduce) {
+  .cta-concentric::before,
+  .cta-concentric::after { transition: none; }
+}
+
+/* @supports: already opaque (#fff), no backdrop-filter fallback needed */
+/* Add .cta-concentric to the perf opaque-budget block per page as needed */
+
+/* === END FOUNDATION ADDITIVE BLOCK === */
