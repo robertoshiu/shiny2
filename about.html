@@ -211,42 +211,42 @@
           <!-- L6 RESILIENCE — top of stack, capped -->
           <li class="layer-stack__row layer-stack__row--cap" style="--ls-depth:6">
             <span class="layer-stack__idx">L6</span>
-            <span class="layer-stack__name" data-i18n="about.deliverL6Name">備援層</span>
+            <span class="layer-stack__name"><span data-i18n="about.deliverL6Name">備援層</span> / <span class="layer-stack__name-en" data-i18n="about.deliverL6En">RESILIENCE LAYER</span></span>
             <span class="layer-stack__desc" data-i18n="about.deliverL6Desc">溫備援跨區域 · 異步複製 · SD-WAN 雙 ISP · RTO ≤ 4hr / RPO ≤ 15min</span>
           </li>
 
           <!-- L5 GOVERNANCE -->
           <li class="layer-stack__row" style="--ls-depth:5">
             <span class="layer-stack__idx">L5</span>
-            <span class="layer-stack__name" data-i18n="about.deliverL5Name">治理層</span>
+            <span class="layer-stack__name"><span data-i18n="about.deliverL5Name">治理層</span> / <span class="layer-stack__name-en" data-i18n="about.deliverL5En">GOVERNANCE LAYER</span></span>
             <span class="layer-stack__desc" data-i18n="about.deliverL5Desc">CCC 中控台 · SOC 24×7 · OT 入侵偵測與資產可視化 · 合規底座</span>
           </li>
 
           <!-- L4 APPLICATION -->
           <li class="layer-stack__row" style="--ls-depth:4">
             <span class="layer-stack__idx">L4</span>
-            <span class="layer-stack__name" data-i18n="about.deliverL4Name">應用層</span>
+            <span class="layer-stack__name"><span data-i18n="about.deliverL4Name">應用層</span> / <span class="layer-stack__name-en" data-i18n="about.deliverL4En">APPLICATION LAYER</span></span>
             <span class="layer-stack__desc" data-i18n="about.deliverL4Desc">Agentic RAG / LLM · Digital Twin（Omniverse）· 高量產 MES 平台（FAB300）</span>
           </li>
 
           <!-- L3 COMPUTE — begins equipment-data plane bracket -->
           <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:3">
             <span class="layer-stack__idx">L3</span>
-            <span class="layer-stack__name" data-i18n="about.deliverL3Name">算力層</span>
+            <span class="layer-stack__name"><span data-i18n="about.deliverL3Name">算力層</span> / <span class="layer-stack__name-en" data-i18n="about.deliverL3En">COMPUTE LAYER</span></span>
             <span class="layer-stack__desc" data-i18n="about.deliverL3Desc">GB300 NVL72 AI Fabric · HGX B300 推理 · 800Gb/s Fabric</span>
           </li>
 
           <!-- L2 DATA — equipment-data plane -->
           <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:2">
             <span class="layer-stack__idx">L2</span>
-            <span class="layer-stack__name" data-i18n="about.deliverL2Name">數據層</span>
+            <span class="layer-stack__name"><span data-i18n="about.deliverL2Name">數據層</span> / <span class="layer-stack__name-en" data-i18n="about.deliverL2En">DATA LAYER</span></span>
             <span class="layer-stack__desc" data-i18n="about.deliverL2Desc">Historian 時序歸檔 · NVMe Lakehouse · EDA 高頻採集</span>
           </li>
 
           <!-- L1 INPUT — bottom of equipment-data plane bracket -->
           <li class="layer-stack__row layer-stack__row--group" style="--ls-depth:1">
             <span class="layer-stack__idx">L1</span>
-            <span class="layer-stack__name" data-i18n="about.deliverL1Name">輸入層</span>
+            <span class="layer-stack__name"><span data-i18n="about.deliverL1Name">輸入層</span> / <span class="layer-stack__name-en" data-i18n="about.deliverL1En">INPUT LAYER</span></span>
             <span class="layer-stack__desc" data-i18n="about.deliverL1Desc">8 大工藝機台 · SECS-GEM / GEM300 · OPC UA 廠務 · 傳感網絡</span>
           </li>
 
@@ -297,12 +297,15 @@
           <!-- 8 GATES -->
           <article class="card card--heavy s-gov__card">
             <div class="s-gov__icon" aria-hidden="true">
+              <!-- Gate/checkpoint: stepped vertical barriers with check mark -->
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="1" y1="10" x2="19" y2="10"/>
-                <circle cx="4" cy="10" r="2" fill="currentColor"/>
-                <circle cx="8" cy="10" r="2" fill="currentColor"/>
-                <circle cx="12" cy="10" r="2"/>
-                <circle cx="16" cy="10" r="2"/>
+                <line x1="4" y1="2" x2="4" y2="18"/>
+                <line x1="4" y1="2" x2="8" y2="2"/>
+                <line x1="4" y1="18" x2="8" y2="18"/>
+                <line x1="10" y1="5" x2="10" y2="15"/>
+                <line x1="10" y1="5" x2="14" y2="5"/>
+                <line x1="10" y1="15" x2="14" y2="15"/>
+                <polyline points="13,9 15,11 19,7"/>
               </svg>
             </div>
             <h3 class="s-gov__card-title" data-i18n="about.govGateLabel">8 道 Gate 把關</h3>
@@ -364,7 +367,7 @@
             <div><span class="phase-idx mono">P1</span><span class="phase-gate mono" data-i18n="about.phase1Pct">Gate 1–2</span></div>
             <h3 data-i18n="about.phase1Label">建廠期</h3>
             <p class="phase-period mono" data-i18n="about.phase1Range">M1 – M6</p>
-            <p class="phase-staff num" aria-label="建廠期 9 人"><span data-i18n="about.phase1Staff">9</span> <small data-i18n="about.staffUnit">人</small></p>
+            <p class="phase-staff num" aria-label="建廠期 9 人"><span data-count="9" data-i18n="about.phase1Staff">9</span> <small data-i18n="about.staffUnit">人</small></p>
             <p class="phase-desc" data-i18n="about.phase1Desc">機房土建、供電、液冷基礎設施；消防安防；環境驗收。</p>
           </article>
 
@@ -373,7 +376,7 @@
             <div><span class="phase-idx mono">P2</span><span class="phase-gate mono" data-i18n="about.phase2Pct">Gate 3–5</span></div>
             <h3 data-i18n="about.phase2Label">裝機期</h3>
             <p class="phase-period mono" data-i18n="about.phase2Range">M7 – M15</p>
-            <p class="phase-staff num" aria-label="裝機期 45 人"><span data-i18n="about.phase2Staff">45</span> <small data-i18n="about.staffUnit">人</small></p>
+            <p class="phase-staff num" aria-label="裝機期 45 人"><span data-count="45" data-i18n="about.phase2Staff">45</span> <small data-i18n="about.staffUnit">人</small></p>
             <p class="phase-desc" data-i18n="about.phase2Desc">GB300 NVL72 主交付、AI Fabric 部署；高量產 MES 平台上線；OT 安全就位。</p>
           </article>
 
@@ -382,7 +385,7 @@
             <div><span class="phase-idx mono">P3</span><span class="phase-gate mono" data-i18n="about.phase3Pct">Gate 6–7</span></div>
             <h3 data-i18n="about.phase3Label">試產期</h3>
             <p class="phase-period mono" data-i18n="about.phase3Range">M16 – M21</p>
-            <p class="phase-staff num" aria-label="試產期 85 人"><span data-i18n="about.phase3Staff">85</span> <small data-i18n="about.staffUnit">人</small></p>
+            <p class="phase-staff num" aria-label="試產期 85 人"><span data-count="85" data-i18n="about.phase3Staff">85</span> <small data-i18n="about.staffUnit">人</small></p>
             <p class="phase-desc" data-i18n="about.phase3Desc">高量產 MES / AI 聯調、良率爬坡；DR 首輪演練。</p>
           </article>
 
@@ -391,7 +394,7 @@
             <div><span class="phase-idx mono">P4</span><span class="phase-gate mono" data-i18n="about.phase4Pct">Gate 8</span></div>
             <h3 data-i18n="about.phase4Label">量產期</h3>
             <p class="phase-period mono" data-i18n="about.phase4Range">M22+</p>
-            <p class="phase-staff num" aria-label="量產期 92 人"><span data-i18n="about.phase4Staff">92</span> <small data-i18n="about.staffUnit">人</small></p>
+            <p class="phase-staff num" aria-label="量產期 92 人"><span data-count="92" data-i18n="about.phase4Staff">92</span> <small data-i18n="about.staffUnit">人</small></p>
             <p class="phase-desc" data-i18n="about.phase4Desc">全速量產；SLO ≥ 95% 持續監控；DR 季度演練固化。</p>
           </article>
 

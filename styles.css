@@ -666,7 +666,7 @@ header, main, footer { position: relative; z-index: 1; }
   position: relative;
   background: var(--glass);
   border: 1px solid var(--glass-stroke);
-  border-radius: var(--r-4);
+  border-radius: var(--r-5);
   padding: var(--s-5);
   backdrop-filter: var(--blur-3);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -1100,7 +1100,7 @@ header, main, footer { position: relative; z-index: 1; }
 .p-home .phase-card {
   background: var(--glass);
   border: 1px solid var(--glass-stroke);
-  border-radius: var(--r-4);
+  border-radius: var(--r-5);
   padding: var(--s-4) var(--s-4) var(--s-5);
 }
 .p-home .phase-card.is-primary {
@@ -1880,7 +1880,7 @@ header, main, footer { position: relative; z-index: 1; }
 .p-about .phase-card {
   background: var(--glass);
   border: 1px solid var(--glass-stroke);
-  border-radius: var(--r-4);
+  border-radius: var(--r-5);
   padding: var(--s-4) var(--s-4) var(--s-5);
 }
 .p-about .phase-card.is-primary {
@@ -2619,7 +2619,7 @@ header, main, footer { position: relative; z-index: 1; }
 .p-technology .tech-hero { padding-block: clamp(40px,8vw,88px) clamp(24px,4vw,40px); overflow: hidden; }
 .p-technology .tech-hero__inner { max-width: 60ch; }
 .p-technology .tech-hero h1 {
-  font: 800 var(--t-h1)/1.12 var(--font-display);
+  font: 700 var(--t-h1)/1.12 var(--font-display);
   letter-spacing: -.015em;
   color: var(--ink);
   margin-top: var(--s-4);
@@ -3188,7 +3188,7 @@ header, main, footer { position: relative; z-index: 1; }
   padding: var(--s-5) var(--s-4);
   background: var(--glass-strong);
   border: 1px solid var(--glass-stroke);
-  border-radius: var(--r-4);
+  border-radius: var(--r-5);
   box-shadow: var(--shadow-e2);
 }
 .p-case-studies .timeline-phase--active {
@@ -3343,14 +3343,14 @@ header, main, footer { position: relative; z-index: 1; }
   color: var(--ink-mute-aa);
 }
 .p-case-studies .assurance-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 13px;
-  font: 600 var(--t-small)/1 var(--font-display);
-  color: var(--cool-deep);
-  background: var(--cool-mist);
-  border: 1px solid var(--hair-cool);
-  border-radius: var(--r-full);
+  display: inline-block;
+  font: 600 var(--t-small)/1 var(--font-mono);
+  color: var(--cool-ink);
+  background: rgba(var(--cool-ink-rgb),.07);
+  border: 1px solid rgba(var(--cool-ink-rgb),.16);
+  border-radius: var(--r-1);
+  padding: 5px 10px;
+  letter-spacing: .04em;
 }
 
 /* --- 5. RISK & GOVERNANCE (2-card) --- */
@@ -4491,6 +4491,15 @@ header, main, footer { position: relative; z-index: 1; }
   color: var(--ink);
   letter-spacing: -.005em;
   line-height: 1.25;
+}
+
+/* EN sublabel within layer name (about page parity with solutions) */
+.layer-stack__name-en {
+  font-size: var(--t-mono-tag);
+  font-weight: 500;
+  font-family: var(--font-mono);
+  color: var(--ink-mute-aa);
+  letter-spacing: .05em;
 }
 
 /* Layer description */
