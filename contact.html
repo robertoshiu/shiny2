@@ -116,9 +116,16 @@
   <main id="top">
 
     <!-- ===================== 1. PAGE HERO (centered, §8.7) ===================== -->
-    <section class="section hero-inner p-contact__hero" aria-labelledby="contact-hero-title">
+    <section class="section p-contact__hero" aria-labelledby="contact-hero-title">
       <div class="wrap">
         <div class="p-contact__hero-copy reveal">
+          <!-- Ring-focus echo: single instance, anchored at right-center so rings bleed off the edge -->
+          <div class="ring-focus p-contact__hero-ring" aria-hidden="true"
+               style="--rf-r1:380px;--rf-r2:260px;--rf-r3:158px;">
+            <span class="ring-focus__ring ring-focus__ring--1"></span>
+            <span class="ring-focus__ring ring-focus__ring--2"></span>
+            <span class="ring-focus__ring ring-focus__ring--3"></span>
+          </div>
           <span class="kicker" data-i18n="contact.heroKickerV4">
             <span class="dot" aria-hidden="true"></span>
             ENGAGE · 預約諮詢

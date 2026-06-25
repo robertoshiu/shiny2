@@ -118,7 +118,15 @@
     <!-- ===================== 1. PAGE HERO ===================== -->
     <section class="section s-case-hero" aria-labelledby="case-hero-title">
       <div class="wrap">
-        <div class="case-hero reveal">
+        <div class="case-hero reveal" style="position:relative;">
+          <!-- Ring-focus echo: single instance, anchored at right-center so rings bleed tastefully off the edge -->
+          <div class="ring-focus p-case-studies__hero-ring" aria-hidden="true"
+               style="--rf-r1:400px;--rf-r2:280px;--rf-r3:170px;">
+            <span class="ring-focus__ring ring-focus__ring--1"></span>
+            <span class="ring-focus__ring ring-focus__ring--2"></span>
+            <span class="ring-focus__ring ring-focus__ring--3"></span>
+          </div>
+
           <span class="kicker" data-i18n="case.heroKickerV4">
             <span class="dot" aria-hidden="true"></span>
             FAB300 參考方法論 · REFERENCE METHODOLOGY
@@ -163,6 +171,19 @@
           </div>
         </header>
 
+        <!-- CapEx punchline — lead with the total so readers see the number FIRST -->
+        <div class="mix-punchline" role="region" aria-label="CapEx 總額摘要">
+          <div class="mix-punch-stat">
+            <span class="mix-punch-total num" data-i18n="case.mixPunchTotal">RMB 4.35 億</span>
+            <span class="mix-punch-label" data-i18n="case.mixPunchTotalLabel">CapEx 一次性合計</span>
+          </div>
+          <hr class="mix-punch-rule" aria-hidden="true">
+          <div class="mix-punch-callout">
+            <span class="mix-punch-callout__v num" data-i18n="case.mixPunchAiPct">56.5<span class="u">%</span></span>
+            <span class="mix-punch-callout__k" data-i18n="case.mixPunchAiLabel">AI 算力 + 平台軟體 · 過半</span>
+          </div>
+        </div>
+
         <div class="card card--heavy mix-card rim">
           <table class="mix-table" aria-label="FAB300 一次性 CapEx 八大類投資結構">
             <thead>
@@ -173,6 +194,7 @@
               </tr>
             </thead>
             <tbody>
+              <!-- Rows sorted DESCENDING by value: 36.1 → 20.4 → 11.9 → 7.4 → 7.1 → 6.0 → 5.8 → 5.3 -->
               <tr>
                 <td class="mix-cat" data-i18n="case.mixCat1">AI 算力與儲存</td>
                 <td class="mix-share num">36.1<span class="u">%</span></td>
@@ -184,14 +206,19 @@
                 <td class="mix-bar-cell"><span class="mix-bar" style="--pct:20.4%" aria-hidden="true"></span></td>
               </tr>
               <tr>
-                <td class="mix-cat" data-i18n="case.mixCat3">高速網絡 Fabric</td>
-                <td class="mix-share num">7.1<span class="u">%</span></td>
-                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:7.1%" aria-hidden="true"></span></td>
+                <td class="mix-cat" data-i18n="case.mixCat8">其他（企業整合 · 中控視覺 · 消防安防 · 員工設備）</td>
+                <td class="mix-share num">11.9<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:11.9%" aria-hidden="true"></span></td>
               </tr>
               <tr>
                 <td class="mix-cat" data-i18n="case.mixCat4">不可預見（預備金）</td>
                 <td class="mix-share num">7.4<span class="u">%</span></td>
                 <td class="mix-bar-cell"><span class="mix-bar" style="--pct:7.4%" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <td class="mix-cat" data-i18n="case.mixCat3">高速網絡 Fabric</td>
+                <td class="mix-share num">7.1<span class="u">%</span></td>
+                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:7.1%" aria-hidden="true"></span></td>
               </tr>
               <tr>
                 <td class="mix-cat" data-i18n="case.mixCat5">異地備援 DR</td>
@@ -207,11 +234,6 @@
                 <td class="mix-cat" data-i18n="case.mixCat7">機房 · 液冷 · 供電</td>
                 <td class="mix-share num">5.3<span class="u">%</span></td>
                 <td class="mix-bar-cell"><span class="mix-bar" style="--pct:5.3%" aria-hidden="true"></span></td>
-              </tr>
-              <tr>
-                <td class="mix-cat" data-i18n="case.mixCat8">其他（企業整合 · 中控視覺 · 消防安防 · 員工設備）</td>
-                <td class="mix-share num">11.9<span class="u">%</span></td>
-                <td class="mix-bar-cell"><span class="mix-bar" style="--pct:11.9%" aria-hidden="true"></span></td>
               </tr>
             </tbody>
             <tfoot>
@@ -470,24 +492,25 @@
     </section>
 
     <!-- ===================== 7. CONTACT CTA ===================== -->
+    <!-- Shared .cta-concentric Foundation component (§6.15) — replaces bespoke .contact-cta -->
     <section id="contact-cta" class="section" aria-labelledby="contact-cta-title">
       <div class="wrap">
-        <div class="card card--accent contact-cta rim reveal">
-          <div class="contact-cta-inner">
+        <section class="card--accent cta-concentric reveal">
+          <div class="cta-concentric__inner">
             <span class="kicker" data-i18n="case.ctaKickerV4"><span class="dot" aria-hidden="true"></span>ENGAGE</span>
             <h2 id="contact-cta-title" data-i18n-html="case.ctaTitleV4">規劃您的<span class="em">智能晶圓廠</span></h2>
             <p data-i18n="case.ctaStatementV4">顯藝科技直接為晶圓廠交付並承擔 IT/OT+AI 全棧的建置、整合與維運責任 — 從建廠期到量產爬坡，端到端全覆蓋。FAB300 參考方法論是我們能力的完整呈現，也是您下一座晶圓廠的複製起點。</p>
-            <div class="contact-cta-btns">
+            <div class="cta-concentric__btns">
               <a class="btn--primary btn--lg" href="contact.html" data-i18n="case.ctaPrimaryV4">預約諮詢</a>
               <a class="btn--ghost" href="contact.html" data-i18n="case.ctaGhostV4">
-                預約範疇討論
+                hello@shinylogic.tech
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4"/>
                 </svg>
               </a>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
 

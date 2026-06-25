@@ -2583,7 +2583,7 @@ header, main, footer { position: relative; z-index: 1; }
 /* =============================================================
    PAGE HERO (inner-page hero on bare mesh — no stack card, no video)
    ============================================================= */
-.p-technology .tech-hero { padding-block: clamp(40px,8vw,88px) clamp(24px,4vw,40px); }
+.p-technology .tech-hero { padding-block: clamp(40px,8vw,88px) clamp(24px,4vw,40px); overflow: hidden; }
 .p-technology .tech-hero__inner { max-width: 60ch; }
 .p-technology .tech-hero h1 {
   font: 800 var(--t-h1)/1.12 var(--font-display);
@@ -2986,12 +2986,38 @@ header, main, footer { position: relative; z-index: 1; }
 /* --- 1. PAGE HERO (inner page; mesh is the background) --- */
 .p-case-studies .s-case-hero {
   padding-block: clamp(40px,7vw,72px) clamp(32px,5vw,56px);
+  overflow: hidden; /* clips ring-focus bleed cleanly */
 }
 .p-case-studies .case-hero {
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
   max-width: 60ch;
+  position: relative; /* needed for .ring-focus absolute child */
+}
+
+/* Hero ring-focus: anchored to right-center of hero copy — rings bleed off the right edge */
+.p-case-studies .p-case-studies__hero-ring {
+  inset: unset;
+  top: 50%;
+  right: 0;
+  left: unset;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+}
+
+/* Hero .em gradient — AA audit fix (§2.2):
+   Cap the light stop at --cool-ink (#2b6aa2, 5.0:1 on glass-strong) for AA.
+   Provide opaque fallback for @supports not (background-clip:text). */
+.p-case-studies .case-hero h1 .em {
+  background: linear-gradient(120deg, var(--cool-deep) 0%, var(--cool-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports not (background-clip: text) {
+  .p-case-studies .case-hero h1 .em { color: var(--cool-deep); }
 }
 .p-case-studies .case-hero h1 {
   font-size: var(--t-h1);
@@ -3467,51 +3493,85 @@ header, main, footer { position: relative; z-index: 1; }
   .p-case-studies .crossfab-items { grid-template-columns: 1fr; }
 }
 
-/* --- 7. CONTACT CTA (mirrors home .contact-cta concentric-hairline motif §7.4) --- */
-.p-case-studies .contact-cta {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
+/* --- 7. CONTACT CTA — replaced by .cta-concentric Foundation component (§6.15) --- */
+/* Perf override: .cta-concentric is already opaque (#fff); confirm no blur */
+.p-case-studies .cta-concentric {
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
-.p-case-studies .contact-cta::before,
-.p-case-studies .contact-cta::after {
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  transform: translate(-50%,-50%);
-  border: 1px solid var(--hair-cool);
-  border-radius: 50%;
-  pointer-events: none;
+/* .em inside CTA h2: AA-safe gradient capped at --cool-ink */
+.p-case-studies .cta-concentric h2 .em {
+  background: linear-gradient(120deg, var(--cool-deep) 0%, var(--cool-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.p-case-studies .contact-cta::before { width: 440px; height: 440px; opacity: .5; }
-.p-case-studies .contact-cta::after  { width: 320px; height: 320px; opacity: .35; }
-.p-case-studies .contact-cta-inner {
-  position: relative;
-  z-index: 1;
+@supports not (background-clip: text) {
+  .p-case-studies .cta-concentric h2 .em { color: var(--cool-deep); }
+}
+
+/* --- CapEx punchline stat header (leads the CapEx section) --- */
+.p-case-studies .mix-punchline {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-5);
+  padding: var(--s-5) var(--s-6);
+  background: #fff;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--r-4);
+  box-shadow: var(--shadow-e1);
+  font-variant-numeric: tabular-nums;
+}
+.p-case-studies .mix-punch-stat {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--s-4);
+  gap: 4px;
 }
-.p-case-studies .contact-cta h2 {
-  font-size: var(--t-h2);
-  font-weight: 700;
-  line-height: 1.18;
+.p-case-studies .mix-punch-total {
+  font: 800 clamp(2rem,4vw,2.75rem)/1 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--cool-deep);
+}
+.p-case-studies .mix-punch-label {
+  font: 500 var(--t-small)/1.3 var(--font-display);
+  color: var(--ink-mute-aa);
+  letter-spacing: .02em;
+}
+.p-case-studies .mix-punch-rule {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 2.5rem;
+  border: none;
+  border-left: 1px dashed var(--hair-cool);
+  margin: 0;
+  align-self: center;
+}
+.p-case-studies .mix-punch-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.p-case-studies .mix-punch-callout__v {
+  font: 800 clamp(1.4rem,2.5vw,1.875rem)/1 var(--font-display);
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
-.p-case-studies .contact-cta p {
-  font-size: var(--t-lede);
-  line-height: 1.62;
-  color: var(--ink-soft);
-  max-width: 56ch;
+.p-case-studies .mix-punch-callout__v .u {
+  font-size: .6em;
+  font-weight: 700;
+  color: var(--cool-ink);
+  margin-left: 1px;
 }
-.p-case-studies .contact-cta-btns {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-4);
-  margin-top: var(--s-2);
+.p-case-studies .mix-punch-callout__k {
+  font: 500 var(--t-small)/1.3 var(--font-display);
+  color: var(--ink-mute-aa);
+}
+@media (max-width: 520px) {
+  .p-case-studies .mix-punchline { gap: var(--s-4); padding: var(--s-4); }
+  .p-case-studies .mix-punch-rule { width: 100%; height: 1px; border-left: none; border-top: 1px dashed var(--hair-cool); }
 }
 
 /* ===== page: careers ===== */
@@ -3847,43 +3907,85 @@ header, main, footer { position: relative; z-index: 1; }
 }
 
 /* =============================================================
-   apply CTA (.card--accent)
+   PAGE HERO — .careers-hero (inner-page hero, matches siblings)
    ============================================================= */
-.p-careers .apply-card { text-align: center; }
-.p-careers .apply-card .kicker { margin-bottom: var(--s-4); }
-.p-careers .apply-card h2 {
-  font-size: var(--t-h2);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -.010em;
-  color: var(--ink);
-  max-width: 24ch;
-  margin: 0 auto;
+.p-careers .careers-hero {
+  padding-block: clamp(56px,9vw,104px) clamp(32px,5vw,56px);
+  overflow: hidden; /* clips ring-focus bleed cleanly */
 }
-.p-careers .apply-card p {
+.p-careers .careers-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 60ch;
+  position: relative; /* needed for .ring-focus absolute child */
+}
+.p-careers .careers-hero h1 {
+  font-size: var(--t-h1);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.p-careers .careers-hero__lede {
   font-size: var(--t-lede);
   color: var(--ink-soft);
   line-height: 1.62;
-  max-width: 52ch;
-  margin: var(--s-4) auto 0;
+  max-width: 56ch;
 }
-.p-careers .apply-card__email {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  margin-top: var(--s-5);
-  font: 600 var(--t-body)/1 var(--font-display);
-  color: var(--cool-deep);
+.p-careers .careers-hero h1 .em {
+  background: linear-gradient(120deg, var(--cool-deep) 0%, var(--cool-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.p-careers .apply-card__email svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
-.p-careers .apply-card__email:hover { color: var(--cool-ink); }
-.p-careers .apply-card__btns {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-4);
-  flex-wrap: wrap;
-  margin-top: var(--s-5);
+@supports not (background-clip: text) {
+  .p-careers .careers-hero h1 .em { color: var(--cool-deep); }
+}
+
+/* Hero ring-focus: anchored right-center, bleeds off the right edge */
+.p-careers .p-careers__hero-ring {
+  inset: unset;
+  top: 50%;
+  right: 0;
+  left: auto;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+}
+
+/* =============================================================
+   apply CTA — replaced by .cta-concentric Foundation component
+   ============================================================= */
+/* Perf override: .cta-concentric is already opaque (#fff); confirm no blur */
+.p-careers .cta-concentric {
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* .em inside CTA h2: AA-safe gradient capped at --cool-ink */
+.p-careers .cta-concentric h2 .em {
+  background: linear-gradient(120deg, var(--cool-deep) 0%, var(--cool-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports not (background-clip: text) {
+  .p-careers .cta-concentric h2 .em { color: var(--cool-deep); }
+}
+
+/* demoted per-row apply buttons: ghost style in table context */
+.p-careers .role-apply.btn--ghost {
+  border: 1px solid var(--hair-strong);
+  color: var(--ink-soft);
+  background: transparent;
+  padding: 7px 13px;
+  font-size: 12px;
+}
+.p-careers .role-apply.btn--ghost:hover {
+  border-color: var(--cool-ink);
+  color: var(--cool-ink);
+  background: var(--cool-mist);
 }
 
 /* ===== page: contact ===== */
@@ -3898,18 +4000,30 @@ header, main, footer { position: relative; z-index: 1; }
 .p-contact__hero{
   padding-top: clamp(40px, 7vw, 72px);
   padding-bottom: clamp(8px, 2vw, 16px);
+  overflow: hidden; /* clips ring-focus bleed cleanly */
 }
 .p-contact__hero-copy{
   max-width: 60ch;
   margin-inline: auto;
   text-align: center;
+  position: relative; /* needed for .ring-focus absolute child */
 }
 .p-contact__hero-copy .kicker{ margin-bottom: var(--s-4); }
 .p-contact__hero-copy h1{
-  font: 800 var(--t-hero)/1.10 var(--font-display);
+  font: 700 var(--t-h1)/1.12 var(--font-display);
   letter-spacing: -.018em;
   color: var(--ink);
   margin: 0 0 var(--s-4);
+}
+
+/* Hero ring-focus: anchored to right-center of hero copy — rings bleed off the right edge */
+.p-contact .p-contact__hero-ring {
+  inset: unset;
+  top: 50%;
+  left: 100%;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
 }
 .p-contact__hero-lede{
   font: 400 var(--t-lede)/1.62 var(--font-body);
@@ -3962,9 +4076,7 @@ header, main, footer { position: relative; z-index: 1; }
 .p-contact__select:focus-visible,
 .p-contact__textarea:focus-visible{
   outline: 2px solid var(--focus-ring);
-  outline-offset: 1px;
-  border-color: var(--cool-ink);
-  box-shadow: 0 0 0 4px var(--focus-halo);
+  outline-offset: 3px;
 }
 
 /* select chevron — single-stroke cool, no native arrow */
@@ -4201,19 +4313,21 @@ header, main, footer { position: relative; z-index: 1; }
 .p-about .s-lead__founder { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* --- careers: all below-fold cards (keep: nav only) --- */
+/* .apply-card removed — replaced by .cta-concentric (opaque override in .p-careers scoped block) */
 .p-careers .why-card,
 .p-careers .phase-card,
 .p-careers .team-card,
 .p-careers .roles-card,
-.p-careers .culture-block,
-.p-careers .apply-card { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.p-careers .culture-block { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* --- case-studies: all below-fold cards (keep: nav only) --- */
+/* .contact-cta replaced by .cta-concentric (opaque override in .p-case-studies scoped block) */
 .p-case-studies .mix-card,
+.p-case-studies .mix-punchline,
 .p-case-studies .outcome-cell,
 .p-case-studies .gov-card,
 .p-case-studies .crossfab-card,
-.p-case-studies .contact-cta { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.p-case-studies .cta-concentric { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* --- contact: all below-fold cards (keep: nav only) --- */
 .p-contact .p-contact__form-card,
